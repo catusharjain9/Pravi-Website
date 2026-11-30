@@ -189,7 +189,8 @@ def login_page(request: Request, next: str = "/"):
     if not settings.auth:
         return RedirectResponse("/", status_code=303)
     return templates.TemplateResponse(request, "login.html", {
-        "lang": current_lang.get(), "langs": LANGS, "next": _safe_next(next), "error": None, "username": "",
+        "lang": current_lang.get(), "langs": LANGS, "next": _safe_next(next),
+        "error": None, "username": "", "pin_mode": bool(settings.shared_pin_hash),
     })
 
 
@@ -198,24 +199,40 @@ async def login(
     request: Request,
     username: str = Form(""),
     password: str = Form(""),
+    pin: str = Form(""),
     remember: Optional[str] = Form(None),
     next: str = Form("/"),
 ):
     ip = _client_ip(request)
-    context = {"lang": current_lang.get(), "langs": LANGS, "next": _safe_next(next), "username": username}
+    pin_mode = bool(settings.shared_pin_hash)
+    context = {
+        "lang": current_lang.get(), "langs": LANGS, "next": _safe_next(next),
+        "username": "", "pin_mode": pin_mode,
+    }
     if auth.is_locked(ip):
         return templates.TemplateResponse(request, "login.html", {**context, "error": t("auth.locked")}, status_code=429)
-    if not await run_in_threadpool(auth.check_credentials, username, password):
+
+    if pin_mode:
+        authenticated_user = await run_in_threadpool(auth.check_shared_pin, pin)
+        credential_ok = authenticated_user is not None
+    else:
+        credential_ok = await run_in_threadpool(auth.check_credentials, username, password)
+        authenticated_user = username if credential_ok else None
+
+    if not credential_ok:
         auth.record_failure(ip)
         await asyncio.sleep(1)  # slows down guessing
-        logger.warning("Failed login for %r from %s", username, ip)
+        if pin_mode:
+            logger.warning("Failed shared PIN login from %s", ip)
+        else:
+            logger.warning("Failed login for %r from %s", username, ip)
         return templates.TemplateResponse(request, "login.html", {**context, "error": t("auth.failed")}, status_code=401)
 
     auth.clear_failures(ip)
     response = RedirectResponse(_safe_next(next), status_code=303)
     days = settings.session_days if remember else 1
     response.set_cookie(
-        auth.SESSION_COOKIE, auth.make_session(username, days),
+        auth.SESSION_COOKIE, auth.make_session(authenticated_user, days),
         max_age=days * 86400 if remember else None,  # without "remember me": until the browser closes
         httponly=True, samesite="lax", path="/",
     )

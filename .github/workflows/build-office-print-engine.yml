@@ -68,6 +68,8 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Dependency installation failed.' }
           & $python -m unittest discover -s tests -p 'test_page_range_pravi.py' -v
           if ($LASTEXITCODE -ne 0) { throw 'Page-range unit tests failed.' }
+          & $python -m unittest discover -s tests -p 'test_shared_pin_auth.py' -v
+          if ($LASTEXITCODE -ne 0) { throw 'Shared-PIN authentication tests failed.' }
 
       - name: Build the standalone Windows print engine
         shell: pwsh

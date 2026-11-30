@@ -154,6 +154,8 @@ MESSAGES: dict[str, dict[str, str]] = {
 
     # --- Login -------------------------------------------------------------------
     "web.login_title": {"ru": "Вход", "en": "Sign in"},
+    "web.office_pin": {"ru": "Общий PIN-код офиса", "en": "Shared office PIN"},
+    "web.office_pin_hint": {"ru": "Введите четырёхзначный PIN-код офиса.", "en": "Enter the four-digit office PIN."},
     "web.username": {"ru": "Имя пользователя", "en": "User name"},
     "web.password": {"ru": "Пароль", "en": "Password"},
     "web.remember": {"ru": "Запомнить меня", "en": "Remember me"},
