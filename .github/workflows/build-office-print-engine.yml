@@ -33,6 +33,7 @@ jobs:
           $testDir = Join-Path $env:GITHUB_WORKSPACE 'upstream\tests'
           New-Item -ItemType Directory -Path $testDir -Force | Out-Null
           Copy-Item (Join-Path $env:GITHUB_WORKSPACE 'office-print-engine\tests\test_page_range_pravi.py') $testDir -Force
+          Copy-Item (Join-Path $env:GITHUB_WORKSPACE 'office-print-engine\tests\test_shared_pin_auth.py') $testDir -Force
 
       - name: Set up Node.js for patched UI syntax check
         uses: actions/setup-node@v4
