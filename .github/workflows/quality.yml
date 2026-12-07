@@ -39,6 +39,13 @@ jobs:
         run: python scripts/quality-audit.py
       - name: Verify React migration and preserve all nine tools
         run: npm run test:react-migration
+      - name: Verify every public finance workpaper and its engine
+        run: npm run test:tool-coverage
+      - name: Check syntax of all non-Office-Print browser engines
+        run: |
+          while IFS= read -r file; do
+            node --check "$file"
+          done < <(find assets/js -maxdepth 1 -type f -name "*.js" ! -iname "*office-print*" | sort)
       - name: Test PRAVI theme contrast and page overrides
         run: python scripts/test-theme-accessibility.py
       - name: Test approved PRAVI brand refinement layer
@@ -65,3 +72,10 @@ jobs:
         run: npm run test:seo
       - name: Run responsive and route browser tests
         run: npm run test:e2e
+      - name: Publish the exact site artifact validated by this workflow
+        uses: actions/upload-artifact@v4
+        with:
+          name: pravi-pages-site
+          path: dist
+          if-no-files-found: error
+          retention-days: 7
