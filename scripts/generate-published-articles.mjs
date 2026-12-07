@@ -148,6 +148,35 @@ async function fetchPublishedArticles(config) {
   return rows.filter(row => row.document).map(row => decodeFirestoreDocument(row.document)).filter(article => article.status === "published");
 }
 
+async function fetchPublishedArticlesWithAdmin(serviceAccountJson, expectedProjectId) {
+  const serviceAccount = JSON.parse(serviceAccountJson);
+  if (!serviceAccount.project_id || serviceAccount.project_id !== expectedProjectId) {
+    throw new Error("Firebase service-account project_id does not match the website Firebase project.");
+  }
+  const [{ initializeApp, cert, getApps }, { getFirestore }] = await Promise.all([
+    import("firebase-admin/app"),
+    import("firebase-admin/firestore")
+  ]);
+  const appName = "pravi-static-cms-build";
+  const app = getApps().find(item => item.name === appName) ||
+    initializeApp({ credential: cert(serviceAccount), projectId: expectedProjectId }, appName);
+  const snapshot = await getFirestore(app)
+    .collection("articles")
+    .where("status", "==", "published")
+    .orderBy("publishedAt", "desc")
+    .limit(100)
+    .get();
+  return snapshot.docs.map(document => {
+    const article = { id: document.id, ...document.data() };
+    for (const field of ["publishedAt", "updatedAt"]) {
+      if (article[field] && typeof article[field].toDate === "function") {
+        article[field] = article[field].toDate().toISOString();
+      }
+    }
+    return article;
+  }).filter(article => article.status === "published");
+}
+
 export async function generatePublishedArticles(options = {}) {
   const root = options.root || process.cwd();
   const dist = path.join(root, "dist");
@@ -176,7 +205,19 @@ export async function generatePublishedArticles(options = {}) {
 
   let articles;
   try {
-    articles = options.articles || await fetchPublishedArticles(config);
+    if (options.articles) {
+      articles = options.articles;
+    } else if (process.env.FIREBASE_SERVICE_ACCOUNT_JSON?.trim()) {
+      try {
+        articles = await fetchPublishedArticlesWithAdmin(process.env.FIREBASE_SERVICE_ACCOUNT_JSON, config.projectId);
+        console.log("Fetched published CMS articles using the restricted build-time Firebase Admin query.");
+      } catch (adminError) {
+        console.warn("Firebase Admin static query was unavailable; trying the public Firestore query: " + adminError.message);
+        articles = await fetchPublishedArticles(config);
+      }
+    } else {
+      articles = await fetchPublishedArticles(config);
+    }
   } catch (error) {
     fs.writeFileSync(indexPath, "[]\n", "utf8");
     console.warn("Could not fetch public published CMS articles; dynamic article fallback remains enabled: " + error.message);
