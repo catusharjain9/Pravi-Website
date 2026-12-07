@@ -19,7 +19,8 @@
     "test:react-migration": "node scripts/test-react-migration.mjs",
     "test:e2e": "playwright test",
     "sitemap": "node scripts/generate-sitemap.mjs",
-    "test:seo": "node scripts/test-seo-prerender.mjs"
+    "test:seo": "node scripts/test-seo-prerender.mjs",
+    "test:tool-coverage": "node scripts/test-tool-coverage.mjs"
   },
   "dependencies": {
     "@vitejs/plugin-react": "^5.0.0",
