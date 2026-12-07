@@ -33,5 +33,9 @@
   "devDependencies": {
     "firebase-tools": "14.0.0",
     "@playwright/test": "^1.56.1"
+  },
+  "engines": {
+    "node": ">=22 <23",
+    "npm": ">=10 <11"
   }
 }
