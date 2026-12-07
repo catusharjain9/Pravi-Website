@@ -152,7 +152,7 @@ export async function generatePublishedArticles(options = {}) {
   const root = options.root || process.cwd();
   const dist = path.join(root, "dist");
   const templatePath = path.join(dist, "article.html");
-  const indexPath = path.join(dist, "assets", "published-article-slugs.json");
+  const indexPath = path.join(dist, "assets", "published-articles-index.json");
   fs.mkdirSync(path.dirname(indexPath), { recursive: true });
   const index = [];
 
