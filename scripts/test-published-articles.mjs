@@ -24,7 +24,7 @@ assert.equal(decoded.id, "doc-1");
 assert.equal(decoded.title, "Test article");
 assert.equal(slugify("Quarterly Governance & ROC Review"), "quarterly-governance-roc-review");
 assert.equal(escapeHtml("<script>"), "&lt;script&gt;");
-assert.ok(renderArticleText("## Controls\\n\\n- Owner\\n- Evidence").includes("<ul><li>Owner</li><li>Evidence</li></ul>"));
+assert.ok(renderArticleText("## Controls\n\n- Owner\n- Evidence").includes("<ul><li>Owner</li><li>Evidence</li></ul>"));
 assert.ok(!renderArticleText("<script>alert(1)</script>").includes("<script>"));
 
 const template = fs.readFileSync(new URL("../article.html", import.meta.url), "utf8");
@@ -34,7 +34,7 @@ const page = buildArticlePage(template, {
   summary: "A practical governance review.",
   category: "Startup compliance",
   author: "PRAVI Business Advisors LLP",
-  content: "## Governance records\\n\\nKeep board and statutory records organised.\\n\\n<script>alert('x')</script>",
+  content: "## Governance records\n\nKeep board and statutory records organised.\n\n<script>alert('x')</script>",
   status: "published",
   publishedAt: "2026-12-01T00:00:00Z"
 }, "quarterly-governance", canonical, "https://catusharjain9.github.io/Pravi-Website/assets/img/social-card.svg");
@@ -52,7 +52,7 @@ try {
   fs.copyFileSync(new URL("../article.html", import.meta.url), path.join(tempRoot, "dist", "article.html"));
   fs.writeFileSync(
     path.join(tempRoot, "assets", "js", "firebase-config.js"),
-    'export const firebaseConfig = { apiKey: "test-public-key", projectId: "demo-pravi-test" };\\n'
+    'export const firebaseConfig = { apiKey: "test-public-key", projectId: "demo-pravi-test" };\n'
   );
   const index = await generatePublishedArticles({
     root: tempRoot,
@@ -64,7 +64,7 @@ try {
         title: "Quarterly Governance Review",
         summary: "A practical governance review.",
         category: "Startup compliance",
-        content: "## Governance records\\n\\nKeep the records organised.",
+        content: "## Governance records\n\nKeep the records organised.",
         publishedAt: "2026-12-01T00:00:00Z"
       },
       {
