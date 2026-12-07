@@ -49,6 +49,7 @@ const tempRoot = fs.mkdtempSync(path.join(os.tmpdir(), "pravi-static-articles-")
 try {
   fs.mkdirSync(path.join(tempRoot, "dist", "assets"), { recursive: true });
   fs.mkdirSync(path.join(tempRoot, "assets", "js"), { recursive: true });
+  fs.writeFileSync(path.join(tempRoot, "package.json"), '{ "type": "module" }\\n');
   fs.copyFileSync(new URL("../article.html", import.meta.url), path.join(tempRoot, "dist", "article.html"));
   fs.writeFileSync(
     path.join(tempRoot, "assets", "js", "firebase-config.js"),
