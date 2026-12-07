@@ -144,6 +144,7 @@ async function fetchPublishedArticles(config) {
     throw new Error("Firestore public published-article query returned HTTP " + response.status + ": " + detail);
   }
   const rows = await response.json();
+  if (!Array.isArray(rows)) throw new Error("Firestore runQuery returned an unexpected response shape.");
   return rows.filter(row => row.document).map(row => decodeFirestoreDocument(row.document)).filter(article => article.status === "published");
 }
 
@@ -151,14 +152,14 @@ export async function generatePublishedArticles(options = {}) {
   const root = options.root || process.cwd();
   const dist = path.join(root, "dist");
   const templatePath = path.join(dist, "article.html");
-  const slugsPath = path.join(dist, "assets", "published-article-slugs.json");
-  fs.mkdirSync(path.dirname(slugsPath), { recursive: true });
-  const slugs = [];
+  const indexPath = path.join(dist, "assets", "published-article-slugs.json");
+  fs.mkdirSync(path.dirname(indexPath), { recursive: true });
+  const index = [];
 
   if (!fs.existsSync(templatePath)) {
-    fs.writeFileSync(slugsPath, "[]\n", "utf8");
+    fs.writeFileSync(indexPath, "[]\n", "utf8");
     console.warn("Dynamic article template is missing; no static CMS article pages were generated.");
-    return slugs;
+    return index;
   }
 
   let config;
@@ -168,18 +169,18 @@ export async function generatePublishedArticles(options = {}) {
     config = null;
   }
   if (!config?.apiKey || !config?.projectId || config.apiKey.startsWith("REPLACE_")) {
-    fs.writeFileSync(slugsPath, "[]\n", "utf8");
+    fs.writeFileSync(indexPath, "[]\n", "utf8");
     console.log("Firebase client config is not available; dynamic article fallback remains enabled.");
-    return slugs;
+    return index;
   }
 
   let articles;
   try {
     articles = options.articles || await fetchPublishedArticles(config);
   } catch (error) {
-    fs.writeFileSync(slugsPath, "[]\n", "utf8");
+    fs.writeFileSync(indexPath, "[]\n", "utf8");
     console.warn("Could not fetch public published CMS articles; dynamic article fallback remains enabled: " + error.message);
-    return slugs;
+    return index;
   }
 
   const originInput = process.env.VITE_SITE_ORIGIN || "https://catusharjain9.github.io";
@@ -210,12 +211,12 @@ export async function generatePublishedArticles(options = {}) {
     const canonical = new URL(filename, siteRoot).href;
     const page = buildArticlePage(template, article, slug, canonical, socialImage);
     fs.writeFileSync(outputPath, page, "utf8");
-    slugs.push(slug);
+    index.push({ slug, title: String(article.title || "PRAVI Insights"), summary: String(article.summary || article.seoDescription || ""), category: String(article.category || "PRAVI Insights"), filename });
   }
 
-  fs.writeFileSync(slugsPath, JSON.stringify(slugs, null, 2) + "\n", "utf8");
-  console.log("Generated " + slugs.length + " static CMS article pages from published Firestore documents only.");
-  return slugs;
+  fs.writeFileSync(indexPath, JSON.stringify(index, null, 2) + "\n", "utf8");
+  console.log("Generated " + index.length + " static CMS article pages from published Firestore documents only.");
+  return index;
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
