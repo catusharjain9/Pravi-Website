@@ -14,6 +14,7 @@
 ## Important limits / outstanding release gates
 
 - Firebase Web App client configuration is populated in `assets/js/firebase-config.js`; this is public client-side configuration, not a private credential. Google sign-in, Firestore provisioning, authorised domains and live rules deployment have not been confirmed. Do not treat the CMS as operational until those services are configured and the authorised/unauthorised access matrix is tested.
+- The improvement branch now includes static CMS configuration checks and Firestore Emulator tests for anonymous visitors, ordinary users, verified administrators, unverified administrators, published article reads, private drafts and write restrictions. These tests validate the checked-in rules, not the production Firebase project's deployed rules or Console settings.
 - The administrator allowlist currently contains only `catusharjain9@gmail.com`; a second administrator must be added consistently to the client allowlist and `firestore.rules` after the owner supplies the account.
 - Firestore rules have not been emulator-tested in this environment. Run the documented authorised/unauthorised tests before enabling the CMS.
 - CMS articles currently use `article.html?slug=...` and are rendered client-side. The static sitemap does not include these query-string pages. For dependable SEO, add a trusted static article build/export workflow from reviewed published content before launch.
