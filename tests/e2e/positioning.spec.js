@@ -19,7 +19,9 @@ test("resources page uses practical guide positioning, not a generic checklist p
 
 test("enquiry service choices follow PRAVI's primary service hierarchy", async ({ page }) => {
   await page.goto("contact.html");
-  const options = await page.locator('select[name="service"] option').allTextContents();
+  const serviceSelect = page.locator(".contact-form-react select").first();
+  await expect(serviceSelect).toBeVisible();
+  const options = await serviceSelect.locator("option").allTextContents();
   expect(options.slice(1, 5)).toEqual([
     "Startup, LLP & company compliance",
     "Corporate records and ROC support",
