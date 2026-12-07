@@ -30,7 +30,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install frontend dependencies
-        run: npm install
+        run: npm ci --no-audit --no-fund
       - name: Install Chromium for prerendering and responsive browser tests
         run: npx playwright install --with-deps chromium
       - name: Build, generate sitemap and prerender React routes
