@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 
 test("GSTR-2B reconciliation classifies matched, variance and missing invoices", async ({ page }) => {
   await page.goto("gst-reconciliation.html");
-  await page.waitForFunction(() => Boolean(window.XLSX), { timeout: 15000 });
+  await page.waitForFunction(() => Boolean(window.XLSX), null, { timeout: 15000 });
 
   const gstr2b = [
     "GSTIN of Supplier,Invoice Number,Invoice Date,Taxable Value,Integrated Tax,Central Tax,State/UT Tax",
