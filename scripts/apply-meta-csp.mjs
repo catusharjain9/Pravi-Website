@@ -68,7 +68,12 @@ for (const file of pages) {
   if (/<meta\s+http-equiv=["']Content-Security-Policy["']/i.test(html)) {
     html = html.replace(/<meta\s+http-equiv=["']Content-Security-Policy["'][^>]*>/i, cspTag);
   } else {
-    html = html.replace(/<head\b[^>]*>/i, match => `${match}\n    ${cspTag}\n    ${referrerTag}`);
+    const charset = html.match(/<meta\b[^>]*charset=["']?[^\s"'>]+["']?[^>]*>/i);
+    if (charset) {
+      html = html.replace(charset[0], `${charset[0]}\n    ${cspTag}\n    ${referrerTag}`);
+    } else {
+      html = html.replace(/<head\b[^>]*>/i, match => `${match}\n    ${cspTag}\n    ${referrerTag}`);
+    }
   }
   fs.writeFileSync(file, html);
   updated++;
