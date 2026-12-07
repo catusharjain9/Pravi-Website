@@ -100,7 +100,7 @@ async function getOcrWorker() {
     workerPath: TESSERACT_WORKER,
     corePath: TESSERACT_CORE,
     langPath: TESSDATA,
-    gzip: true,
+    gzip: false,
     logger: (message) => {
       if (message.status === "loading tesseract core") setProgress(0, "Loading OCR engine…");
       if (message.status === "loading language traineddata") setProgress(0, "Downloading language model (" + language + ")…");
