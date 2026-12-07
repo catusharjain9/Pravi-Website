@@ -43,6 +43,8 @@ jobs:
         run: npm run test:react-migration
       - name: Verify every public finance workpaper and its engine
         run: npm run test:tool-coverage
+      - name: Verify Firebase CMS access-control configuration
+        run: npm run test:firebase-security
       - name: Check syntax of all non-Office-Print browser engines
         run: |
           while IFS= read -r file; do
