@@ -59,7 +59,7 @@ export function renderArticleText(raw) {
 }
 
 function setMeta(html, attribute, value, tag) {
-  const pattern = new RegExp("<meta\\b(?=[^>]*" + attribute + "=[\\"']" + value + "[\\"'])[^>]*>", "i");
+  const pattern = new RegExp('<meta\\b(?=[^>]*' + attribute + '="' + value + '")[^>]*>', 'i');
   return pattern.test(html) ? html.replace(pattern, tag) : html.replace(/<\/head>/i, tag + "\n</head>");
 }
 
