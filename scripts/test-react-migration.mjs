@@ -21,7 +21,7 @@ const routePaths = [
 for (const path of routePaths) {
   assert.ok(app.includes(`path="${path}"`), `Missing React route: ${path}`);
 }
-for (const path of ["gst-reconciliation.html","tax-calculators.html","depreciation-calculator.html","currency-converter.html","cashflow-planner.html","mis-generator.html","compliance-tracker.html","pdf-tools.html"]) {
+for (const path of ["ocr-tools.html","gst-reconciliation.html","tax-calculators.html","depreciation-calculator.html","currency-converter.html","cashflow-planner.html","mis-generator.html","compliance-tracker.html","pdf-tools.html"]) {
   assert.ok(existsSync(new URL(`../${path}`, import.meta.url)), `Missing retained tool page: ${path}`);
   assert.ok(tools.includes(path), `Tools hub no longer links to: ${path}`);
 }
@@ -34,6 +34,10 @@ const redesignSource = read("../src/HomeRedesign.jsx");
 assert.ok(redesignSource.includes("FounderJourney") && redesignSource.includes("role=\"tablist\""), "Interactive founder journey section missing");
 assert.ok(redesignSource.includes("SectorPathwayPreview") && redesignSource.includes("sectorHighlights"), "Homepage sector pathway discovery missing");
 const pagesSource = read("../src/pages.jsx");
+assert.ok(pagesSource.includes("Startup & corporate compliance") && pagesSource.includes("Virtual CFO & finance leadership"), "Service portfolio must lead with startup compliance and finance leadership");
+assert.ok(pagesSource.indexOf("Startup & corporate compliance") < pagesSource.indexOf("Virtual CFO & finance leadership"), "Startup compliance must be the first service group");
+assert.ok(pagesSource.includes("startup entity and ROC compliance"), "Founder resources positioning must include entity and ROC compliance");
+assert.ok(pagesSource.includes("published-articles-index.json") && pagesSource.includes("data-cms-index-ready"), "React Insights must load and prerender the published CMS article index");
 assert.ok(pagesSource.includes("export function WhoWeHelpPage") && pagesSource.includes("sectorPathways"), "Sector-specific service pathways missing");
 assert.ok(pagesSource.includes("client case studies") && pagesSource.includes("manufacturing"), "Sector page must state its illustrative scope and cover operating contexts");
 assert.ok(redesignSource.includes("Different stages.") && redesignSource.includes("ROC calendar"), "Founder pathway content is incomplete");
@@ -43,6 +47,11 @@ assert.ok(redesignSource.includes("pr-service-card-${item.number}") && redesignS
 const appSource = read("../src/App.jsx");
 assert.ok(appSource.includes("SiteScrollProgress") && appSource.includes("useScroll"), "Scroll progress indicator missing");
 assert.ok(existsSync(new URL("../src/pravi-pages.css", import.meta.url)), "PRAVI inner-page design system missing");
+const redesignCss = read("../src/pravi-redesign.css");
+const pagesCss = read("../src/pravi-pages.css");
+assert.ok(redesignCss.includes("--pr-paper-soft:var(--pr-paper-deep)"), "Shared React design tokens must expose the inner-page paper alias");
+assert.ok(!pagesCss.includes(":root{"), "Inner-page CSS must consume shared brand tokens instead of redefining them");
+
 const homeSource = read("../src/HomeRedesign.jsx");
 assert.ok(!homeSource.includes("pravi-doodle-") && !homeSource.includes("doodle"), "Founder-first homepage must not reintroduce decorative doodle assets");
 assert.ok(!pagesSource.includes("pravi-doodle-") && !pagesSource.includes("doodleFor"), "Inner pages must not reintroduce decorative doodle assets");
@@ -61,4 +70,4 @@ assert.ok(gstPage.includes("cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.m
 assert.ok(!gstPage.includes("xlsx@0.18.5"), "Vulnerable npm SheetJS version must not remain");
 assert.ok(depreciationSource.includes("import './csv-safety.js'") && depreciationSource.includes("window.PraviCSV.cell(v)"), "Depreciation CSV exports must use shared formula-neutralising CSV utility");
 assert.ok(complianceSource.includes("Reference frequency:") && complianceSource.includes("localStorage"), "Compliance tracker must disclose manual recurrence and browser-local persistence");
-console.log("React routes, approved PRAVI lock-up, founder-first homepage, 9 tools, sitemap and privacy indexing checks passed.");
+console.log("React routes, approved PRAVI lock-up, founder-first homepage, nine primary tools, sitemap and privacy indexing checks passed.");

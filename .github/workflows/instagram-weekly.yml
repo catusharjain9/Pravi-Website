@@ -1,4 +1,4 @@
-name: PRAVI Weekly Instagram Post
+name: PRAVI Weekly Instagram Review Pack
 
 on:
   schedule:
@@ -6,35 +6,38 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
-  group: pravi-instagram-publisher
+  group: pravi-instagram-review
   cancel-in-progress: false
 
 jobs:
-  publish:
+  draft:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - name: Check out repository
+      - name: Check out website source
         uses: actions/checkout@v4
         with:
           ref: main
-          persist-credentials: true
-
+          persist-credentials: false
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-
-      - name: Generate image and publish to Instagram
+      - name: Install pinned image composition dependency
+        run: python -m pip install --disable-pip-version-check --no-cache-dir Pillow==13.0.0
+      - name: Generate branded Instagram draft
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
-          INSTAGRAM_USER_ID: ${{ secrets.INSTAGRAM_USER_ID }}
-          GITHUB_REPOSITORY: ${{ github.repository }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GITHUB_RUN_ID: ${{ github.run_id }}
-          GITHUB_RUN_ATTEMPT: ${{ github.run_attempt }}
-        run: python scripts/instagram_weekly_publish.py
+        run: python scripts/instagram_weekly_draft.py
+      - name: Add review instructions to run summary
+        run: cat instagram-review/REVIEW.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload review pack for manual approval
+        uses: actions/upload-artifact@v4
+        with:
+          name: pravi-instagram-review
+          path: instagram-review/
+          if-no-files-found: error
+          retention-days: 14

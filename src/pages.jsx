@@ -1,6 +1,7 @@
 import React from "react";
 import { Link, useLocation } from "react-router-dom";
 import { motion, useReducedMotion } from "motion/react";
+import { firebaseConfig } from "../assets/js/firebase-config.js";
 const legacyHref=(path)=>`${import.meta.env.BASE_URL.replace(/\/$/,"")}${path}`;
 
 const heroProfiles = [
@@ -207,15 +208,15 @@ export function AboutPage(){
  </main>;
 }
 const serviceGroups=[
- ["01","Compliance & tax","Tax obligations and regulatory follow-through.",[["Direct tax","/direct-tax.html"],["GST compliance","/gst-compliance.html"]]],
- ["02","Accounting & reporting","Records, reconciliation and management reports.",[["Accounting & MIS","/accounting-mis.html"],["Monthly MIS guide","/guide-monthly-mis.html"]]],
- ["03","Planning & finance leadership","Forecasts and decision-support routines.",[["Planning & feasibility","/business-advisory.html"],["Virtual CFO","/virtual-cfo.html"]]],
- ["04","Startup & entity support","Formation pathways and ongoing entity records.",[["Startup support","/startup-support.html"],["Startup compliance guide","/guide-startup-compliance.html"]]]
+ ["01","Startup & corporate compliance","Entity governance, ROC records and recurring statutory responsibilities.",[["Startup, LLP & company support","/startup-support.html"],["Startup compliance guide","/guide-startup-compliance.html"]]],
+ ["02","Virtual CFO & finance leadership","Cash visibility, budgets, management reporting and decision support.",[["Virtual CFO","/virtual-cfo.html"],["Planning & feasibility","/business-advisory.html"]]],
+ ["03","Accounting & management reporting","Reliable books, reconciliations and a disciplined month-end close.",[["Accounting & MIS","/accounting-mis.html"],["Monthly MIS guide","/guide-monthly-mis.html"]]],
+ ["04","Tax and regulatory compliance","GST, direct tax, TDS and tax records, where applicable.",[["Direct tax","/direct-tax.html"],["GST compliance","/gst-compliance.html"]]]
 ];
 export function ServicesPage(){
- return <main><PageHero kicker="SERVICE AREAS" title="A clear scope for the work your business needs." lead="Accounting and monthly MIS, tax and compliance coordination, startup setup, business planning and Virtual CFO support—agreed around your records, priorities and applicable professional requirements."/>
- <Story index="01 / THE CONNECTED BUSINESS" title="Good finance is a system. Not a pile of filings." body="Accounting, tax, compliance and decision support work best when the information connects. Explore each service through the business problem it helps solve." href="/contact.html" label="Discuss your requirement"/>
- <section className="section wrap"><SectionTitle kicker="SERVICE PORTFOLIO" title="Choose support by the business problem." copy="The detailed service areas explain what may be included. Applicability, inputs, timelines and responsibilities are confirmed for each engagement."/><div className="steps-react">{[["COMPLIANCE CYCLES","Tax returns, reconciliations, entity records and recurring compliance calendars."],["DEFINED PROJECTS","Audit-support assignments, feasibility work, due diligence, setup projects and process documentation where appropriate."],["FINANCE & DECISIONS","Budgets, cash-flow views, management reports and virtual CFO-style decision support."]].map((x,i)=><article key={i}><small>{x[0]}</small><p>{x[1]}</p></article>)}</div><div className="service-grid service-grid-react">{serviceGroups.map(g=><article className="service-card" key={g[0]}><span>{g[0]} / {g[1]}</span><h3>{g[2]}</h3>{g[3].map(l=>["/direct-tax.html","/gst-compliance.html","/accounting-mis.html","/business-advisory.html","/virtual-cfo.html","/startup-support.html"].includes(l[1])?<Link key={l[1]} to={l[1]}>{l[0]} ↗</Link>:<a key={l[1]} href={legacyHref(l[1])}>{l[0]} ↗</a>)}</article>)}</div></section>
+ return <main><PageHero kicker="SERVICE AREAS" title="A clear scope for the work your business needs." lead="Startup and company/LLP compliance, ROC and governance records, Virtual CFO support, accounting and management reporting, and tax compliance—scoped to the entity, activity and agreed responsibilities."/>
+ <Story index="01 / THE CONNECTED BUSINESS" title="Good finance is a system. Not a pile of filings." body="Entity governance and recurring compliance create the foundation. Finance oversight, dependable accounting records and tax controls then connect that foundation to better business decisions." href="/contact.html" label="Discuss your requirement"/>
+ <section className="section wrap"><SectionTitle kicker="SERVICE PORTFOLIO" title="Choose support by the business problem." copy="The detailed service areas explain what may be included. Applicability, inputs, timelines and responsibilities are confirmed for each engagement."/><div className="steps-react">{[["ENTITY & GOVERNANCE","Company/LLP records, ROC calendars, event-based obligations and responsibility mapping."],["FINANCE CONTROL","Cash-flow visibility, budgets, monthly MIS and management review routines."],["TAX & RECORDS","GST, direct tax, TDS and reconciliations, based on the entity and applicable requirements."]].map((x,i)=><article key={i}><small>{x[0]}</small><p>{x[1]}</p></article>)}</div><div className="service-grid service-grid-react">{serviceGroups.map(g=><article className="service-card" key={g[0]}><span>{g[0]} / {g[1]}</span><h3>{g[2]}</h3>{g[3].map(l=>["/direct-tax.html","/gst-compliance.html","/accounting-mis.html","/business-advisory.html","/virtual-cfo.html","/startup-support.html"].includes(l[1])?<Link key={l[1]} to={l[1]}>{l[0]} ↗</Link>:<a key={l[1]} href={legacyHref(l[1])}>{l[0]} ↗</a>)}</article>)}</div></section>
  <section className="section pale-react"><div className="wrap"><SectionTitle kicker="HOW ENGAGEMENTS ARE STRUCTURED" title="A clear path from the question to the workpaper."/><div className="steps-react">{[["01","Understand","Clarify the business question, entity and available information."],["02","Review","Identify evidence, gaps, assumptions and dependencies."],["03","Agree","Confirm scope, deliverables, responsibilities and exclusions."],["04","Execute","Work to the agreed milestones and record open actions."]].map(x=><article key={x[0]}><b>{x[0]}</b><h3>{x[1]}</h3><p>{x[2]}</p></article>)}</div></div></section></main>;
 }
 function ServiceDetail({layer,title,lead,story,items,prep}){
@@ -309,14 +310,77 @@ function EditorialCard({item,article=false}) {
  );
 }
 export function ResourcesPage(){
- return <main><PageHero kicker="FOUNDER RESOURCES" title="Practical resources for building and running a business." lead="Use clear checklists and working guides to organise startup compliance, finance operations, GST reconciliation and management reporting. Each resource is a starting point; applicability depends on the entity and facts."/>
+ return <main><PageHero kicker="FOUNDER RESOURCES" title="Practical resources for building and running a business." lead="Use practical guides to organise startup entity and ROC compliance, finance operations, GST reconciliation and management reporting. Each resource is a starting point; applicability depends on the entity, activity, period and facts."/>
  <section className="section wrap"><SectionTitle kicker="START WITH THE QUESTION" title="What do you need to get clearer on?" copy="Choose a practical guide based on the work in front of you."/><div className="editorial-grid-react">{resources.map(x=><EditorialCard key={x[3]} item={x}/>)}</div></section>
  <section className="section pale-react"><div className="wrap"><SectionTitle kicker="PRACTICAL INSIGHTS" title="Ideas for better financial decisions."/><div className="editorial-grid-react">{articles.map(x=><EditorialCard key={x[3]} item={[...x,"Read article"]} article/>)}</div></div></section>
  <section className="section wrap"><div className="resource-cta-react"><p className="eyebrow">MOVE FROM READING TO DOING</p><h2>Get clear on the next step for your business.</h2><p>Share the broad requirement and the context. Scope, inputs and responsibilities can then be discussed.</p><a href={legacyHref("/contact.html")}>Discuss your requirement ↗</a></div></section></main>;
 }
+function slugifyCmsArticle(value){
+ return String(value||"").normalize("NFKD").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,80);
+}
+function useCmsArticles(){
+ const [cmsArticles,setCmsArticles]=React.useState([]);
+ React.useEffect(()=>{
+  let active=true;
+  const load=async()=>{
+   let staticItems=[];
+   try{
+    const indexUrl=new URL(import.meta.env.BASE_URL+"assets/published-articles-index.json",window.location.origin);
+    const response=await fetch(indexUrl,{cache:"no-store"});
+    if(response.ok){
+     const data=await response.json();
+     if(Array.isArray(data)) staticItems=data.filter(item=>item&&item.slug&&item.filename);
+    }
+   }catch(error){console.warn("Static published article index is unavailable.",error);}
+   if(active){
+    setCmsArticles(staticItems.map(item=>({
+     slug:item.slug,
+     category:item.category||"PRAVI Insights",
+     title:item.title||"Article",
+     summary:item.summary||"",
+     href:"/"+item.filename
+    })));
+    await new Promise(resolve=>window.requestAnimationFrame(resolve));
+    const marker=document.querySelector("[data-cms-index-ready]");
+    if(marker) marker.setAttribute("data-cms-index-ready","true");
+   }
+   if(!firebaseConfig?.apiKey||firebaseConfig.apiKey.startsWith("REPLACE_")) return;
+   try{
+    const [{initializeApp,getApps,getApp},{getFirestore,collection,getDocs,query,where,orderBy}]=await Promise.all([
+     import("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js"),
+     import("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js")
+    ]);
+    const app=getApps().length?getApp():initializeApp(firebaseConfig);
+    const db=getFirestore(app);
+    const snap=await getDocs(query(collection(db,"articles"),where("status","==","published"),orderBy("publishedAt","desc")));
+    const staticSlugs=new Set(staticItems.map(item=>slugifyCmsArticle(item.slug)));
+    const dynamicItems=[];
+    snap.forEach(docSnap=>{
+     const article=docSnap.data();
+     const slug=slugifyCmsArticle(article.slug||docSnap.id);
+     if(staticSlugs.has(slug)) return;
+     dynamicItems.push({
+      slug,
+      category:article.category||"PRAVI Insights",
+      title:article.title||"Article",
+      summary:article.summary||"",
+      href:"/article.html?slug="+encodeURIComponent(docSnap.id)
+     });
+    });
+    if(active&&dynamicItems.length) setCmsArticles(current=>[...current,...dynamicItems]);
+   }catch(error){console.warn("Published CMS articles are unavailable; static articles remain visible.",error);}
+  };
+  load();
+  return ()=>{active=false;};
+ },[]);
+ return cmsArticles;
+}
 export function InsightsPage(){
+ const cmsArticles=useCmsArticles();
  return <main><PageHero kicker="PRAVI INSIGHTS" title="Founder notes for the decisions behind the numbers." lead="Look beyond the transaction. Understand the decision, the evidence behind it and the operating routine that makes the information useful."/>
  <section className="section wrap"><SectionTitle kicker="ARTICLES & EXPLAINERS" title="Start with the question you need to solve." copy="Practical, educational material for founders and finance teams. Verify current rules and requirements against official sources before acting."/><div className="editorial-grid-react">{articles.map(x=><EditorialCard key={x[3]} item={[...x,"Read article"]} article/>)}</div></section>
+ <div data-cms-index-ready="false" hidden aria-hidden="true"></div>
+ {cmsArticles.length>0&&<section className="section wrap"><SectionTitle kicker="LATEST PRAVI INSIGHTS" title="More practical guidance for founders and finance teams."/><div className="editorial-grid-react">{cmsArticles.map(item=><EditorialCard key={item.slug} item={[item.category,item.title,item.summary,item.href,"Read article"]} article/>)}</div></section>}
  <section className="section pale-react"><div className="wrap"><SectionTitle kicker="USE A WORKPAPER" title="Turn the idea into a repeatable process."/><div className="editorial-grid-react">{[["CASH FLOW","13-week cash-flow planner","Organise opening cash, expected receipts, planned payments and weekly forecast actions.","/cashflow-planner.html"],["GST","GST reconciliation workspace","Prepare a structured view of purchase data and mismatches for review.","/gst-reconciliation.html"],["MANAGEMENT REPORTING","MIS generator","Build a reporting pack from organised business information.","/mis-generator.html"]].map(x=><EditorialCard key={x[3]} item={[...x,"Open tool"]}/>)}</div><p className="resource-inline-link"><a href={legacyHref("/tools.html")}>Explore all business tools ↗</a></p></div></section></main>;
 }
 const editorialDetails = {
@@ -393,18 +457,19 @@ export function GuidePage({path}) {return <EditorialDetail data={editorialDetail
 export function ArticlePage({path}) {return <EditorialDetail data={articleDetails[path]||articleDetails["/article-13-week-cashflow.html"]} backHref="/insights.html"/>;}
 export function ContactPage(){
  const submit=(event)=>{event.preventDefault();const f=new FormData(event.currentTarget);const lines=["PRAVI WEBSITE ENQUIRY",`Name: ${f.get("name")}`,`Email: ${f.get("email")}`,`Service: ${f.get("service")}`,`Business: ${f.get("organisation")||"Not provided"}`,`Phone: ${f.get("phone")||"Not provided"}`,`Follow-up: ${f.get("contact-preference")||"No preference"}`,`Preferred window: ${f.get("preferred-window")||"No preference"}`,`Timing: ${f.get("deadline")||"Not provided"}`,"",`Requirement: ${f.get("message")}`];const url="https://wa.me/919173121611?text="+encodeURIComponent(lines.join("\n"));window.open(url,"_blank","noopener,noreferrer");};
- return <main><PageHero kicker="CONTACT PRAVI" title="Tell us what you’re building—and what needs to be clearer." lead="Share the business question, the service area and any relevant timing. The first conversation helps establish whether the requirement fits the services and scope PRAVI can undertake."/><section className="section wrap contact-grid-react"><form className="contact-form-react" onSubmit={submit}><p className="eyebrow">PREPARE AN ENQUIRY</p><h2>Tell us a little about the requirement.</h2><p>The form prepares a WhatsApp message for you to review. It does not submit automatically; you decide whether to send it.</p><label>Your name *<input name="name" type="text" autoComplete="name" minLength="2" maxLength="100" required placeholder="Full name"/></label><label>Email address *<input name="email" type="email" autoComplete="email" maxLength="255" required placeholder="name@example.com"/></label><label>Service area *<select name="service" required defaultValue=""><option value="" disabled>Select a service area</option>{["Direct tax","GST compliance","Accounting, bookkeeping & MIS","Startup, LLP & company support","Business advisory & planning","Virtual CFO & finance support","Compliance coordination","Other / not sure"].map(x=><option key={x}>{x}</option>)}</select></label><details><summary>Additional details (optional)</summary><label>Phone<input name="phone" type="tel" autoComplete="tel" maxLength="25"/></label><label>Business / organisation<input name="organisation" type="text" autoComplete="organization" maxLength="150"/></label><label>Preferred follow-up<select name="contact-preference" defaultValue="No preference"><option>No preference</option><option>WhatsApp message</option><option>Phone call requested (not a confirmed appointment)</option></select></label><label>Preferred callback window<select name="preferred-window" defaultValue="No preference"><option>No preference</option><option>Morning (9 AM–12 PM IST)</option><option>Afternoon (12 PM–4 PM IST)</option><option>Evening (4 PM–7 PM IST)</option></select></label><label>Timing or deadline<input name="deadline" maxLength="150" placeholder="e.g. month-end or notice deadline"/></label></details><label>How can we help? *<textarea name="message" minLength="10" maxLength="2000" required rows="5" placeholder="Briefly describe the business question or support needed…"/></label><label className="consent-react"><input type="checkbox" required/> I understand this prepares a WhatsApp message. I will review it and choose whether to send it.</label><button className="button dark" type="submit">Continue to WhatsApp ↗</button></form><aside className="contact-aside-react"><span className="eyebrow">CONNECT WITH PRAVI</span><h2>Start with a clear conversation.</h2><a href="mailto:info@praviba.com">info@praviba.com</a><a href="tel:+919173121611">+91 91731 21611</a><a href="https://wa.me/919173121611" target="_blank" rel="noopener noreferrer">WhatsApp PRAVI ↗</a><a href="https://www.linkedin.com/company/145352736/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><p>Please do not send passwords, bank credentials, identity documents or sensitive records through an initial WhatsApp message.</p></aside></section></main>;
+ return <main><PageHero kicker="CONTACT PRAVI" title="Tell us what you’re building—and what needs to be clearer." lead="Share the business question, the service area and any relevant timing. The first conversation helps establish whether the requirement fits the services and scope PRAVI can undertake."/><section className="section wrap contact-grid-react"><form className="contact-form-react" onSubmit={submit}><p className="eyebrow">PREPARE AN ENQUIRY</p><h2>Tell us a little about the requirement.</h2><p>The form prepares a WhatsApp message for you to review. It does not submit automatically; you decide whether to send it.</p><label>Your name *<input name="name" type="text" autoComplete="name" minLength="2" maxLength="100" required placeholder="Full name"/></label><label>Email address *<input name="email" type="email" autoComplete="email" maxLength="255" required placeholder="name@example.com"/></label><label>Service area *<select name="service" required defaultValue=""><option value="" disabled>Select a service area</option>{["Startup, LLP & company compliance","Corporate records and ROC support","Virtual CFO & finance leadership","Accounting, bookkeeping & MIS","Business advisory & planning","Direct tax","GST compliance","Compliance coordination","Other / not sure"].map(x=><option key={x}>{x}</option>)}</select></label><details><summary>Additional details (optional)</summary><label>Phone<input name="phone" type="tel" autoComplete="tel" maxLength="25"/></label><label>Business / organisation<input name="organisation" type="text" autoComplete="organization" maxLength="150"/></label><label>Preferred follow-up<select name="contact-preference" defaultValue="No preference"><option>No preference</option><option>WhatsApp message</option><option>Phone call requested (not a confirmed appointment)</option></select></label><label>Preferred callback window<select name="preferred-window" defaultValue="No preference"><option>No preference</option><option>Morning (9 AM–12 PM IST)</option><option>Afternoon (12 PM–4 PM IST)</option><option>Evening (4 PM–7 PM IST)</option></select></label><label>Timing or deadline<input name="deadline" maxLength="150" placeholder="e.g. month-end or notice deadline"/></label></details><label>How can we help? *<textarea name="message" minLength="10" maxLength="2000" required rows="5" placeholder="Briefly describe the business question or support needed…"/></label><label className="consent-react"><input type="checkbox" required/> I understand this prepares a WhatsApp message. I will review it and choose whether to send it.</label><button className="button dark" type="submit">Continue to WhatsApp ↗</button></form><aside className="contact-aside-react"><span className="eyebrow">CONNECT WITH PRAVI</span><h2>Start with a clear conversation.</h2><a href="mailto:info@praviba.com">info@praviba.com</a><a href="tel:+919173121611">+91 91731 21611</a><a href="https://wa.me/919173121611" target="_blank" rel="noopener noreferrer">WhatsApp PRAVI ↗</a><a href="https://www.linkedin.com/company/145352736/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><p>Please do not send passwords, bank credentials, identity documents or sensitive records through an initial WhatsApp message.</p></aside></section></main>;
 }
 export function PrivacyPage(){
  return <main><PageHero kicker="PRIVACY & DATA — DRAFT" title="Website privacy information — publication review pending." lead="This page is a draft summary of the website's visible data flows. It is not PRAVI's final privacy policy or a compliance representation. Confirm the hosting, retention, contact and operational details below before publication."/><section className="section wrap"><article className="editorial-detail-react"><div className="article-note-react privacy-status-react" role="note"><strong>Draft — not approved for publication</strong><p>This page is intentionally excluded from search indexing. It describes known website behaviour; it does not confirm provider-side log retention or the firm's full privacy process. PRAVI still needs to confirm its registered contact details, a privacy-request contact and the hosting provider's actual log and retention settings.</p></div>{[
  ["1. Who operates this website?","The website is presented by PRAVI Business Advisors LLP. Its registered or business address and a nominated privacy-request contact have not yet been confirmed for this page."],
  ["2. Enquiry information","The current enquiry form validates the required fields and prepares a message for WhatsApp. It does not post the form to a PRAVI website server or database. No message reaches PRAVI unless the visitor reviews and sends it in WhatsApp."],
  ["3. Information you choose to include","The form can include your name, email, selected service and requirement description, plus optional contact and timing details. Do not include passwords, bank credentials, government identity numbers, confidential client data or sensitive financial records in an initial enquiry."],
- ["4. WhatsApp and external services","WhatsApp, social networks, hosting providers and other external services operate under their own terms and privacy practices. Review their policies before sharing information through those services."],
- ["5. Browser-based tools and PDF workspace","The PDF workspace is designed for browser-side processing and loads third-party libraries from a content delivery network. Confirm the deployed scripts, file-handling behaviour and any network transfer before relying on a statement that files never leave the device."],
- ["6. Hosting and server logs","The site is currently published through GitHub Pages. The hosting provider may process technical information such as IP address, browser details, request time and security or error logs. The provider-side log fields, access, retention and deletion arrangements still need to be confirmed."],
- ["7. Cookies and analytics","Do not assume analytics or non-essential cookies are active or inactive without checking the live configuration and third-party scripts. Update this notice to reflect the verified implementation."],
- ["8. Requests and contact","For a privacy-related query, use the published PRAVI contact channel at info@praviba.com and identify the request as privacy-related. PRAVI should document how it verifies, routes and responds to such requests before approving this notice."]
+ ["4. WhatsApp and external services","If you continue to WhatsApp, that service processes information under its own terms, privacy notice and settings. Social networks and third-party content delivery networks also operate under their own terms. Review those policies before sharing information through external services."],
+ ["5. Browser-based workpapers and document processing","The PDF and OCR workspaces are designed to process selected files in the browser; the site does not provide a PRAVI cloud file store or intentionally upload selected documents to a PRAVI server. The tools load JavaScript libraries and, for OCR, language data from third-party CDNs. Those requests can expose technical connection information to the CDN providers. The compliance tracker stores entries in the visitor's browser storage on that device; it is not a shared PRAVI database. Do not enter confidential client information unless you have assessed the device, browser and storage risks, and export/securely manage any backup."],
+ ["6. Insights publishing dashboard","A public Firebase Web App client configuration is present in the repository; it is not a private credential. The article dashboard is designed to use Google sign-in and Cloud Firestore. However, Google sign-in settings, Firestore provisioning, authorised domains, deployed rules and the authorised/unauthorised access matrix have not been independently confirmed. If enabled, published article fields are intended to be publicly readable and drafts are intended to be restricted by Firestore rules. Do not use this article CMS for client files, tax records or confidential engagement data."],
+ ["7. Hosting and server logs","The website is currently published through GitHub Pages. The hosting provider may process technical information such as IP address, browser details, request time and security or error logs. Provider-side log fields, access, retention and deletion arrangements still need confirmation. The repository's _headers, .htaccess and firebase.json response-header settings are not applied by GitHub Pages, so they do not establish that custom security headers are active on the live website."],
+ ["8. Cookies, analytics and browser storage","The public website code does not intentionally add analytics or advertising pixels. This should be rechecked if scripts or integrations change. The compliance tracker uses browser-local storage; its records remain on the visitor's device unless the visitor exports or otherwise shares them."],
+ ["9. Requests and contact","For a privacy-related query, visitors may use info@praviba.com and identify the request as privacy-related. PRAVI should confirm a dedicated privacy-request contact and document how it verifies, routes and responds to such requests before approving this notice."]
  ].map(([h,p])=><section key={h}><h2>{h}</h2><p>{p}</p></section>)}</article></section></main>;
 }
 

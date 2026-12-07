@@ -1,7 +1,19 @@
 # PRAVI BUSINESS ADVISORS LLP — Website
 
-A staged React + Vite website migration. The homepage and core service/about pages are React components with Motion-based interaction; remaining legacy pages and tools are retained as static routes during the migration so existing workflows are not discarded. Run `npm install` and `npm run dev` for local development, or `npm run build` to create the production bundle and stage legacy routes. The currency converter requires an internet connection for timestamped exchange-rate data.
+A staged React + Vite website migration. The homepage and core service/about pages are React components with Motion-based interaction; remaining legacy pages and tools are retained as static routes during the migration so existing workflows are not discarded. Use Node.js 22 and npm 10. Run `npm ci` to install the exact dependencies in `package-lock.json`, then `npm run dev` for local development or `npm run build` to create the production bundle and stage legacy routes. The currency converter requires an internet connection for timestamped exchange-rate data.
 
+## Quality and release checks
+
+- `npm ci` installs the committed dependency lockfile; do not use an uncommitted dependency resolution for release builds.
+- `npm run test:tool-coverage` verifies all nine primary workpaper routes and the additional depreciation register.
+- `npm run test:firebase-security` checks that the client-side administrator allowlist matches Firestore rules and that public reads/writes remain restricted.
+- `npm run test:firestore-rules` runs authenticated, unauthenticated, draft-read and write-access cases against the local Firestore Emulator using a `demo-` project; it never targets production.
+- `npm run test:published-articles` verifies Firestore document decoding, HTML escaping, published-only static article generation and metadata.
+- Published CMS articles are prerendered into crawlable static pages when the public Firestore query is available; the Insights page retains a client-side fallback if static generation is unavailable. For reliable build-time article generation when public REST access is denied, configure the optional read-only `FIREBASE_SERVICE_ACCOUNT_JSON` GitHub secret as documented in `FIREBASE_CMS_SETUP.md`; it is passed only to trusted `main` builds.
+- Instagram automation creates a weekly review artifact. Publishing requires a separate manual workflow with explicit approval; approved media and the duplicate-prevention ledger are isolated on the `instagram-media` branch.
+- `npm run test:e2e` runs the Chromium route, responsive and workpaper workflow checks.
+- GitHub Actions builds the site once, validates it and deploys the exact artifact produced by the passing quality workflow.
+- GitHub Pages does not apply the repository's `_headers`, `.htaccess` or Firebase Hosting `firebase.json` response-header configuration. The build therefore adds a per-page CSP meta policy and referrer meta policy (excluding Office Print); meta policies cannot enforce `frame-ancestors`, `X-Frame-Options`, HSTS, `Permissions-Policy` or `nosniff` response headers. Use a host that supports response headers before claiming full header-level protection.
 ## React migration status
 - The homepage and 21 direct-load `.html` routes use React (22 rendered routes total), including About, Services, Who we help, Virtual CFO, Startup Support, Direct Tax, GST Compliance, Accounting & MIS, Business Advisory, Resources, Insights and Contact.
 - Specialist financial workpapers and browser-based tools remain legacy static routes so their existing calculation and file-handling workflows are preserved.

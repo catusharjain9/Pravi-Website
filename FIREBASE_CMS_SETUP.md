@@ -1,37 +1,49 @@
-# PRAVI Insights CMS — setup and security
+# PRAVI Insights CMS — setup, publishing and security
 
-This adds a private article-management dashboard to the existing static PRAVI website. The public Insights page retains its three existing static articles and automatically appends CMS articles only when they are published. New CMS articles are displayed at `article.html?slug=article-slug`.
+The CMS is a lightweight article manager. Google sign-in protects the dashboard, Firestore rules control document access, and only records marked `status == "published"` are public.
 
-## Current status
+## Current verified state
 
-- Dashboard UI and Firebase client integration are included.
-- The authorised initial administrator is `catusharjain9@gmail.com`.
-- The Firebase Web App configuration is populated in `assets/js/firebase-config.js`. Google sign-in, Firestore creation, authorised-domain configuration and rules deployment still require setup in Firebase Console.
-- Google sign-in, Firestore, domain, rules deployment and live publishing have **not** been configured or tested. The dashboard will not be operational until the remaining setup below is completed.
-- The second administrator has not been added. When supplied, add the exact verified email to both `assets/js/admin-cms.js` (`ADMIN_EMAILS`) and `firestore.rules` (`isAdmin()`), then deploy rules.
+- The Firebase Web App client configuration is populated in `assets/js/firebase-config.js`. This is public browser configuration, not a private credential.
+- The checked-in Firestore rules have passed local Firebase Emulator tests for anonymous visitors, ordinary users, verified administrators, unverified administrators, published reads, private drafts and write restrictions.
+- **Production Firebase configuration has not been independently verified.** The current CI build's unauthenticated Firestore REST query returned HTTP 403 (Missing or insufficient permissions). This means production rules/API access still needs to be checked; do not assume the live CMS is operational.
+- The React Insights page can display static CMS article cards generated during the website build. When generation is unavailable, it retains a client-side Firestore fallback.
+- The dynamic fallback route `article.html?slug=...` remains available and stays noindex until a published document loads successfully.
+- Office Print is outside this CMS and is not part of these changes.
 
-## Setup steps
+## Production Firebase setup
 
-1. Create a Firebase project in https://console.firebase.google.com/.
-2. Register a Web app in Project settings. Copy its `apiKey`, `authDomain`, `projectId`, and `appId` to `assets/js/firebase-config.js`. The Web App config is public client-side configuration, not a secret; never put service-account keys or private credentials in the repository.
-3. In Authentication > Sign-in method, enable Google. Configure the project's support email and authorised domains. For local development, use a local HTTP server rather than opening HTML files directly.
-4. Create a Cloud Firestore database.
-5. Deploy `firestore.rules` before testing. These rules restrict writes to verified `catusharjain9@gmail.com` and allow public reads only of documents with `status == 'published'`. Do not weaken these rules to make the UI work.
-6. Install Node.js and Firebase CLI, then from this folder run `npm install -g firebase-tools`, `firebase login`, `firebase use --add` (choose your project), and `firebase deploy --only firestore:rules,firestore:indexes,hosting`.
-7. Test the dashboard at `/admin.html` using the authorised account. Verify a draft cannot be read while signed out, a published article appears on `insights.html`, and a non-authorised Google account cannot list, edit or publish articles.
-8. Test a published article at `/article.html?slug=your-slug`, mobile layout, browser console, and HTTPS after connecting the domain.
+1. Open the existing project in Firebase Console and confirm its project ID matches `pravi-website-9bc54` in `assets/js/firebase-config.js`.
+2. Enable Google sign-in in Authentication and add the actual website host (currently `catusharjain9.github.io`) to the authorised domains. Configure the support email.
+3. Confirm Cloud Firestore is created in the expected project.
+4. Review `firestore.rules` and deploy only the Firestore rules and indexes from a trusted local machine:
+   `firebase deploy --only firestore:rules,firestore:indexes --project pravi-website-9bc54`
+   Do not weaken the rules to make the dashboard work. The rules should permit public reads only for published articles and restrict all writes to the verified authorised administrator.
+5. Test production access explicitly: anonymous visitors can query published articles but cannot read drafts or write; an ordinary Google account cannot list/edit/publish; the verified administrator can create, edit, publish and unpublish.
+6. Test the dashboard at `/admin.html`, publish a non-confidential test article, and verify it appears on `/insights.html`.
 
-## Hosting and data notes
+## Optional static SEO generation with a read-only service account
 
-- The dashboard is reachable by URL but private content is intended to be protected by Google sign-in plus Firestore rules. A hidden URL is not the security boundary. Before real use, test rules with the Firebase Emulator or a non-production project, including unauthenticated reads, non-admin reads/writes, admin CRUD, and published-only public reads.
-- This is a lightweight CMS: body content uses plain text with blank lines between paragraphs; lines starting with `## ` or `### ` become headings. It intentionally does not accept arbitrary HTML.
-- Published CMS article pages use `article.html?slug=...`. The page now stays `noindex` until it successfully loads a published document, then sets its title, description, canonical URL and robots metadata from the published record. Search engines may need to render JavaScript to see this metadata, and query-string URLs are less robust than generated static pages. For reliable indexing, add a tested publishing/build step that emits a dedicated HTML file for each article before enabling indexing at scale.
-- Existing static articles remain unchanged and do not yet appear in the CMS admin list. The dashboard manages new CMS articles only.
-- Configure Firestore billing/usage alerts, restrict Firebase authorised domains, enable account security, and review privacy disclosures before inviting real users. Do not upload confidential client records to this article CMS.
-- Google Workspace alone does not provide website hosting. Firebase Hosting and Firestore are separate services; review Firebase pricing/quotas for your usage.
+For reliable static article pages in GitHub Pages builds, the build can use a Firebase Admin service account. This is optional but recommended while the public REST query returns 403.
 
-## First administrator
+1. In Google Cloud IAM for the same Firebase project, create a dedicated service account for website build-time article reads.
+2. Grant the minimum read-only Firestore role needed to list/read the `articles` collection (prefer `Cloud Datastore Viewer`; do not grant Editor/Owner).
+3. Create a JSON key for that service account and store the complete JSON document as a GitHub Actions secret named `FIREBASE_SERVICE_ACCOUNT_JSON` in the PRAVI repository.
+4. Never commit the service-account JSON, paste it into source files, or place it in a public issue or chat.
+5. The quality workflow passes this secret only on a trusted `push` to `main`; pull-request builds receive an empty value. The generator verifies that the service-account project ID matches the configured Firebase project and queries only documents with `status == "published"`.
+6. The generator emits one `insight-<slug>.html` page per published article, adds Article JSON-LD/canonical metadata, creates `assets/published-articles-index.json`, and includes the generated pages in `sitemap.xml`. It uses an allowlist of article fields and escapes article content before writing HTML.
+7. If the secret is not configured, the build tries the public Firestore query. If that is denied, it writes an empty static index and keeps the client-side fallback; the website build does not fail.
 
-`catusharjain9@gmail.com`
+The Admin SDK bypasses Firestore Security Rules. Keep the service account read-only and the generator's published-only filter in place. Do not use an Owner or Editor service account for this workflow.
 
-Second administrator: not yet supplied.
+## Article content and privacy
+
+- Article body content is plain text. Blank lines separate paragraphs; lines beginning with `## ` or `### ` become headings; bullet lines beginning with `- ` or `* ` become lists.
+- Arbitrary HTML is not accepted. The static generator HTML-escapes content before rendering.
+- Publish only educational, non-confidential content. Never upload client accounting records, PAN/Aadhaar, bank statements, tax notices or other confidential documents to this CMS.
+- Confirm author, reviewer, dates, legal references and factual claims before publishing.
+- Complete the website privacy notice and Firebase data-flow disclosure before inviting external contributors.
+
+## Hosting boundary
+
+The public website is deployed on GitHub Pages, not Firebase Hosting. Do not deploy Firebase Hosting as part of the CMS setup. Firebase is used only for Authentication and Firestore unless hosting is deliberately migrated later.

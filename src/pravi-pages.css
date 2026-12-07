@@ -1,17 +1,4 @@
 /* PRAVI inner-page design system — information-led editorial layouts */
-:root{
-  --pr-paper:#FFFBF3;
-  --pr-paper-soft:#F8F2E7;
-  --pr-white:#FFFFFF;
-  --pr-yellow:#F2C653;
-  --pr-yellow-pale:#FFF0C8;
-  --pr-yellow-wash:#FFF8E5;
-  --pr-ink:#1A2325;
-  --pr-muted:#64706D;
-  --pr-line:#E8E1D5;
-  --pr-green:#486C63;
-  --pr-width:1220px;
-}
 main:not(.pr-home){background:var(--pr-paper);color:var(--pr-ink)}
 main:not(.pr-home) .wrap{width:min(var(--pr-width),calc(100% - 56px));margin-inline:auto}
 main:not(.pr-home) .section{padding:clamp(68px,7vw,98px) 0}

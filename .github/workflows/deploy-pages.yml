@@ -8,6 +8,7 @@ on:
   workflow_dispatch:
 
 permissions:
+  actions: read
   contents: read
   pages: write
   id-token: write
@@ -20,23 +21,42 @@ jobs:
   build:
     if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: read
+      pages: write
+      id-token: write
     steps:
-      - name: Check out validated source
+      - name: Check out source for manual deployment only
+        if: ${{ github.event_name == 'workflow_dispatch' }}
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          ref: main
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
-      - name: Set up Node.js
+      - name: Set up Node.js for manual deployment only
+        if: ${{ github.event_name == 'workflow_dispatch' }}
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Install dependencies
-        run: npm install
-      - name: Install Chromium for production prerendering
+      - name: Install dependencies for manual deployment only
+        if: ${{ github.event_name == 'workflow_dispatch' }}
+        run: npm ci --no-audit --no-fund
+      - name: Install Chromium for manual production prerendering only
+        if: ${{ github.event_name == 'workflow_dispatch' }}
         run: npx playwright install --with-deps chromium
-      - name: Build, generate sitemap and prerender React routes
+      - name: Build manually requested deployment
+        if: ${{ github.event_name == 'workflow_dispatch' }}
         run: npm run build
+      - name: Download the exact artifact that passed quality gates
+        if: ${{ github.event_name == 'workflow_run' }}
+        uses: actions/download-artifact@v4
+        with:
+          name: pravi-pages-site
+          path: ./dist
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
+          run-id: ${{ github.event.workflow_run.id }}
       - name: Upload production site artifact
         uses: actions/upload-pages-artifact@v3
         with:
@@ -79,6 +99,11 @@ jobs:
           fetch_page "$base/tools.html"
           grep -qi 'PRAVI' "$body"
 
+          for route in ocr-tools.html gst-reconciliation.html tax-calculators.html depreciation-calculator.html currency-converter.html cashflow-planner.html mis-generator.html compliance-tracker.html pdf-tools.html depreciation-register.html; do
+            fetch_page "$base/$route"
+            grep -qi '<h1' "$body"
+          done
+
           fetch_page "$base/robots.txt"
           grep -q 'Sitemap:' "$body"
 
@@ -91,4 +116,4 @@ jobs:
             exit 1
           fi
           grep -qi 'Page not found' "$body"
-          echo "GitHub Pages smoke test passed: homepage, sector route, legacy tools, robots, sitemap and branded 404."
+          echo "GitHub Pages smoke test passed: homepage, sector route, all finance workpapers, robots, sitemap and branded 404."
