@@ -6,7 +6,8 @@ A staged React + Vite website migration. The homepage and core service/about pag
 
 - `npm ci` installs the committed dependency lockfile; do not use an uncommitted dependency resolution for release builds.
 - `npm run test:tool-coverage` verifies all nine primary workpaper routes and the additional depreciation register.
-- `npm run test:firebase-security` checks that the client-side administrator allowlist matches Firestore rules and that public reads/writes remain restricted. This is a static configuration check, not a substitute for Firebase Emulator or live-project access tests.
+- `npm run test:firebase-security` checks that the client-side administrator allowlist matches Firestore rules and that public reads/writes remain restricted.
+- `npm run test:firestore-rules` runs authenticated, unauthenticated, draft-read and write-access cases against the local Firestore Emulator using a `demo-` project; it never targets production.
 - `npm run test:e2e` runs the Chromium route, responsive and workpaper workflow checks.
 - GitHub Actions builds the site once, validates it and deploys the exact artifact produced by the passing quality workflow.
 - GitHub Pages does not apply the repository's `_headers`, `.htaccess` or Firebase Hosting `firebase.json` response-header configuration. The build therefore adds a per-page CSP meta policy and referrer meta policy (excluding Office Print); meta policies cannot enforce `frame-ancestors`, `X-Frame-Options`, HSTS, `Permissions-Policy` or `nosniff` response headers. Use a host that supports response headers before claiming full header-level protection.
