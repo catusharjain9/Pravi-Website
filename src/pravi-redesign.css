@@ -1,5 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
-:root{color-scheme:light;--pr-paper:#FFFBF3;--pr-paper-deep:#F8F2E7;--pr-white:#FFF;--pr-yellow:#F2C653;--pr-yellow-pale:#FFF0C8;--pr-yellow-wash:#FFF8E5;--pr-ink:#1A2325;--pr-muted:#64706D;--pr-line:#E8E1D5;--pr-green:#486C63;--pr-shadow:0 22px 60px rgba(26,35,37,.09);--pr-width:1220px}
+:root{color-scheme:light;--pr-paper:#FFFBF3;--pr-paper-deep:#F8F2E7;--pr-paper-soft:var(--pr-paper-deep);--pr-white:#FFF;--pr-yellow:#F2C653;--pr-yellow-pale:#FFF0C8;--pr-yellow-wash:#FFF8E5;--pr-ink:#1A2325;--pr-muted:#64706D;--pr-line:#E8E1D5;--pr-green:#486C63;--pr-shadow:0 22px 60px rgba(26,35,37,.09);--pr-width:1220px}
 html,body,#root{min-height:100%;background:var(--pr-paper);color:var(--pr-ink)}body{font-family:Poppins,ui-sans-serif,system-ui,sans-serif}a{color:inherit}:focus-visible{outline:3px solid var(--pr-yellow)!important;outline-offset:4px}
 .header{height:auto!important;min-height:92px;background:rgba(255,251,243,.96)!important;border-bottom:1px solid var(--pr-line)!important;box-shadow:none!important;position:sticky;top:0;z-index:40;backdrop-filter:blur(16px)}
 .navrow{width:min(var(--pr-width),calc(100% - 56px))!important;min-height:92px;height:auto!important}
