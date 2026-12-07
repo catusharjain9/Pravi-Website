@@ -21,7 +21,7 @@ const routePaths = [
 for (const path of routePaths) {
   assert.ok(app.includes(`path="${path}"`), `Missing React route: ${path}`);
 }
-for (const path of ["gst-reconciliation.html","tax-calculators.html","depreciation-calculator.html","currency-converter.html","cashflow-planner.html","mis-generator.html","compliance-tracker.html","pdf-tools.html"]) {
+for (const path of ["ocr-tools.html","gst-reconciliation.html","tax-calculators.html","depreciation-calculator.html","currency-converter.html","cashflow-planner.html","mis-generator.html","compliance-tracker.html","pdf-tools.html"]) {
   assert.ok(existsSync(new URL(`../${path}`, import.meta.url)), `Missing retained tool page: ${path}`);
   assert.ok(tools.includes(path), `Tools hub no longer links to: ${path}`);
 }
@@ -61,4 +61,4 @@ assert.ok(gstPage.includes("cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.m
 assert.ok(!gstPage.includes("xlsx@0.18.5"), "Vulnerable npm SheetJS version must not remain");
 assert.ok(depreciationSource.includes("import './csv-safety.js'") && depreciationSource.includes("window.PraviCSV.cell(v)"), "Depreciation CSV exports must use shared formula-neutralising CSV utility");
 assert.ok(complianceSource.includes("Reference frequency:") && complianceSource.includes("localStorage"), "Compliance tracker must disclose manual recurrence and browser-local persistence");
-console.log("React routes, approved PRAVI lock-up, founder-first homepage, 9 tools, sitemap and privacy indexing checks passed.");
+console.log("React routes, approved PRAVI lock-up, founder-first homepage, nine primary tools, sitemap and privacy indexing checks passed.");
