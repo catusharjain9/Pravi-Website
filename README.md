@@ -9,7 +9,7 @@ A staged React + Vite website migration. The homepage and core service/about pag
 - `npm run test:firebase-security` checks that the client-side administrator allowlist matches Firestore rules and that public reads/writes remain restricted. This is a static configuration check, not a substitute for Firebase Emulator or live-project access tests.
 - `npm run test:e2e` runs the Chromium route, responsive and workpaper workflow checks.
 - GitHub Actions builds the site once, validates it and deploys the exact artifact produced by the passing quality workflow.
-- GitHub Pages does not apply the repository's `_headers`, `.htaccess` or Firebase Hosting `firebase.json` response-header configuration. See `DEPLOYMENT-SECURITY-AND-RELEASE-NOTES.md` before making any security-header claims.
+- GitHub Pages does not apply the repository's `_headers`, `.htaccess` or Firebase Hosting `firebase.json` response-header configuration. The build therefore adds a per-page CSP meta policy and referrer meta policy (excluding Office Print); meta policies cannot enforce `frame-ancestors`, `X-Frame-Options`, HSTS, `Permissions-Policy` or `nosniff` response headers. Use a host that supports response headers before claiming full header-level protection.
 ## React migration status
 - The homepage and 21 direct-load `.html` routes use React (22 rendered routes total), including About, Services, Who we help, Virtual CFO, Startup Support, Direct Tax, GST Compliance, Accounting & MIS, Business Advisory, Resources, Insights and Contact.
 - Specialist financial workpapers and browser-based tools remain legacy static routes so their existing calculation and file-handling workflows are preserved.
