@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 import fs from "node:fs";
 
 function makePdf(label) {
-  const stream = "BT\n/F1 18 Tf\n50 200 Td\n(" + label + ") Tj\nET";
+  const stream = "BT\n/F1 18 Tf\n50 200 Td\n(" + label + ") Tj\nET\n";
   const objects = [
     "<< /Type /Catalog /Pages 2 0 R >>",
     "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
