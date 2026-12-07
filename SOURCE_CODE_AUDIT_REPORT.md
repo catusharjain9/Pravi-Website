@@ -13,7 +13,7 @@
 
 ## Important limits / outstanding release gates
 
-- Firebase configuration is still placeholder data. Do not deploy the article dashboard as operational until Firebase Authentication and Firestore are configured.
+- Firebase Web App client configuration is populated in `assets/js/firebase-config.js`; this is public client-side configuration, not a private credential. Google sign-in, Firestore provisioning, authorised domains and live rules deployment have not been confirmed. Do not treat the CMS as operational until those services are configured and the authorised/unauthorised access matrix is tested.
 - The administrator allowlist currently contains only `catusharjain9@gmail.com`; a second administrator must be added consistently to the client allowlist and `firestore.rules` after the owner supplies the account.
 - Firestore rules have not been emulator-tested in this environment. Run the documented authorised/unauthorised tests before enabling the CMS.
 - CMS articles currently use `article.html?slug=...` and are rendered client-side. The static sitemap does not include these query-string pages. For dependable SEO, add a trusted static article build/export workflow from reviewed published content before launch.
@@ -25,7 +25,7 @@
 
 ## Required release test matrix
 
-1. Install the pinned development dependency and create a lockfile in an internet-enabled build environment; then run `npm run audit`. The lockfile could not be generated in this environment because the package installation timed out.
+1. Run `npm ci` from the committed `package-lock.json`, then run `npm run audit`. The improvement branch now verifies the clean install in GitHub Actions.
 2. `npm run test:csv` including formula payloads beginning with `=`, `+`, `-`, `@`, whitespace and tabs; verify ordinary negative amounts remain numeric.
 3. Simulate `localStorage.setItem` throwing and verify each compliance tracker action rolls back and shows an error.
 4. Import invalid dates including `2026-02-31` and `2026-13-01`; both must be rejected.
