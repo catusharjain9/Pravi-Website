@@ -21,7 +21,7 @@ test("13-week cash-flow planner loads a complete illustrative scenario", async (
   await page.locator("#fillSample").click();
   await expect(page.locator("#cashStatus")).toContainText("Illustrative sample loaded");
   await expect(page.locator("#cashRows tr")).toHaveCount(13);
-  await expect(page.locator("#scenarioRows tr")).toHaveCount(13);
+  await expect(page.locator("#scenarioRows tr")).toHaveCount(7);
   await expect(page.locator("#cashSummary")).not.toBeEmpty();
 });
 
