@@ -41,7 +41,7 @@ jobs:
           node-version: 22
       - name: Install dependencies for manual deployment only
         if: ${{ github.event_name == 'workflow_dispatch' }}
-        run: npm install --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
       - name: Install Chromium for manual production prerendering only
         if: ${{ github.event_name == 'workflow_dispatch' }}
         run: npx playwright install --with-deps chromium
