@@ -82,6 +82,8 @@ jobs:
         run: node scripts/test-csp-hashes.mjs
       - name: Verify static SEO output
         run: npm run test:seo
+      - name: Verify safe static publishing of approved CMS articles
+        run: npm run test:published-articles
       - name: Run responsive and route browser tests
         run: npm run test:e2e
       - name: Publish the exact site artifact validated by this workflow
