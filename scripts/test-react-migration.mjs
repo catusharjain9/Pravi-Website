@@ -37,6 +37,7 @@ const pagesSource = read("../src/pages.jsx");
 assert.ok(pagesSource.includes("Startup & corporate compliance") && pagesSource.includes("Virtual CFO & finance leadership"), "Service portfolio must lead with startup compliance and finance leadership");
 assert.ok(pagesSource.indexOf("Startup & corporate compliance") < pagesSource.indexOf("Virtual CFO & finance leadership"), "Startup compliance must be the first service group");
 assert.ok(pagesSource.includes("startup entity and ROC compliance"), "Founder resources positioning must include entity and ROC compliance");
+assert.ok(pagesSource.includes("published-articles-index.json") && pagesSource.includes("data-cms-index-ready"), "React Insights must load and prerender the published CMS article index");
 assert.ok(pagesSource.includes("export function WhoWeHelpPage") && pagesSource.includes("sectorPathways"), "Sector-specific service pathways missing");
 assert.ok(pagesSource.includes("client case studies") && pagesSource.includes("manufacturing"), "Sector page must state its illustrative scope and cover operating contexts");
 assert.ok(redesignSource.includes("Different stages.") && redesignSource.includes("ROC calendar"), "Founder pathway content is incomplete");
