@@ -37,7 +37,8 @@
     "firebase-tools": "15.38.1",
     "@playwright/test": "^1.56.1",
     "@firebase/rules-unit-testing": "6.0.0",
-    "firebase": "13.2.0"
+    "firebase": "13.2.0",
+    "firebase-admin": "14.5.1"
   },
   "engines": {
     "node": ">=22 <23",
