@@ -46,6 +46,11 @@ assert.ok(redesignSource.includes("pr-service-card-${item.number}") && redesignS
 const appSource = read("../src/App.jsx");
 assert.ok(appSource.includes("SiteScrollProgress") && appSource.includes("useScroll"), "Scroll progress indicator missing");
 assert.ok(existsSync(new URL("../src/pravi-pages.css", import.meta.url)), "PRAVI inner-page design system missing");
+const redesignCss = read("../src/pravi-redesign.css");
+const pagesCss = read("../src/pravi-pages.css");
+assert.ok(redesignCss.includes("--pr-paper-soft:var(--pr-paper-deep)"), "Shared React design tokens must expose the inner-page paper alias");
+assert.ok(!pagesCss.includes(":root{"), "Inner-page CSS must consume shared brand tokens instead of redefining them");
+
 const homeSource = read("../src/HomeRedesign.jsx");
 assert.ok(!homeSource.includes("pravi-doodle-") && !homeSource.includes("doodle"), "Founder-first homepage must not reintroduce decorative doodle assets");
 assert.ok(!pagesSource.includes("pravi-doodle-") && !pagesSource.includes("doodleFor"), "Inner pages must not reintroduce decorative doodle assets");
