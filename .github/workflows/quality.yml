@@ -31,6 +31,8 @@ jobs:
           python-version: "3.12"
       - name: Install frontend dependencies
         run: npm ci --no-audit --no-fund
+      - name: Audit runtime dependencies for high and critical advisories
+        run: npm audit --omit=dev --audit-level=high
       - name: Install Chromium for prerendering and responsive browser tests
         run: npx playwright install --with-deps chromium
       - name: Build, generate sitemap and prerender React routes
