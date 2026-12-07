@@ -53,6 +53,10 @@ try {
       document.querySelector('link[rel="canonical"]')?.href
     ), null, { timeout: 10000 });
 
+    if (route === "insights.html") {
+      await page.waitForFunction(() => document.querySelector("[data-cms-index-ready]")?.getAttribute("data-cms-index-ready") === "true", null, { timeout: 8000 });
+    }
+
     const publicUrl = route === "/" ? publicBase : new URL(route, publicBase).href;
     const html = await page.evaluate(({ publicUrl, publicBase }) => {
       const setMeta = (selector, kind, key, value) => {
