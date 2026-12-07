@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <meta name="description" content="Browser-based OCR workspace from PRAVI. Extract text from scanned PDFs and images locally, review confidence and export structured Excel workpapers."/>
+  <meta name="robots" content="index,follow"/>
+  <meta name="theme-color" content="#FFFFFF"/>
+  <title>Browser OCR Workspace | PRAVI Business Advisors LLP</title>
+  <link rel="icon" href="assets/img/favicon.svg"/>
+  <link rel="stylesheet" href="assets/css/style.css"/>
+  <link rel="stylesheet" href="assets/css/pravi-yellow-system.css"/>
+  <link rel="stylesheet" href="assets/css/pravi-ocr.css"/>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a aria-label="PRAVI Business Advisors LLP home" class="brand" href="./"><img alt="PRAVI Business Advisors LLP" class="brand-logo" height="200" src="assets/img/pravi-approved-lockup.webp" width="400"/></a>
+    <button aria-controls="ocr-navigation" aria-expanded="false" aria-label="Open navigation menu" class="menu-toggle" data-menu-toggle type="button"><span aria-hidden="true">☰</span></button>
+    <nav aria-label="Primary navigation" class="primary-nav" data-primary-nav id="ocr-navigation">
+      <a class="nav-link" href="services.html">Services</a>
+      <a class="nav-link" href="tools.html">Tools</a>
+      <a class="nav-link" href="resources.html">Resources</a>
+      <div class="nav-actions"><a class="btn btn-dark" href="contact.html">Get in touch ↗</a></div>
+    </nav>
+  </div>
+</header>
+<main class="ocr-page">
+  <section class="ocr-hero">
+    <div class="container">
+      <p class="ocr-kicker">PRAVI / DOCUMENT WORKPAPER</p>
+      <h1>Browser OCR Workspace</h1>
+      <p>Extract searchable text from scanned PDFs and images, inspect page-level results and export reviewable workpapers. Your documents are processed on this device; they are not uploaded to a PRAVI server.</p>
+      <div class="ocr-trust"><span>✓ Local document processing</span><span>✓ Multi-page PDFs</span><span>✓ Excel and text export</span><span>✓ English, Hindi and Gujarati</span></div>
+    </div>
+  </section>
+
+  <section class="container ocr-main">
+    <div class="ocr-intro">
+      <div><p class="ocr-kicker">01 / SOURCE DOCUMENTS</p><h2>Choose files to read</h2><p>Upload scanned PDFs or image files. Digital PDFs are read directly before OCR is considered, avoiding unnecessary recognition errors.</p></div>
+      <div class="ocr-local-pill"><span></span> Runs in this browser</div>
+    </div>
+
+    <div class="ocr-workspace">
+      <div class="ocr-input-column">
+        <label class="ocr-dropzone" id="ocr-dropzone" for="ocr-files">
+          <input id="ocr-files" type="file" accept=".pdf,image/png,image/jpeg,image/webp" multiple/>
+          <span class="ocr-upload-icon" aria-hidden="true">↑</span>
+          <strong>Drop files here or browse</strong>
+          <span>PDF, PNG, JPG and WEBP · Up to 30 MB per file · 50 PDF pages per file</span>
+        </label>
+        <div class="ocr-file-toolbar"><span id="ocr-file-count">No files selected</span><button class="ocr-text-button" id="ocr-clear-files" type="button" disabled>Clear files</button></div>
+        <div class="ocr-file-list" id="ocr-file-list" aria-live="polite"></div>
+      </div>
+
+      <aside class="ocr-settings">
+        <p class="ocr-kicker">02 / RECOGNITION SETTINGS</p>
+        <label class="ocr-field">Recognition language
+          <select id="ocr-language">
+            <option value="eng" selected>English</option>
+            <option value="hin">Hindi</option>
+            <option value="guj">Gujarati</option>
+            <option value="eng+hin">English + Hindi</option>
+            <option value="eng+guj">English + Gujarati</option>
+            <option value="eng+hin+guj">English + Hindi + Gujarati</option>
+          </select>
+          <small>Language data is downloaded from the public Tesseract model repository on first use and may be cached by your browser.</small>
+        </label>
+        <label class="ocr-field">PDF page rendering quality
+          <select id="ocr-scale">
+            <option value="1.5">Standard – faster</option>
+            <option value="2" selected>High – recommended</option>
+            <option value="2.5">Very high – slower and uses more memory</option>
+          </select>
+          <small>Higher rendering resolution can improve small-print recognition but increases memory and processing time.</small>
+        </label>
+        <label class="ocr-check"><input id="ocr-force" type="checkbox"/> Force OCR on digital PDF pages</label>
+        <div class="ocr-note"><strong>Accuracy control</strong><span>Digital text is extracted directly by default. Scanned pages are processed sequentially. Low-confidence lines are flagged for human review.</span></div>
+        <button class="ocr-primary" id="ocr-run" type="button" disabled><span>Run OCR</span><span aria-hidden="true">→</span></button>
+        <p class="ocr-progress-label" id="ocr-progress-label" aria-live="polite">Ready when files are selected.</p>
+        <div class="ocr-progress-track"><div id="ocr-progress-bar"></div></div>
+      </aside>
+    </div>
+
+    <section class="ocr-results" id="ocr-results" hidden>
+      <div class="ocr-results-head">
+        <div><p class="ocr-kicker">03 / EXTRACTION REVIEW</p><h2>Processing results</h2><p id="ocr-summary">Your extracted text will appear here.</p></div>
+        <div class="ocr-export-actions">
+          <button class="ocr-secondary" id="ocr-copy" type="button">Copy all text</button>
+          <button class="ocr-secondary" id="ocr-download-txt" type="button">Download TXT</button>
+          <button class="ocr-primary ocr-export" id="ocr-download-xlsx" type="button">Export Excel ↗</button>
+        </div>
+      </div>
+      <div class="ocr-metrics" id="ocr-metrics"></div>
+      <div class="ocr-result-layout">
+        <div class="ocr-page-list" id="ocr-page-list"></div>
+        <div class="ocr-page-detail">
+          <div class="ocr-page-detail-head"><strong id="ocr-detail-title">Select a page</strong><span id="ocr-detail-meta"></span></div>
+          <pre id="ocr-detail-text">Extracted page text will appear here.</pre>
+          <div class="ocr-line-table-wrap"><table class="ocr-line-table"><thead><tr><th>Line</th><th>Recognised text</th><th>Confidence</th></tr></thead><tbody id="ocr-line-body"></tbody></table></div>
+        </div>
+      </div>
+      <p class="ocr-disclaimer">OCR is an assistive extraction process, not a verified accounting record. Handwriting, faint print, stamps, ruled tables, multi-column statements and poor scans can produce omissions or substitutions. Always compare extracted figures with the original document before using them in accounts, returns, audit evidence or client deliverables.</p>
+    </section>
+
+    <section class="ocr-how">
+      <p class="ocr-kicker">WORKPAPER CONTROL</p><h2>What this tool does — and does not do</h2>
+      <div class="ocr-how-grid">
+        <article><span>01</span><h3>Reads locally</h3><p>PDF rendering and OCR run in the browser. Files are not sent to a PRAVI backend or stored in an account.</p></article>
+        <article><span>02</span><h3>Preserves evidence</h3><p>Results retain source filename, page number, extraction method, line order and available OCR confidence.</p></article>
+        <article><span>03</span><h3>Requires review</h3><p>Excel output is a review workpaper. It does not automatically post entries, determine tax treatment or certify source data.</p></article>
+      </div>
+    </section>
+  </section>
+</main>
+<footer class="site-footer"><div class="container footer-main">
+  <div class="footer-brand"><a aria-label="PRAVI Business Advisors LLP home" class="brand" href="./"><img alt="PRAVI Business Advisors LLP" class="brand-logo" height="200" src="assets/img/pravi-approved-lockup.webp" width="400"/></a></div>
+  <div><p class="footer-title">Explore</p><ul class="footer-links"><li><a href="services.html">Services</a></li><li><a href="tools.html">All tools</a></li><li><a href="resources.html">Resources</a></li><li><a href="privacy.html">Privacy notice</a></li></ul></div>
+  <div><p class="footer-title">Contact</p><ul class="footer-links"><li><a href="mailto:info@praviba.com">info@praviba.com</a></li><li><a href="contact.html">Contact PRAVI</a></li></ul></div>
+</div><div class="container footer-bottom"><span>© 2026 PRAVI BUSINESS ADVISORS LLP. All rights reserved.</span></div></footer>
+<script defer src="assets/js/site.js"></script>
+<script type="module" src="assets/js/pravi-ocr.js"></script>
+</body>
+</html>

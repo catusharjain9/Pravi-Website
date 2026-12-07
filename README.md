@@ -17,6 +17,7 @@ A staged React + Vite website migration. The homepage and core service/about pag
 - `resources.html` — founder-focused workpaper hub linking to monthly MIS, cash-flow planning, GST reconciliation, compliance tracking and PDF tools; no interactive readiness checklist.
 - `tools.html` — business workpaper hub with a link to the dedicated PDF workspace.
 - `pdf-tools.html` — iLovePDF-inspired, PRAVI-branded PDF workspace for merge, split, browser-based compression, PDF-to-JPG, images-to-PDF, rotate, page numbers, watermark, remove pages and extract pages.
+- `ocr-tools.html` — browser-only OCR workspace for scanned PDFs and images, with page-level text, line-confidence review and Excel/TXT export. Documents are processed locally; OCR libraries and language data load from public CDNs.
 - `mis-generator.html` — monthly MIS generator using a standardized account-summary CSV.
 - `compliance-tracker.html` — configurable client/entity-wise compliance due-date register, saved locally in the browser.
 - `gst-reconciliation.html` — GSTR-2B vs purchase-register reconciliation workpaper with configurable mapping and exception CSV.
