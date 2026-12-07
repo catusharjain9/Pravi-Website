@@ -1,6 +1,7 @@
 import React from "react";
 import { Link, useLocation } from "react-router-dom";
 import { motion, useReducedMotion } from "motion/react";
+import { firebaseConfig } from "../assets/js/firebase-config.js";
 const legacyHref=(path)=>`${import.meta.env.BASE_URL.replace(/\/$/,"")}${path}`;
 
 const heroProfiles = [
@@ -314,9 +315,72 @@ export function ResourcesPage(){
  <section className="section pale-react"><div className="wrap"><SectionTitle kicker="PRACTICAL INSIGHTS" title="Ideas for better financial decisions."/><div className="editorial-grid-react">{articles.map(x=><EditorialCard key={x[3]} item={[...x,"Read article"]} article/>)}</div></div></section>
  <section className="section wrap"><div className="resource-cta-react"><p className="eyebrow">MOVE FROM READING TO DOING</p><h2>Get clear on the next step for your business.</h2><p>Share the broad requirement and the context. Scope, inputs and responsibilities can then be discussed.</p><a href={legacyHref("/contact.html")}>Discuss your requirement ↗</a></div></section></main>;
 }
+function slugifyCmsArticle(value){
+ return String(value||"").normalize("NFKD").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,80);
+}
+function useCmsArticles(){
+ const [cmsArticles,setCmsArticles]=React.useState([]);
+ React.useEffect(()=>{
+  let active=true;
+  const load=async()=>{
+   let staticItems=[];
+   try{
+    const indexUrl=new URL(import.meta.env.BASE_URL+"assets/published-articles-index.json",window.location.origin);
+    const response=await fetch(indexUrl,{cache:"no-store"});
+    if(response.ok){
+     const data=await response.json();
+     if(Array.isArray(data)) staticItems=data.filter(item=>item&&item.slug&&item.filename);
+    }
+   }catch(error){console.warn("Static published article index is unavailable.",error);}
+   if(active){
+    setCmsArticles(staticItems.map(item=>({
+     slug:item.slug,
+     category:item.category||"PRAVI Insights",
+     title:item.title||"Article",
+     summary:item.summary||"",
+     href:"/"+item.filename
+    })));
+    await new Promise(resolve=>window.requestAnimationFrame(resolve));
+    const marker=document.querySelector("[data-cms-index-ready]");
+    if(marker) marker.setAttribute("data-cms-index-ready","true");
+   }
+   if(!firebaseConfig?.apiKey||firebaseConfig.apiKey.startsWith("REPLACE_")) return;
+   try{
+    const [{initializeApp,getApps,getApp},{getFirestore,collection,getDocs,query,where,orderBy}]=await Promise.all([
+     import("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js"),
+     import("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js")
+    ]);
+    const app=getApps().length?getApp():initializeApp(firebaseConfig);
+    const db=getFirestore(app);
+    const snap=await getDocs(query(collection(db,"articles"),where("status","==","published"),orderBy("publishedAt","desc")));
+    const staticSlugs=new Set(staticItems.map(item=>slugifyCmsArticle(item.slug)));
+    const dynamicItems=[];
+    snap.forEach(docSnap=>{
+     const article=docSnap.data();
+     const slug=slugifyCmsArticle(article.slug||docSnap.id);
+     if(staticSlugs.has(slug)) return;
+     dynamicItems.push({
+      slug,
+      category:article.category||"PRAVI Insights",
+      title:article.title||"Article",
+      summary:article.summary||"",
+      href:"/article.html?slug="+encodeURIComponent(docSnap.id)
+     });
+    });
+    if(active&&dynamicItems.length) setCmsArticles(current=>[...current,...dynamicItems]);
+   }catch(error){console.warn("Published CMS articles are unavailable; static articles remain visible.",error);}
+  };
+  load();
+  return ()=>{active=false;};
+ },[]);
+ return cmsArticles;
+}
 export function InsightsPage(){
+ const cmsArticles=useCmsArticles();
  return <main><PageHero kicker="PRAVI INSIGHTS" title="Founder notes for the decisions behind the numbers." lead="Look beyond the transaction. Understand the decision, the evidence behind it and the operating routine that makes the information useful."/>
  <section className="section wrap"><SectionTitle kicker="ARTICLES & EXPLAINERS" title="Start with the question you need to solve." copy="Practical, educational material for founders and finance teams. Verify current rules and requirements against official sources before acting."/><div className="editorial-grid-react">{articles.map(x=><EditorialCard key={x[3]} item={[...x,"Read article"]} article/>)}</div></section>
+ <div data-cms-index-ready="false" hidden aria-hidden="true"></div>
+ {cmsArticles.length>0&&<section className="section wrap"><SectionTitle kicker="LATEST PRAVI INSIGHTS" title="More practical guidance for founders and finance teams."/><div className="editorial-grid-react">{cmsArticles.map(item=><EditorialCard key={item.slug} item={[item.category,item.title,item.summary,item.href,"Read article"]} article/>)}</div></section>}
  <section className="section pale-react"><div className="wrap"><SectionTitle kicker="USE A WORKPAPER" title="Turn the idea into a repeatable process."/><div className="editorial-grid-react">{[["CASH FLOW","13-week cash-flow planner","Organise opening cash, expected receipts, planned payments and weekly forecast actions.","/cashflow-planner.html"],["GST","GST reconciliation workspace","Prepare a structured view of purchase data and mismatches for review.","/gst-reconciliation.html"],["MANAGEMENT REPORTING","MIS generator","Build a reporting pack from organised business information.","/mis-generator.html"]].map(x=><EditorialCard key={x[3]} item={[...x,"Open tool"]}/>)}</div><p className="resource-inline-link"><a href={legacyHref("/tools.html")}>Explore all business tools ↗</a></p></div></section></main>;
 }
 const editorialDetails = {
