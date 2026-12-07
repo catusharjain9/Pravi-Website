@@ -8,6 +8,9 @@ A staged React + Vite website migration. The homepage and core service/about pag
 - `npm run test:tool-coverage` verifies all nine primary workpaper routes and the additional depreciation register.
 - `npm run test:firebase-security` checks that the client-side administrator allowlist matches Firestore rules and that public reads/writes remain restricted.
 - `npm run test:firestore-rules` runs authenticated, unauthenticated, draft-read and write-access cases against the local Firestore Emulator using a `demo-` project; it never targets production.
+- `npm run test:published-articles` verifies Firestore document decoding, HTML escaping, published-only static article generation and metadata.
+- Published CMS articles are prerendered into crawlable static pages when the public Firestore query is available; the Insights page retains a client-side fallback if static generation is unavailable.
+- Instagram automation creates a weekly review artifact. Publishing requires a separate manual workflow with explicit approval; approved media and the duplicate-prevention ledger are isolated on the `instagram-media` branch.
 - `npm run test:e2e` runs the Chromium route, responsive and workpaper workflow checks.
 - GitHub Actions builds the site once, validates it and deploys the exact artifact produced by the passing quality workflow.
 - GitHub Pages does not apply the repository's `_headers`, `.htaccess` or Firebase Hosting `firebase.json` response-header configuration. The build therefore adds a per-page CSP meta policy and referrer meta policy (excluding Office Print); meta policies cannot enforce `frame-ancestors`, `X-Frame-Options`, HSTS, `Permissions-Policy` or `nosniff` response headers. Use a host that supports response headers before claiming full header-level protection.
