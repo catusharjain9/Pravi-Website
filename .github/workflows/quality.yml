@@ -29,6 +29,8 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Install pinned Pillow for Instagram branding tests
+        run: python -m pip install --disable-pip-version-check --no-cache-dir Pillow==13.0.0
       - name: Install frontend dependencies
         run: npm ci --no-audit --no-fund
       - name: Audit runtime dependencies for high and critical advisories
@@ -47,6 +49,10 @@ jobs:
         run: npm run test:firebase-security
       - name: Exercise Firestore rules in the local emulator
         run: npm run test:firestore-rules
+      - name: Verify Instagram branding, approval and media-branch safeguards
+        run: python scripts/test-instagram-workflow.py
+      - name: Compile Instagram automation scripts
+        run: python -m py_compile scripts/instagram_weekly_draft.py scripts/instagram_weekly_publish.py
       - name: Check syntax of all non-Office-Print browser engines
         run: |
           while IFS= read -r file; do
