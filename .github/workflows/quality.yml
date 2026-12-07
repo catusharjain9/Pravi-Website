@@ -45,6 +45,8 @@ jobs:
         run: npm run test:tool-coverage
       - name: Verify Firebase CMS access-control configuration
         run: npm run test:firebase-security
+      - name: Exercise Firestore rules in the local emulator
+        run: npm run test:firestore-rules
       - name: Check syntax of all non-Office-Print browser engines
         run: |
           while IFS= read -r file; do
