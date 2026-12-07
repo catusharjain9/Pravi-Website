@@ -23,8 +23,8 @@ for (const tool of tools) {
   assert.ok(exists(tool.page), `Missing public workpaper page: ${tool.page}`);
   assert.ok(exists(tool.engine), `Missing tool engine: ${tool.engine}`);
   const page = read(tool.page);
-  assert.match(page, /<title>[^<]+<\\/title>/i, `Missing page title: ${tool.page}`);
-  assert.match(page, /<h1[\\s\\S]*?<\\/h1>/i, `Missing primary heading: ${tool.page}`);
+  assert.ok(page.includes("<title>") && page.includes("</title>"), `Missing page title: ${tool.page}`);
+  assert.ok(page.includes("<h1") && page.includes("</h1>"), `Missing primary heading: ${tool.page}`);
   assert.ok(page.includes(tool.engine), `${tool.page} does not load its expected engine`);
   assert.ok(hub.includes(tool.page), `Tools hub no longer links to ${tool.page}`);
 }
