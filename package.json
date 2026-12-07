@@ -20,7 +20,8 @@
     "test:e2e": "playwright test",
     "sitemap": "node scripts/generate-sitemap.mjs",
     "test:seo": "node scripts/test-seo-prerender.mjs",
-    "test:tool-coverage": "node scripts/test-tool-coverage.mjs"
+    "test:tool-coverage": "node scripts/test-tool-coverage.mjs",
+    "test:firebase-security": "node scripts/test-firebase-security-config.mjs"
   },
   "dependencies": {
     "@vitejs/plugin-react": "^5.0.0",
