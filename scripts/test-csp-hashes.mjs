@@ -45,7 +45,7 @@ const deployedPages = walkHtml(distRoot).filter(file => !path.basename(file).toL
 for (const file of deployedPages) {
   const html = fs.readFileSync(file, 'utf8');
   const rel = path.relative(distRoot, file);
-  const meta = html.match(/<meta\s+http-equiv=["']Content-Security-Policy["']\s+content=["']([^"']+)["']/i);
+  const meta = html.match(/<meta\s+http-equiv="Content-Security-Policy"\s+content="([^"]+)"/i);
   if (!meta) throw new Error("Missing enforced CSP meta policy: " + rel);
   const policy = meta[1];
   if (policy.includes('frame-ancestors')) throw new Error("Unsupported frame-ancestors directive in meta CSP: " + rel);
