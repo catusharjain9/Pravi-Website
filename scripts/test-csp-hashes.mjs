@@ -17,8 +17,14 @@ const configs = [
   ['.htaccess', fs.readFileSync(path.join(root, '.htaccess'), 'utf8')]
 ];
 for (const [name, content] of configs) {
-  if (!content.includes("https://cdn.sheetjs.com")) {
-    console.error(`${name}: missing pinned SheetJS CDN from script-src policy`);
+  for (const source of ["https://cdn.sheetjs.com", "https://unpkg.com", "https://api.exchangerate.dev", "https://api.frankfurter.dev", "wasm-unsafe-eval"]) {
+    if (!content.includes(source)) {
+      console.error(`${name}: missing required CSP source or WebAssembly permission: ${source}`);
+      process.exit(1);
+    }
+  }
+  if (!content.includes("worker-src")) {
+    console.error(`${name}: missing worker-src directive`);
     process.exit(1);
   }
 }
