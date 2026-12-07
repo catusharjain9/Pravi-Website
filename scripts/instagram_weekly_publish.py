@@ -137,6 +137,9 @@ def main() -> None:
         git("checkout", "--orphan", MEDIA_BRANCH)
         git("rm", "-rf", ".")
 
+    git("config", "user.name", "github-actions[bot]")
+    git("config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com")
+
     # The approved artifact is already loaded in memory. Keep the media branch
     # limited to published images and its publication ledger, never site source.
     shutil.rmtree(DRAFT_DIR, ignore_errors=True)
