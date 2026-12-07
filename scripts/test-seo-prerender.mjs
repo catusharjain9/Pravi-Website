@@ -33,6 +33,19 @@ const urls = [...sitemap.matchAll(/<loc>(.*?)<[/]loc>/g)].map((match) => match[1
 assert.ok(urls.length >= 29, "Sitemap is missing expected public routes/tools");
 assert.equal(new Set(urls).size, urls.length, "Sitemap contains duplicate URLs");
 assert.ok(urls.every((url) => url.startsWith(base)), "Sitemap contains an off-site URL");
+const cmsIndexPath = path.join(dist, "assets", "published-articles-index.json");
+assert.ok(fs.existsSync(cmsIndexPath), "Published CMS article index is missing");
+const cmsIndex = JSON.parse(fs.readFileSync(cmsIndexPath, "utf8"));
+assert.ok(Array.isArray(cmsIndex), "Published CMS article index must be an array");
+for (const article of cmsIndex) {
+  const articleFile = path.join(dist, article.filename);
+  assert.ok(fs.existsSync(articleFile), "Static CMS article page is missing: " + article.filename);
+  assert.ok(urls.includes(new URL(article.filename, base).href), "Static CMS article is missing from sitemap: " + article.filename);
+  const articleHtml = fs.readFileSync(articleFile, "utf8");
+  assert.match(articleHtml, /name="robots"[^>]+content="index,follow"/i, "Published CMS article must be indexable");
+  assert.ok(!articleHtml.includes("article-cms.js"), "Static CMS article must not depend on client-side document lookup");
+}
+
 assert.ok(!sitemap.includes("privacy.html") && !sitemap.includes("admin.html"), "Private/draft pages must not be indexed");
 const robots = fs.readFileSync(path.join(dist, "robots.txt"), "utf8");
 assert.ok(robots.includes(`Sitemap: ${new URL("sitemap.xml", base).href}`), "robots.txt sitemap directive is missing");
