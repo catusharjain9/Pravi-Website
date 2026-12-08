@@ -156,7 +156,7 @@ async function extractPdfTextPages(file,pageRange,onProgress=()=>{}){
   return results;
  }finally{await pdf.destroy?.();}
 }
-async async function createWordFromPdf(pages){
+async function createWordFromPdf(pages){
  const lib=await docxLib();if(!lib.Document||!lib.Paragraph||!lib.TextRun||!lib.Packer)throw new Error("The Word document library loaded but its browser API was unavailable.");
  const children=[];
  pages.forEach((page,index)=>{
@@ -167,7 +167,7 @@ async async function createWordFromPdf(pages){
  const doc=new lib.Document({sections:[{children:children}]});
  return lib.Packer.toBlob(doc);
 }
-async async function createExcelFromPdf(file,pages,gapThreshold){
+async function createExcelFromPdf(file,pages,gapThreshold){
  const XLSX=await sheetJsLib();if(!XLSX.utils||!XLSX.write)throw new Error("The Excel workbook library loaded but its browser API was unavailable.");
  const workbook=XLSX.utils.book_new();const readMe=[
   ["PDF to Excel — extraction notes",""],
