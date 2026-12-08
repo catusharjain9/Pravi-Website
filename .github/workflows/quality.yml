@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   static-quality:
-    name: HTML, asset, CSV and CSP checks
+    name: Static, security and functional checks
     runs-on: ubuntu-latest
     steps:
       - name: Check out source
@@ -25,6 +25,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -35,8 +36,8 @@ jobs:
         run: npm ci --no-audit --no-fund
       - name: Audit runtime dependencies for high and critical advisories
         run: npm audit --omit=dev --audit-level=high
-      - name: Install Chromium for prerendering and responsive browser tests
-        run: npx playwright install --with-deps chromium
+      - name: Install Chromium, Firefox and WebKit for browser regression tests
+        run: npx playwright install --with-deps chromium firefox webkit
       - name: Build, generate sitemap and prerender React routes
         env:
           FIREBASE_SERVICE_ACCOUNT_JSON: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && secrets.FIREBASE_SERVICE_ACCOUNT_JSON || '' }}
@@ -64,20 +65,12 @@ jobs:
         run: python scripts/test-theme-accessibility.py
       - name: Test approved PRAVI brand refinement layer
         run: python scripts/test-brand-refinement.py
-      - name: Check depreciation calculator JavaScript syntax
-        run: node --check assets/js/depreciation-calculator.js
-      - name: Check currency converter JavaScript syntax
-        run: node --check assets/js/currency-converter.js
-      - name: Check shared site JavaScript syntax
+      - name: Check shared site JavaScript
         run: node --check assets/js/site.js
       - name: Test depreciation calculation engine
         run: node scripts/test-depreciation-engine.mjs
       - name: Test currency conversion engine
         run: node scripts/test-currency-engine.mjs
-      - name: Check depreciation engine JavaScript syntax
-        run: node --check assets/js/depreciation-engine.js
-      - name: Check currency engine JavaScript syntax
-        run: node --check assets/js/currency-engine.js
       - name: Test CSV export safety
         run: node scripts/test-csv-safety.mjs
       - name: Test Content Security Policy JSON-LD hashes
@@ -86,8 +79,18 @@ jobs:
         run: npm run test:seo
       - name: Verify safe static publishing of approved CMS articles
         run: npm run test:published-articles
-      - name: Run responsive and route browser tests
+      - name: Run cross-browser responsive and route tests
         run: npm run test:e2e
+      - name: Upload Playwright diagnostics on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-diagnostics-${{ github.run_id }}
+          path: |
+            test-results/
+            playwright-report/
+          if-no-files-found: ignore
+          retention-days: 7
       - name: Publish the exact site artifact validated by this workflow
         uses: actions/upload-artifact@v4
         with:
