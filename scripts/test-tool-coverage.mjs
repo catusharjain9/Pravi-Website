@@ -36,3 +36,13 @@ assert.ok(exists("assets/js/depreciation-register.js"), "Fixed-asset depreciatio
 assert.ok(read("depreciation-register.html").includes("assets/js/depreciation-register.js"), "Depreciation register page does not load its engine");
 
 console.log(`Tool coverage passed: ${tools.length} primary workpapers and the additional depreciation register.`);
+
+const pdfPage = read("pdf-tools.html");
+const pdfEngine = read("assets/js/pdf-tools.js");
+for (const feature of ["pdfToWord", "pdfToExcel"]) {
+  assert.ok(pdfPage.includes(`data-tool="${feature}"`), `Missing PDF tool card: ${feature}`);
+  assert.ok(pdfEngine.includes(`${feature}:{title:`), `Missing PDF tool definition: ${feature}`);
+  assert.ok(pdfEngine.includes(`case "${feature}"`), `Missing PDF tool processor: ${feature}`);
+}
+assert.ok(pdfPage.includes("pdf-tools-licenses.html"), "PDF library notices must be linked from the workspace");
+console.log("PDF conversion coverage passed: PDF to Word and PDF to Excel are listed, wired and linked to library notices.");

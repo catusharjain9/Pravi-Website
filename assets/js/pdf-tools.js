@@ -3,13 +3,15 @@ const $=id=>document.getElementById(id);
 const toolCards=[...document.querySelectorAll("[data-tool]")];
 const filterButtons=[...document.querySelectorAll("[data-pdf-filter]")];
 const workspace=$("pdfWorkspace"), fileInput=$("pdfFiles"), dropzone=$("pdfDropzone");
-const MAX_FILE_BYTES=100*1024*1024, MAX_JOB_BYTES=150*1024*1024, MAX_RENDER_PAGES=100;
+const MAX_FILE_BYTES=100*1024*1024, MAX_JOB_BYTES=150*1024*1024, MAX_RENDER_PAGES=100, MAX_TEXT_PAGES=200;
 const toolInfo={
  merge:{title:"Merge PDF",desc:"Combine multiple PDF files into a single document. Use the arrows to change the file order.",category:"organize",accept:"application/pdf,.pdf",multiple:true,help:"Add at least two PDF files. Files are merged in the order shown below."},
  split:{title:"Split PDF",desc:"Create separate PDF files for the page ranges you define. The parts are delivered together as a ZIP file.",category:"organize",accept:"application/pdf,.pdf",multiple:false,help:"Enter separate ranges such as 1-3,4-6,7-9. Each comma-separated range becomes a separate PDF."},
  compress:{title:"Compress PDF",desc:"Re-render pages into a smaller, image-based PDF. Choose a quality level to balance readability and file size.",category:"optimize",accept:"application/pdf,.pdf",multiple:false,help:"Compression rasterizes each page. Text will not remain searchable or selectable, and the result may be larger than the original."},
  unlock:{title:"Unlock PDF (password required)",desc:"Create an unprotected copy using a password you already know. You must be authorised to modify the document.",category:"optimize",accept:"application/pdf,.pdf",multiple:false,help:"Enter the existing password. The PDF is decrypted in your browser while retaining its original page content and document structure. Existing digital signatures will no longer be valid after the file is rewritten."},
  pdfToJpg:{title:"PDF to JPG",desc:"Convert the pages of a PDF into JPG images and download them together in a ZIP archive.",category:"convert",accept:"application/pdf,.pdf",multiple:false,help:"The output is a JPEG image for each page. Page count and image resolution affect processing time."},
+ pdfToWord:{title:"PDF to Word",desc:"Extract selectable PDF text into an editable Word document, retaining page sequence and basic line flow.",category:"convert",accept:"application/pdf,.pdf",multiple:false,help:"Works with digitally generated PDFs that contain selectable text. It does not reproduce the original design, images or exact table formatting. Scanned PDFs should be OCR-processed first."},
+ pdfToExcel:{title:"PDF to Excel",desc:"Extract selectable text into an Excel workbook, estimating table columns from the horizontal spacing of PDF text.",category:"convert",accept:"application/pdf,.pdf",multiple:false,help:"Works best with digitally generated PDFs containing clear text-based tables. Column detection is heuristic and must be reviewed. Scanned PDFs should be OCR-processed first."},
  imagesToPdf:{title:"JPG to PDF",desc:"Combine JPG and PNG images into one PDF. Reorder images before creating the file.",category:"convert",accept:"image/jpeg,image/png,.jpg,.jpeg,.png",multiple:true,help:"JPG and PNG images are supported. Image order follows the list below."},
  rotate:{title:"Rotate PDF",desc:"Rotate all pages or a selected set of pages without re-rendering the document.",category:"organize",accept:"application/pdf,.pdf",multiple:false,help:"Enter all or page numbers/ranges such as 1,3-5. Rotation is applied to existing page orientation."},
  pageNumbers:{title:"Add page numbers",desc:"Add page numbers to the header or footer with your chosen position, starting number and text size.",category:"edit",accept:"application/pdf,.pdf",multiple:false,help:"Numbers are added as text on the page. They may overlap existing document content if the chosen margin is too small."},
@@ -32,6 +34,8 @@ function option(label,control,hint=""){return `<label class="pdf-option"><span>$
 function renderOptions(){const wrap=$("pdfOptions");let html="";if(activeTool==="split")html+=option("Page ranges to split",'<input id="optSplitRanges" type="text" value="" placeholder="1-3,4-6" spellcheck="false">',"Each comma-separated range creates a separate PDF. Update ranges to fit the selected document.");
  if(activeTool==="compress")html+=option("Compression preset",'<select id="optQuality"><option value="small">Smaller file</option><option value="balanced" selected>Balanced</option><option value="clear">Higher quality</option></select>',"All pages are rasterized. Use the original if selectable text, vector artwork or maximum quality matters.");
  if(activeTool==="unlock")html+=option("PDF password",'<input id="optUnlockPassword" type="password" autocomplete="current-password" maxlength="512" placeholder="Enter the existing PDF password">', "Password is used only in this browser session and is not saved or uploaded.")+'<label class="pdf-option" style="flex-direction:row;align-items:flex-start;font-weight:600"><input id="optUnlockAuthorised" type="checkbox" style="width:auto;min-height:0;margin-top:4px"><span>I own this PDF or have permission to remove its password protection.</span></label><div class="pdf-check-note"><span aria-hidden="true">!</span><span><strong>Important:</strong> this method preserves searchable text, page layout, links and form fields where supported. Rewriting a signed PDF invalidates its existing digital signatures. Keep the original.</span></div>';
+ if(activeTool==="pdfToWord")html+=option("Pages to convert",'<input id="optConvertPages" type="text" value="all" placeholder="all or 1,3-5" spellcheck="false">',"Enter all or selected page numbers/ranges. Maximum 200 pages per conversion.")+'<div class="pdf-check-note"><span aria-hidden="true">ⓘ</span><span>Word output is editable text with page breaks. It does not reconstruct the original layout, images, fonts or complex tables. Scanned pages require OCR first.</span></div>';
+ if(activeTool==="pdfToExcel")html+=option("Pages to convert",'<input id="optConvertPages" type="text" value="all" placeholder="all or 1,3-5" spellcheck="false">',"Enter all or selected page numbers/ranges. Maximum 200 pages per conversion.")+option("Column separation",'<select id="optExcelGap"><option value="10">Sensitive — 10 pt</option><option value="18" selected>Balanced — 18 pt</option><option value="28">Wide — 28 pt</option></select>',"Text blocks farther apart than this are written to separate Excel cells. Review the result against the PDF.")+'<div class="pdf-check-note"><span aria-hidden="true">ⓘ</span><span>Column positions are estimated from spacing; this is not a guaranteed table reconstruction. Scanned pages require OCR first.</span></div>';
  if(activeTool==="pdfToJpg")html+=option("Image quality",'<select id="optJpgQuality"><option value="0.78">Standard</option><option value="0.9" selected>High</option><option value="0.96">Very high</option></select>')+option("Resolution",'<select id="optJpgScale"><option value="1">Standard</option><option value="1.5" selected>High</option><option value="2">Very high</option></select>',"Higher resolution creates larger files and uses more memory.");
  if(activeTool==="imagesToPdf")html+=option("Page size",'<select id="optImagePageSize"><option value="a4" selected>A4</option><option value="letter">US Letter</option><option value="fit">Fit image to page</option></select>')+option("Page margin",'<select id="optImageMargin"><option value="0">No margin</option><option value="18" selected>Small</option><option value="36">Large</option></select>');
  if(activeTool==="rotate")html+=option("Pages to rotate",'<input id="optRotatePages" type="text" value="all" placeholder="all or 1,3-5" spellcheck="false">')+option("Rotation angle",'<select id="optRotateAngle"><option value="90">90° clockwise</option><option value="180">180°</option><option value="270">270° clockwise</option></select>');
@@ -106,6 +110,92 @@ async function qpdfToolkit(){
  return qpdfToolkitPromise;
 }
 async function loadRenderedPdf(file){const lib=await pdfJs();return lib.getDocument({data:new Uint8Array(await file.arrayBuffer()),useSystemFonts:true,isEvalSupported:false,cMapUrl:"https://cdn.jsdelivr.net/npm/pdfjs-dist@6.4.299/cmaps/",cMapPacked:true,standardFontDataUrl:"https://cdn.jsdelivr.net/npm/pdfjs-dist@6.4.299/standard_fonts/"}).promise;}
+
+async function docxLib(){return loadLibraryScript("docx",["https://cdn.jsdelivr.net/npm/docx@9.16.2/dist/index.iife.js","https://unpkg.com/docx@9.16.2/dist/index.iife.js"],"docx");}
+async function sheetJsLib(){return loadLibraryScript("sheetjs",["https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"],"XLSX");}
+function joinPdfText(items){
+ const ordered=[...items].sort((a,b)=>a.x-b.x);let output="",previous=null;
+ for(const item of ordered){const value=String(item.str||"").replace(/\u0000/g,"");if(!value)continue;
+  if(output&&previous){const gap=item.x-(previous.x+Math.max(0,previous.width));if(gap>Math.max(1.2,Math.min(5,item.height*0.14))&&!/\s$/.test(output)&&! /^\s/.test(value))output+=" ";}
+  output+=value;previous=item;
+ }
+ return output.replace(/[ \t]+/g," ").trim();
+}
+function buildPdfTextRows(textItems){
+ const items=textItems.filter(item=>typeof item.str==="string"&&item.str.trim()&&Array.isArray(item.transform)&&Number.isFinite(item.transform[4])&&Number.isFinite(item.transform[5])).map(item=>({str:item.str,x:Number(item.transform[4]),y:Number(item.transform[5]),width:Math.max(0,Number(item.width)||0),height:Math.max(0,Number(item.height)||0)})).sort((a,b)=>b.y-a.y||a.x-b.x);
+ const rows=[];
+ for(const item of items){
+  const tolerance=Math.max(2.1,Math.min(4.5,(item.height||8)*0.38));
+  let row=rows[rows.length-1];
+  if(!row||Math.abs(row.y-item.y)>tolerance){row={y:item.y,items:[item]};rows.push(row);}
+  else{row.items.push(item);row.y=(row.y*(row.items.length-1)+item.y)/row.items.length;}
+ }
+ return rows.map(row=>{row.items.sort((a,b)=>a.x-b.x);return {items:row.items,text:joinPdfText(row.items)};}).filter(row=>row.text);
+}
+function splitPdfRowCells(items,gapThreshold){
+ const cells=[];let current=[],previous=null;
+ for(const item of [...items].sort((a,b)=>a.x-b.x)){
+  if(previous&&item.x-(previous.x+previous.width)>gapThreshold){if(current.length)cells.push(joinPdfText(current));current=[];}
+  current.push(item);previous=item;
+ }
+ if(current.length)cells.push(joinPdfText(current));
+ return cells.filter(Boolean);
+}
+async function extractPdfTextPages(file,pageRange,onProgress=()=>{}){
+ const pdf=await loadRenderedPdf(file);
+ try{
+  const indices=parsePageList(pageRange||"all",pdf.numPages,{allowAll:true});
+  if(indices.length>MAX_TEXT_PAGES)throw new Error("Select no more than "+MAX_TEXT_PAGES+" pages for text conversion in one run.");
+  const results=[];
+  for(let index=0;index<indices.length;index++){
+   const pageNumber=indices[index]+1;onProgress("Reading text from page "+pageNumber+" of "+pdf.numPages+"…");
+   const page=await pdf.getPage(pageNumber);const content=await page.getTextContent();const rows=buildPdfTextRows(content.items||[]);
+   results.push({pageNumber,rows});page.cleanup?.();
+  }
+  if(!results.some(page=>page.rows.length))throw new Error("No selectable text was found. This PDF appears to be scanned or image-only. Run it through the PRAVI OCR Workspace first, then convert the extracted workpaper.");
+  return results;
+ }finally{await pdf.destroy?.();}
+}
+async function createWordFromPdf(pages){
+ const lib=await docxLib();if(!lib.Document||!lib.Paragraph||!lib.TextRun||!lib.Packer)throw new Error("The Word document library loaded but its browser API was unavailable.");
+ const children=[];
+ pages.forEach((page,index)=>{
+  children.push(new lib.Paragraph({pageBreakBefore:index>0,spacing:{before:index?160:0,after:140},children:[new lib.TextRun({text:"Page "+page.pageNumber,bold:true,color:"073B36",font:"Arial",size:24})]}));
+  if(!page.rows.length){children.push(new lib.Paragraph({children:[new lib.TextRun({text:"No selectable text detected on this page. It may contain a scanned image; use OCR before conversion.",italics:true,color:"8A5A36",font:"Arial",size:19})]}));return;}
+  page.rows.forEach(row=>children.push(new lib.Paragraph({spacing:{after:80},children:[new lib.TextRun({text:row.text,font:"Arial",size:20})]})));
+ });
+ const doc=new lib.Document({sections:[{children:children}]});
+ return lib.Packer.toBlob(doc);
+}
+async function createExcelFromPdf(file,pages,gapThreshold){
+ const XLSX=await sheetJsLib();if(!XLSX.utils||!XLSX.write)throw new Error("The Excel workbook library loaded but its browser API was unavailable.");
+ const workbook=XLSX.utils.book_new();const readMe=[
+  ["PDF to Excel — extraction notes",""],
+  ["Source file",file.name],
+  ["Pages processed",pages.map(page=>page.pageNumber).join(", ")],
+  ["Extraction method","PDF.js selectable-text layer"],
+  ["Column detection","Text blocks separated by more than "+gapThreshold+" PDF points are placed in separate cells."],
+  ["Review requirement","Column placement is estimated from page layout. Check every row, heading, date, amount, sign, total and blank cell against the original PDF before using it in accounting, audit or tax work."],
+  ["Scanned pages","Image-only pages are not OCR-processed by this converter. Use the PRAVI OCR Workspace first."],
+  ["Formatting","Original fonts, cell shading, merged cells, formulas and exact table geometry are not reconstructed."]
+ ];
+ XLSX.utils.book_append_sheet(workbook,XLSX.utils.aoa_to_sheet(readMe),"Read Me");
+ const fullText=[["Page","Line","Extracted text"]];
+ pages.forEach(page=>page.rows.forEach((row,index)=>fullText.push([page.pageNumber,index+1,row.text])));
+ XLSX.utils.book_append_sheet(workbook,XLSX.utils.aoa_to_sheet(fullText),"Full Text");
+ pages.forEach(page=>{
+  const extracted=page.rows.map(row=>splitPdfRowCells(row.items,gapThreshold));
+  const maxColumns=Math.max(1,...extracted.map(cells=>cells.length));
+  const aoa=[["Row",...Array.from({length:maxColumns},(_,index)=>"Column "+(index+1))]];
+  extracted.forEach((cells,index)=>aoa.push([index+1,...cells]));
+  const sheet=XLSX.utils.aoa_to_sheet(aoa);
+  sheet["!autofilter"]={ref:XLSX.utils.encode_range({s:{r:0,c:0},e:{r:Math.max(0,aoa.length-1),c:maxColumns}})};
+  XLSX.utils.book_append_sheet(workbook,sheet,"Page "+page.pageNumber);
+ });
+ const bytes=XLSX.write(workbook,{bookType:"xlsx",type:"array",compression:true});
+ return new Blob([bytes],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});
+}
+
 async function loadPdfDoc(file){const {PDFDocument}=await pdfLib();try{return await PDFDocument.load(await file.arrayBuffer(),{updateMetadata:false,throwOnInvalidObject:false});}catch(error){const message=String(error?.message||error||"");if(/encrypt|password-protect/i.test(message)){throw new Error(`The file "${file.name}" is encrypted or password-protected. For security, this tool will not bypass PDF protection. If you are authorised to edit it, open it in a trusted PDF app, enter the password, and save an unprotected copy, then try again. If you do not know the password, request an accessible copy from the sender.`);}throw error;}}
 function blobPdf(bytes){return new Blob([bytes],{type:"application/pdf"});}
 async function canvasJpeg(canvas,quality){return new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(new Error("The browser could not create a JPEG image from a page.")),"image/jpeg",quality));}
@@ -120,6 +210,20 @@ async function perform(){if(!activeTool)return;if(!selectedFiles.length){setStat
  case "unlock":{const password=$("optUnlockPassword").value;if(!password)throw new Error("Enter the existing PDF password.");if(!$("optUnlockAuthorised").checked)throw new Error("Confirm that you own the PDF or are authorised to modify it.");setStatus("Loading the secure decryption engine…");const toolkit=await qpdfToolkit();setStatus("Decrypting the PDF while preserving its original document structure…");let bytes;try{bytes=await toolkit.unlock(files[0],{password});}catch(error){const msg=String(error?.message||error||"");if(/invalid password|password.*(required|incorrect)|password.*invalid/i.test(msg))throw new Error("The password was not accepted. Check the password and try again.");throw new Error("The PDF could not be decrypted. It may be damaged or use an unsupported encryption feature. "+msg);}if(!(bytes instanceof Uint8Array)||bytes.length<8||String.fromCharCode(...bytes.slice(0,5))!=="%PDF-")throw new Error("The decryption engine did not return a valid PDF. Your original file has not been changed.");blob=blobPdf(bytes);name=base+"-unlocked.pdf";break;}
  case "compress":{const quality=$("optQuality").value;const presets={small:{scale:0.85,jpeg:0.48},balanced:{scale:1.15,jpeg:0.65},clear:{scale:1.55,jpeg:0.84}};const preset=presets[quality];const pdf=await loadRenderedPdf(files[0]);if(pdf.numPages>MAX_RENDER_PAGES){await pdf.destroy();throw new Error(`This file has ${pdf.numPages} pages. Compression is capped at ${MAX_RENDER_PAGES} pages to limit browser memory use.`);}const {PDFDocument}=await pdfLib();const dest=await PDFDocument.create();for(let p=1;p<=pdf.numPages;p++){setStatus(`Compressing page ${p} of ${pdf.numPages}…`);const {blob:jpeg,dims}=await renderPage(pdf,p,preset.scale,preset.jpeg);const img=await dest.embedJpg(await jpeg.arrayBuffer());const page=dest.addPage([dims.width,dims.height]);page.drawImage(img,{x:0,y:0,width:dims.width,height:dims.height});}await pdf.destroy();const bytes=await dest.save({useObjectStreams:true});blob=blobPdf(bytes);name=`${base}-compressed.pdf`;break;}
  case "pdfToJpg":{const quality=Number($("optJpgQuality").value),scale=Number($("optJpgScale").value);const pdf=await loadRenderedPdf(files[0]);if(pdf.numPages>MAX_RENDER_PAGES){await pdf.destroy();throw new Error(`This file has ${pdf.numPages} pages. Image conversion is capped at ${MAX_RENDER_PAGES} pages to limit browser memory use.`);}const JSZip=await zipLib(),zip=new JSZip();for(let p=1;p<=pdf.numPages;p++){setStatus(`Converting page ${p} of ${pdf.numPages}…`);const {blob:jpeg}=await renderPage(pdf,p,scale,quality);zip.file(`${base}-page-${String(p).padStart(3,"0")}.jpg`,await jpeg.arrayBuffer());}await pdf.destroy();blob=await zip.generateAsync({type:"blob",compression:"STORE"});name=`${base}-pages-jpg.zip`;break;}
+ case "pdfToWord":{
+  const pages=await extractPdfTextPages(files[0],$("optConvertPages").value,message=>setStatus(message));
+  const missing=pages.filter(page=>!page.rows.length).map(page=>page.pageNumber);
+  blob=await createWordFromPdf(pages);name=base+"-converted.docx";
+  if(missing.length)setStatus("Created Word text export. No selectable text was found on page(s) "+missing.join(", ")+ "; those pages are flagged in the document.");
+  break;
+ }
+ case "pdfToExcel":{
+  const pages=await extractPdfTextPages(files[0],$("optConvertPages").value,message=>setStatus(message));
+  const gap=Number($("optExcelGap").value);blob=await createExcelFromPdf(files[0],pages,gap);name=base+"-extracted.xlsx";
+  const missing=pages.filter(page=>!page.rows.length).map(page=>page.pageNumber);
+  if(missing.length)setStatus("Created Excel workpaper. No selectable text was found on page(s) "+missing.join(", ")+ "; see the Read Me sheet and run OCR for those pages.");
+  break;
+ }
  case "imagesToPdf":{const bytes=await createImagesPdf(files);blob=blobPdf(bytes);name="pravi-images-to-pdf.pdf";break;}
  case "rotate":{const pdf=await loadPdfDoc(files[0]);const indices=parsePageList($("optRotatePages").value,pdf.getPageCount(),{allowAll:true});const angle=Number($("optRotateAngle").value);for(const i of indices){const page=pdf.getPage(i),current=page.getRotation().angle;page.setRotation(window.PDFLib.degrees(((current+angle)%360+360)%360));}blob=blobPdf(await pdf.save({useObjectStreams:true}));name=`${base}-rotated.pdf`;break;}
  case "pageNumbers":{const pdf=await loadPdfDoc(files[0]);const {StandardFonts}=await pdfLib();const font=await pdf.embedFont(StandardFonts.Helvetica),size=Number($("optNumberSize").value),start=Number($("optNumberStart").value),pos=$("optNumberPosition").value,format=$("optNumberFormat").value;if(!Number.isInteger(start)||start<0||start>999999)throw new Error("Starting number must be an integer between 0 and 999,999.");const count=pdf.getPageCount(),margin=24;pdf.getPages().forEach((page,i)=>{const n=start+i,text=format==="of"?`Page ${n} of ${start+count-1}`:format==="page"?`Page ${n}`:String(n),dims=page.getSize(),w=font.widthOfTextAtSize(text,size);let x=(dims.width-w)/2,y=margin;if(pos.endsWith("left"))x=margin;if(pos.endsWith("right"))x=dims.width-w-margin;if(pos.startsWith("top"))y=dims.height-margin-size;page.drawText(text,{x:Math.max(0,x),y:Math.max(0,y),size,font,color:window.PDFLib.rgb(0.25,0.29,0.27)});});blob=blobPdf(await pdf.save({useObjectStreams:true}));name=`${base}-numbered.pdf`;break;}
@@ -128,7 +232,7 @@ async function perform(){if(!activeTool)return;if(!selectedFiles.length){setStat
  case "extractPages":{const src=await loadPdfDoc(files[0]);const indices=parsePageList($("optExtractPages").value,src.getPageCount());const dest=(await pdfLib()).PDFDocument;const result=await dest.create();(await result.copyPages(src,indices)).forEach(p=>result.addPage(p));blob=blobPdf(await result.save({useObjectStreams:true}));name=`${base}-extracted-pages.pdf`;break;}
  default:throw new Error("Unknown PDF tool.");
  }
- const inputSize=total,outputSize=blob.size;let message=`Done. Created ${name} (${fmtBytes(outputSize)}).`;if(activeTool==="compress"){const delta= inputSize?Math.round((1-outputSize/inputSize)*100):0;message+=delta>0?` File size reduced by about ${delta}%.`:` Output is ${Math.abs(delta)}% larger than the input; try a smaller-file preset or keep the original.`;message+=" This is an image-based PDF; text search and selection are not preserved.";}setSuccess(message,blob,name);
+ const inputSize=total,outputSize=blob.size;let message=`Done. Created ${name} (${fmtBytes(outputSize)}).`;if(activeTool==="compress"){const delta= inputSize?Math.round((1-outputSize/inputSize)*100):0;message+=delta>0?` File size reduced by about ${delta}%.`:` Output is ${Math.abs(delta)}% larger than the input; try a smaller-file preset or keep the original.`;message+=" This is an image-based PDF; text search and selection are not preserved.";}if(activeTool==="pdfToWord")message+=" Text and page breaks are reconstructed; original layout, images, fonts and exact table formatting are not retained.";if(activeTool==="pdfToExcel")message+=" Column breaks are estimated from text spacing. Review all extracted data against the original before use.";setSuccess(message,blob,name);
  }catch(error){console.warn("PRAVI PDF tool notice:",error);setStatus(error&&error.message?error.message:"The operation could not be completed. Try another file or a different browser.","error");}finally{const passwordField=$("optUnlockPassword");if(passwordField)passwordField.value="";processButton.disabled=false;processButton.innerHTML='Process PDF <span aria-hidden="true">→</span>';}}
 $("processPdf").addEventListener("click",perform);
 // Support links from a direct hash such as pdf-tools.html#merge.
