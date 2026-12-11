@@ -23,13 +23,13 @@ Poppins remains the display and body family. Inter is a supporting numeric/table
 
 ## 2. Architecture decision
 
-- The token source uses the Design Tokens Community Group (DTCG) JSON shape.
+- The token source follows the stable DTCG Format Module 2025.10, using typed color, dimension, duration, fontFamily, fontWeight and shadow values.
 - `scripts/build-brand-tokens.mjs` generates CSS variables using Node.js built-ins.
 - The token CSS is imported before the React application styles.
 - Legacy React theme variables are aliases to the canonical token variables where the main shared theme is declared.
 - No new runtime library or npm dependency is added in this phase. This avoids changing the locked dependency graph before a controlled Style Dictionary integration has been tested.
 
-The DTCG token file is compatible with a future Style Dictionary build. The current build adapter is deliberately small and dependency-free; it is not represented as Style Dictionary itself.
+The DTCG token file is designed for future Style Dictionary interoperability. The current build adapter is deliberately small and dependency-free; it is not represented as Style Dictionary itself.
 
 ## 3. Existing site findings
 
