@@ -62,6 +62,8 @@ jobs:
           done < <(find assets/js -maxdepth 1 -type f -name "*.js" ! -iname "*office-print*" | sort)
       - name: Test PRAVI theme contrast and page overrides
         run: python scripts/test-theme-accessibility.py
+      - name: Test canonical PRAVI design tokens and CSS output
+        run: npm run test:brand-tokens
       - name: Test approved PRAVI brand refinement layer
         run: python scripts/test-brand-refinement.py
       - name: Check depreciation calculator JavaScript syntax
