@@ -19,14 +19,17 @@ OUTPUT = ROOT / "instagram-review"
 LOGO_PATH = ROOT / "assets" / "img" / "pravi-approved-lockup.webp"
 API_URL = "https://api.openai.com/v1/images/generations"
 BRAND_PALETTE = {
-    "ivory": "#FFFBF3",
-    "yellow": "#F2C653",
-    "charcoal": "#1A2325",
-    "muted_green": "#486C63",
+    "ivory": "#FCF9F1",
+    "beige": "#FFF7E1",
+    "yellow": "#F6D365",
+    "pale_yellow": "#FFF0C8",
+    "charcoal": "#1F2A2E",
+    "muted": "#66716C",
 }
 BRAND_PROMPT = """Create a premium square Instagram editorial infographic for PRAVI Business Advisors LLP.
-Use ONLY this visual palette: warm ivory #FFFBF3, bright warm yellow #F2C653,
-charcoal #1A2325 and muted green #486C63. Use clean Poppins-inspired typography,
+Use ONLY this visual palette: warm ivory #FCF9F1, warm beige #FFF7E1,
+sunrise yellow #F6D365, pale yellow #FFF0C8, charcoal #1F2A2E and muted grey #66716C.
+Use clean Poppins-inspired typography,
 generous whitespace, clear hierarchy, editorial startup-business design and
 simple finance/compliance illustrations. Do not use navy, blue corporate gradients,
 metallic gold, stock-photo collages, people, fake testimonials, fake client logos,
