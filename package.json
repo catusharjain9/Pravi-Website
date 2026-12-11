@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node scripts/stage-legacy.mjs && node scripts/generate-published-articles.mjs && node scripts/prerender-routes.mjs && node scripts/generate-sitemap.mjs && node scripts/apply-meta-csp.mjs",
+    "build": "node scripts/build-brand-tokens.mjs && vite build && node scripts/stage-legacy.mjs && node scripts/generate-published-articles.mjs && node scripts/prerender-routes.mjs && node scripts/generate-sitemap.mjs && node scripts/apply-meta-csp.mjs",
     "preview": "vite preview",
     "serve": "firebase emulators:start --only hosting,auth,firestore",
     "deploy": "npm run build && firebase deploy --only hosting,firestore:rules",
@@ -23,7 +23,9 @@
     "test:tool-coverage": "node scripts/test-tool-coverage.mjs",
     "test:firebase-security": "node scripts/test-firebase-security-config.mjs",
     "test:firestore-rules": "firebase emulators:exec --only firestore --project demo-pravi-website-rules \"node scripts/test-firestore-rules.mjs\"",
-    "test:published-articles": "node scripts/test-published-articles.mjs"
+    "test:published-articles": "node scripts/test-published-articles.mjs",
+    "build:brand-tokens": "node scripts/build-brand-tokens.mjs",
+    "test:brand-tokens": "node scripts/test-brand-tokens.mjs"
   },
   "dependencies": {
     "@vitejs/plugin-react": "^5.0.0",
