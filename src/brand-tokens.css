@@ -33,7 +33,7 @@
   --pravi-font-size-2xl: 1.5rem;
   --pravi-font-size-3xl: 2rem;
   --pravi-font-size-4xl: 2.5rem;
-  --pravi-space-0: 0;
+  --pravi-space-0: 0px;
   --pravi-space-1: 4px;
   --pravi-space-2: 8px;
   --pravi-space-3: 12px;
@@ -48,9 +48,12 @@
   --pravi-radius-lg: 16px;
   --pravi-radius-xl: 24px;
   --pravi-radius-full: 9999px;
-  --pravi-shadow-soft: 0 8px 24px rgba(31, 42, 46, 0.06);
-  --pravi-shadow-card: 0 16px 42px rgba(31, 42, 46, 0.08);
-  --pravi-shadow-raised: 0 24px 60px rgba(31, 42, 46, 0.12);
+  /* Soft surface shadow. */
+  --pravi-shadow-soft: 0px 8px 24px 0px rgba(31, 42, 46, 0.06);
+  /* Standard card shadow. */
+  --pravi-shadow-card: 0px 16px 42px 0px rgba(31, 42, 46, 0.08);
+  /* Raised surface shadow. */
+  --pravi-shadow-raised: 0px 24px 60px 0px rgba(31, 42, 46, 0.12);
   --pravi-layout-content-width: 1220px;
   --pravi-layout-page-gutter: 28px;
   --pravi-layout-section-space: 80px;
