@@ -43,10 +43,10 @@ html,body,#root{min-height:100%;background:var(--pr-paper);color:var(--pr-ink)}b
 .pr-journey-inner{position:relative;z-index:1;width:min(var(--pr-width),calc(100% - 56px));margin:auto;padding:clamp(68px,8vw,112px) 0;display:grid;grid-template-columns:minmax(255px,.7fr) minmax(0,1.3fr);gap:clamp(36px,6vw,88px);align-items:center}
 .pr-founder-journey .pr-section-label{color:#E9C56E;margin-bottom:22px}
 .pr-journey-heading h2{font-size:clamp(37px,4.5vw,58px);line-height:1.1;letter-spacing:-.065em;font-weight:650;color:#FCF9F1;margin:0}
-.pr-journey-heading h2 em{font-style:normal;color:#F2C653}
+.pr-journey-heading h2 em{font-style:normal;color:#F6D365}
 .pr-journey-heading>p:not(.pr-section-label){max-width:420px;color:#BEC7BF;font-size:11px;line-height:1.95;margin:20px 0 0}
 .pr-journey-stamp{display:flex;align-items:center;justify-content:space-between;max-width:240px;border-top:1px solid rgba(255,255,255,.18);margin-top:38px;padding-top:13px;color:#99A49A;font-size:7px;letter-spacing:.15em;font-weight:700}
-.pr-journey-stamp b{color:#F2C653;font-size:10px}
+.pr-journey-stamp b{color:#F6D365;font-size:10px}
 .pr-journey-console{background:#FCF9F1;color:#202724;border:1px solid rgba(242,198,83,.65);box-shadow:18px 18px 0 rgba(242,198,83,.16);min-width:0}
 .pr-journey-console-head,.pr-journey-console-foot{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 20px;background:#F4EFE3;font-size:7px;letter-spacing:.14em;font-weight:700;color:#737C72}
 .pr-journey-console-head{border-bottom:1px solid #E7E0D2}
@@ -101,23 +101,23 @@ html,body,#root{min-height:100%;background:var(--pr-paper);color:var(--pr-ink)}b
 .pr-home-copy{z-index:3}
 .pr-home-eyebrow{display:inline-flex;background:#FFF1C4;border:1px solid #E9D48F;padding:9px 12px;border-radius:2px;letter-spacing:.13em}
 .pr-home-copy h1{font-size:clamp(54px,6.6vw,86px);line-height:.99;letter-spacing:-.078em}
-.pr-home-copy h1 em{position:relative;display:inline-block;background:linear-gradient(transparent 62%,#FFE000 62%);padding-right:.09em}
+.pr-home-copy h1 em{position:relative;display:inline-block;background:linear-gradient(transparent 62%,#F6D365 62%);padding-right:.09em}
 .pr-home-copy h1 em::after{content:"";position:absolute;right:-17px;top:-8px;width:14px;height:14px;border:2px solid #D78A49;border-radius:50%;box-shadow:0 0 0 5px rgba(215,138,73,.12)}
 .pr-home-intro{font-size:14px;max-width:455px}
 .pr-home-actions .pr-button{border-radius:2px;min-height:52px;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s ease}
 .pr-home-actions .pr-button:hover{transform:translateY(-4px) rotate(-.5deg);box-shadow:7px 7px 0 rgba(215,138,73,.22)}
 .pr-finance-board{position:relative;z-index:2;transform:rotate(-1.1deg);transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s ease}
 .pr-finance-board:hover{transform:rotate(0deg) translateY(-5px);box-shadow:0 30px 80px rgba(26,35,37,.16)}
-.pr-finance-board::after{content:"LIVE VIEW / 001";position:absolute;right:20px;top:-13px;padding:7px 10px;background:#FFE000;color:#202724;font-size:7px;letter-spacing:.15em;font-weight:800;transform:rotate(2deg);box-shadow:3px 3px 0 #D78A49}
+.pr-finance-board::after{content:"LIVE VIEW / 001";position:absolute;right:20px;top:-13px;padding:7px 10px;background:#F6D365;color:#202724;font-size:7px;letter-spacing:.15em;font-weight:800;transform:rotate(2deg);box-shadow:3px 3px 0 #D78A49}
 .pr-hero-stickers{position:absolute;z-index:4;inset:0;pointer-events:none}
 .pr-sticker{position:absolute;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;font-weight:800;letter-spacing:-.04em;line-height:1.05;box-shadow:5px 7px 0 rgba(26,35,37,.13)}
-.pr-sticker-yellow{right:43%;top:7%;width:104px;height:104px;padding:14px;background:#FFE000;color:#242B26;transform:rotate(9deg);border-radius:50% 48% 45% 52%}
+.pr-sticker-yellow{right:43%;top:7%;width:104px;height:104px;padding:14px;background:#F6D365;color:#242B26;transform:rotate(9deg);border-radius:50% 48% 45% 52%}
 .pr-sticker-yellow b{font-size:12px}.pr-sticker-yellow i{font-size:10px;font-style:normal}.pr-sticker-yellow em{font-size:22px;font-style:normal;align-self:flex-end;color:#D0783F;margin-top:3px}
 .pr-sticker-outline{right:-9px;bottom:14%;width:86px;height:86px;border:1.5px solid #D78A49;background:#FCF9F1;color:#303030;border-radius:50%;align-items:center;text-align:center;font-size:11px;line-height:1.15;transform:rotate(-12deg)}
 .pr-sticker-outline b{font-size:17px;color:#C27B40}
 .pr-hero-scribble{position:absolute;right:4%;top:12%;font-size:8px;line-height:1.6;letter-spacing:.14em;font-weight:700;color:#A87535;transform:rotate(5deg);text-align:center}
 .pr-hero-scribble b{font-size:25px;display:block;line-height:.7;font-weight:400}
-.pr-kinetic-ticker{overflow:hidden;background:#FFE000;color:#242B26;border-block:1px solid #E2C52E;transform:rotate(-1deg) scale(1.02);position:relative;z-index:3;margin:0 0 5px;padding:14px 0}
+.pr-kinetic-ticker{overflow:hidden;background:#F6D365;color:#242B26;border-block:1px solid #E2C52E;transform:rotate(-1deg) scale(1.02);position:relative;z-index:3;margin:0 0 5px;padding:14px 0}
 .pr-ticker-track{display:flex;align-items:center;gap:30px;width:max-content;white-space:nowrap;animation:pr-ticker-travel 36s linear infinite}
 .pr-ticker-track span{font-size:11px;font-weight:800;letter-spacing:.13em}
 .pr-ticker-track b{font-size:17px;color:#C4773D}
@@ -126,9 +126,9 @@ html,body,#root{min-height:100%;background:var(--pr-paper);color:var(--pr-ink)}b
 .pr-service-card::before{content:"";position:absolute;z-index:-1;width:190px;height:190px;right:-90px;top:-100px;border:1px solid rgba(196,137,52,.25);border-radius:50%;box-shadow:0 0 0 18px rgba(242,198,83,.055),0 0 0 42px rgba(242,198,83,.035);transition:transform .5s ease}
 .pr-service-card:hover{transform:translateY(-8px) rotate(-.45deg);box-shadow:10px 13px 0 rgba(196,137,52,.15);border-color:#D6B65C}
 .pr-service-card:hover::before{transform:scale(1.28) translate(-10px,10px)}
-.pr-service-card-featured{background:linear-gradient(135deg,#FFF3C9 0%,#FFFBF3 75%)}
-.pr-service-number{display:inline-grid;place-items:center;width:29px;height:29px;background:#FFE000;border-radius:50%;color:#242B26}
-.pr-section-heading h2 em{background:linear-gradient(transparent 64%,#FFE000 64%)}
+.pr-service-card-featured{background:linear-gradient(135deg,#FFF3C9 0%,#FCF9F1 75%)}
+.pr-service-number{display:inline-grid;place-items:center;width:29px;height:29px;background:#F6D365;border-radius:50%;color:#242B26}
+.pr-section-heading h2 em{background:linear-gradient(transparent 64%,#F6D365 64%)}
 .pr-operating-system{position:relative;overflow:hidden}
 .pr-operating-system::after{content:"✳";position:absolute;right:4%;top:-54px;font-size:220px;line-height:1;color:rgba(215,138,73,.10);pointer-events:none;transform:rotate(12deg)}
 .pr-operating-inner{position:relative;z-index:1}
@@ -145,11 +145,11 @@ html,body,#root{min-height:100%;background:var(--pr-paper);color:var(--pr-ink)}b
 .pr-hero-orbit{position:absolute;z-index:0;right:-84px;top:50%;width:min(51vw,610px);aspect-ratio:1;transform:translateY(-50%);pointer-events:none;opacity:.56}
 .pr-hero-orbit svg{display:block;width:100%;height:100%;overflow:visible;fill:none;stroke:#D8C89F;stroke-width:1;stroke-dasharray:2 8}
 .pr-hero-orbit svg>path{stroke:#D8C89F;stroke-dasharray:2 10;opacity:.65}
-.pr-hero-orbit .pr-orbit-dot{fill:#E5A45E;stroke:#FFFBF3;stroke-width:4;stroke-dasharray:none;transform-box:fill-box;transform-origin:center;animation:pr-orbit-pulse 3.8s ease-in-out infinite}
-.pr-hero-orbit .pr-orbit-dot-b{fill:#F2C653;animation-delay:1.1s}
+.pr-hero-orbit .pr-orbit-dot{fill:#E5A45E;stroke:#FCF9F1;stroke-width:4;stroke-dasharray:none;transform-box:fill-box;transform-origin:center;animation:pr-orbit-pulse 3.8s ease-in-out infinite}
+.pr-hero-orbit .pr-orbit-dot-b{fill:#F6D365;animation-delay:1.1s}
 .pr-hero-orbit .pr-orbit-dot-c{fill:#6D9384;animation-delay:2.1s}
 @keyframes pr-orbit-pulse{0%,100%{transform:scale(.8);opacity:.65}50%{transform:scale(1.3);opacity:1}}
-.pr-orbit-label{position:absolute;display:inline-flex;padding:7px 10px;background:#FFFBF3;border:1px solid #E9DFC9;color:#68756C;font-size:7px;letter-spacing:.13em;font-weight:800;box-shadow:4px 4px 0 rgba(26,35,37,.06)}
+.pr-orbit-label{position:absolute;display:inline-flex;padding:7px 10px;background:#FCF9F1;border:1px solid #E9DFC9;color:#68756C;font-size:7px;letter-spacing:.13em;font-weight:800;box-shadow:4px 4px 0 rgba(26,35,37,.06)}
 .pr-orbit-label-a{left:10%;top:17%;transform:rotate(-8deg)}
 .pr-orbit-label-b{right:2%;top:45%;transform:rotate(7deg)}
 .pr-orbit-label-c{left:24%;bottom:8%;transform:rotate(-4deg)}
@@ -162,10 +162,10 @@ html,body,#root{min-height:100%;background:var(--pr-paper);color:var(--pr-ink)}b
 .pr-service-grid{grid-template-columns:1.08fr .92fr;grid-template-rows:repeat(2,minmax(245px,auto))}
 .pr-service-card{border-radius:4px;min-height:270px;padding:27px 28px 22px}
 .pr-service-card-01{background:linear-gradient(135deg,#FFF0B9 0%,#FFF9E6 100%);border-color:#EAD28A}
-.pr-service-card-02{background:#253A34;border-color:#253A34;color:#FFFBF3}
-.pr-service-card-02 h3,.pr-service-card-02 .pr-service-card-foot a{color:#FFFBF3}
+.pr-service-card-02{background:#253A34;border-color:#253A34;color:#FCF9F1}
+.pr-service-card-02 h3,.pr-service-card-02 .pr-service-card-foot a{color:#FCF9F1}
 .pr-service-card-02 p,.pr-service-card-02 .pr-service-card-foot>span,.pr-service-card-02 .pr-service-category{color:#C4D0C8}
-.pr-service-card-02 .pr-service-number{background:#FFE000;color:#253A34}
+.pr-service-card-02 .pr-service-number{background:#F6D365;color:#253A34}
 .pr-service-card-02 .pr-service-card-foot{border-color:rgba(255,255,255,.2)}
 .pr-service-card-02::before{border-color:rgba(255,255,255,.2);box-shadow:0 0 0 18px rgba(255,255,255,.035),0 0 0 42px rgba(255,255,255,.02)}
 .pr-service-card-03{background:linear-gradient(135deg,#FCE9DF 0%,#FFF7F1 100%);border-color:#EFD2C4}
@@ -174,7 +174,7 @@ html,body,#root{min-height:100%;background:var(--pr-paper);color:var(--pr-ink)}b
 .pr-service-card-02{grid-row:span 1}
 .pr-service-card:hover{transform:translateY(-7px) rotate(-.35deg);box-shadow:9px 11px 0 rgba(196,137,52,.14)}
 .pr-service-card-02:hover{box-shadow:9px 11px 0 rgba(37,58,52,.18);border-color:#49685D}
-.pr-service-card-02 .pr-service-card-foot a:hover{color:#F2C653}
+.pr-service-card-02 .pr-service-card-foot a:hover{color:#F6D365}
 .pr-service-card-03::before{border-color:rgba(205,125,91,.22)}
 .pr-service-card-04::before{border-color:rgba(72,108,99,.22)}
 .pr-service-number{font-size:10px;letter-spacing:.06em}
