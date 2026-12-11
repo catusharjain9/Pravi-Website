@@ -32,14 +32,20 @@ class FakeResponse:
 class InstagramWorkflowTests(unittest.TestCase):
     def test_brand_palette_matches_site_tokens(self):
         css = (ROOT / "src" / "pravi-redesign.css").read_text(encoding="utf-8")
+        token_source = json.loads((ROOT / "tokens" / "pravi.tokens.json").read_text(encoding="utf-8"))
         expected = {
-            "--pr-paper": draft.BRAND_PALETTE["ivory"],
-            "--pr-yellow": draft.BRAND_PALETTE["yellow"],
-            "--pr-ink": draft.BRAND_PALETTE["charcoal"],
-            "--pr-green": draft.BRAND_PALETTE["muted_green"],
+            "--pr-paper": ("color.surface.ivory", draft.BRAND_PALETTE["ivory"]),
+            "--pr-paper-deep": ("color.surface.beige", draft.BRAND_PALETTE["beige"]),
+            "--pr-yellow": ("color.brand.yellow", draft.BRAND_PALETTE["yellow"]),
+            "--pr-ink": ("color.text.primary", draft.BRAND_PALETTE["charcoal"]),
+            "--pr-muted": ("color.text.muted", draft.BRAND_PALETTE["muted"]),
         }
-        for token, value in expected.items():
-            self.assertIn(token + ":" + value, css)
+        for alias, (token_path, value) in expected.items():
+            token = token_source
+            for part in token_path.split("."):
+                token = token[part]
+            self.assertEqual(token["$value"]["hex"], value, token_path)
+            self.assertIn(alias + ":var(--pravi-" + token_path.replace(".", "-") + ")", css)
         self.assertTrue(draft.LOGO_PATH.exists())
         self.assertNotIn("deep navy", draft.BRAND_PROMPT.lower())
         self.assertNotIn("muted gold", draft.BRAND_PROMPT.lower())
@@ -59,7 +65,7 @@ class InstagramWorkflowTests(unittest.TestCase):
             with Image.open(image_path) as image:
                 self.assertEqual(image.size, (1024, 1024))
                 self.assertEqual(image.format, "PNG")
-                self.assertEqual(image.convert("RGB").getpixel((10, 1023)), (255, 251, 243))
+                self.assertEqual(image.convert("RGB").getpixel((10, 1023)), (252, 249, 241))
 
     def test_graph_api_uses_form_encoded_post_and_bearer_auth(self):
         captured = {}
