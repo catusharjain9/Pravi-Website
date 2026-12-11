@@ -1,4 +1,4 @@
-# PRAVI Brand System — Phase 1 Foundation
+# PRAVI Brand System — Phase 1 Foundation and Phase 1B Palette Consolidation
 
 **Status:** Implemented on a review branch; not yet merged into `main`.  
 **Source of truth:** `tokens/pravi.tokens.json`  
@@ -35,7 +35,9 @@ The DTCG token file is designed for future Style Dictionary interoperability. Th
 
 The React entry point loads three main stylesheets: `src/styles.css`, `src/pravi-redesign.css` and `src/pravi-pages.css`. Before this change, the shared root palette used several competing values, including `#FFE000`, `#F2C653`, `#FFFBF3`, `#1A2325` and `#E8E1D5`.
 
-This phase replaces the shared root variables with canonical aliases. It does not blindly replace every colour literal in every page or specialist tool. There are legacy static pages and embedded tools with their own visual requirements; these need a separate visual audit and controlled migration.
+Phase 1 established canonical aliases. Phase 1B now migrates the first controlled batch of legacy palette literals across the three active React stylesheets: legacy yellow (`#FFE000`, `#F2C653`), warm paper (`#FFFBF3`), charcoal (`#1A2325`) and stone border (`#E8E1D5`) are mapped to their approved token values. A regression check prevents these deprecated shared values from reappearing in the active React stylesheets.
+
+This is not a blanket replacement of every colour literal. Semantic chart series, status indicators, illustration details, and specialist data visualisations may carry meaning and are intentionally retained pending visual review. Legacy static tools and embedded pages remain outside this pass.
 
 ## 4. Brand implementation rules
 
@@ -55,7 +57,7 @@ This phase replaces the shared root variables with canonical aliases. It does no
 
 ## 6. Deferred work
 
-- Full hard-coded colour-literal migration across the active React stylesheets.
+- Remaining one-off colour literals in the React stylesheets, including semantic chart series, status indicators, and specialist visualisations; migrate only after route-by-route visual review.
 - Visual regression snapshots for the public routes and legacy tool pages.
 - Self-hosted licensed font files and font-subsetting.
 - Penpot component library and export conventions.
