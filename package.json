@@ -26,7 +26,8 @@
     "test:published-articles": "node scripts/test-published-articles.mjs",
     "build:brand-tokens": "node scripts/build-brand-tokens.mjs",
     "test:brand-tokens": "node scripts/test-brand-tokens.mjs",
-    "test:site-system": "node scripts/test-pravi-site-system.mjs"
+    "test:site-system": "node scripts/test-pravi-site-system.mjs",
+    "test:inner-pages": "node scripts/test-pravi-inner-pages.mjs"
   },
   "dependencies": {
     "@vitejs/plugin-react": "^5.0.0",
