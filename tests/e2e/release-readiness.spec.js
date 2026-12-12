@@ -118,7 +118,11 @@ test("skip navigation is the first keyboard stop on React and standalone tool pa
   for (const route of ["./", "contact.html", "tools.html", "gst-reconciliation.html", "pdf-tools.html", "ocr-tools.html", "pdf-tools-licenses.html"]) {
     await page.goto(route);
     await page.keyboard.press("Tab");
-    await expect(page.locator("a.skip-link"), "Skip link should receive first focus on " + route).toBeFocused();
+    const skip = page.locator("a.skip-link");
+    await expect(skip, "Skip link should receive first focus on " + route).toBeFocused();
+    const targetId = (await skip.getAttribute("href")).slice(1);
+    await page.keyboard.press("Enter");
+    await expect(page.locator("#" + targetId), "Skip link should move focus to main content on " + route).toBeFocused();
   }
 });
 
