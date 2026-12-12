@@ -73,7 +73,7 @@ const combinations = [
   ["navy on ivory", "#1C2740", "#FCF9F1"],
   ["muted on ivory", "#596579", "#FCF9F1"],
   ["navy on yellow", "#1C2740", "#F6D365"],
-  ["charcoal on beige", "#1C2740", "#FFF7E1"]
+  ["navy on beige", "#1C2740", "#FFF7E1"]
 ];
 for (const [label, foreground, background] of combinations) {
   const ratio = contrast(foreground, background);
