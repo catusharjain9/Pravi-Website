@@ -50,7 +50,7 @@ function RouteMeta(){
  const location=useLocation();
  React.useEffect(()=>{
   const path=location.pathname;
-  const meta=routeMeta[path]||routeMeta["/"];
+  const meta=routeMeta[path]||{title:"Page not found | PRAVI Business Advisors LLP",description:"The requested page could not be found on the PRAVI Business Advisors LLP website.",robots:"noindex,follow"};
   document.title=meta.title;
   const setMeta=(key,value,kind="name")=>{
    let node=document.head.querySelector(`meta[${kind}="${key}"]`);
@@ -86,6 +86,7 @@ function Brand({full=false}){
 }
 function Header(){
  const[open,setOpen]=React.useState(false);
+ const location=useLocation();
  React.useEffect(()=>{
   const closeOnEscape=(event)=>{if(event.key==="Escape")setOpen(false);};
   window.addEventListener("keydown",closeOnEscape);
@@ -98,7 +99,7 @@ function Header(){
     <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
    </button>
    <nav id="main-navigation" className={open?"nav open":"nav"} aria-label="Main navigation">
-    {nav.map(([n,p])=><a key={p} href={legacyHref(p)} onClick={()=>setOpen(false)}>{n}</a>)}
+    {nav.map(([n,p])=><a key={p} href={legacyHref(p)} aria-current={location.pathname===p?"page":undefined} onClick={()=>setOpen(false)}>{n}</a>)}
     <a className="nav-utility" href={OFFICE_PRINT_PORTAL_URL} target="_blank" rel="noopener noreferrer" onClick={()=>setOpen(false)}>Office Print ↗</a>
     <a className="nav-cta" href={legacyHref("/contact.html")} onClick={()=>setOpen(false)}>Let’s talk ↗</a>
    </nav>
