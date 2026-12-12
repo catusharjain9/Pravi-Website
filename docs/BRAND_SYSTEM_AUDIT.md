@@ -4,9 +4,9 @@
 **Source of truth:** `tokens/pravi.tokens.json`  
 **CSS outputs:** `src/brand-tokens.css` (React) and `assets/css/pravi-brand-tokens.css` (standalone HTML pages), both generated from the same DTCG source.
 
-## 1. Approved identity values
+## 1. Updated working palette (yellow retained)
 
-The token source follows the November 2026 approved identity:
+Following the user's direction, yellow remains the signature color while the supporting charcoal and green-gray tones shift to navy and slate:
 
 | Role | Value |
 |---|---|
@@ -41,7 +41,7 @@ This is not a blanket replacement of every colour literal. Semantic chart series
 
 ## 4. Brand implementation rules
 
-1. Use charcoal for ordinary text on ivory, beige, white and yellow surfaces.
+1. Use navy for ordinary text on ivory, beige, white and yellow surfaces.
 2. Use yellow as an accent and for deliberate emphasis, not as a large continuous page background.
 3. Use ivory as the primary page canvas, beige as a secondary section surface, white for content panels and stone for quiet dividers.
 4. Avoid adding new green, blue, purple or copper brand colours without a formal identity revision.
