@@ -213,11 +213,15 @@ html body :is(.data-table,.ocr-line-table,.recon-table,.tax-table,.report-table)
   border-collapse:separate!important;border-spacing:0!important;min-width:640px;
   width:100%;color:var(--pr-tool-ink)!important;
 }
-html body :is(.data-table,.ocr-line-table,.recon-table,.tax-table,.report-table) th{
+html body :is(.data-table,.ocr-line-table,.recon-table,.tax-table,.report-table) th,
+html body #assetInputTable th,
+html body #wholeLifeTable th{
   background:var(--pr-tool-section)!important;color:var(--pr-tool-ink)!important;
   border-color:var(--pr-tool-border)!important;font-weight:700!important;
 }
-html body :is(.data-table,.ocr-line-table,.recon-table,.tax-table,.report-table) td{
+html body :is(.data-table,.ocr-line-table,.recon-table,.tax-table,.report-table) td,
+html body #assetInputTable td,
+html body #wholeLifeTable td{
   background:var(--pr-tool-surface)!important;color:var(--pr-tool-ink)!important;
   border-color:var(--pr-tool-border)!important;
 }
@@ -243,11 +247,11 @@ html body :is(.pdf-dropzone,.ocr-dropzone,.upload-zone,.dropzone,.file-dropzone)
 html body :is(.pdf-dropzone,.ocr-dropzone,.upload-zone,.dropzone,.file-dropzone):hover{
   background:var(--pr-tool-accent-soft)!important;border-color:var(--pr-tool-accent)!important;
 }
-html body :is(.result,.calc-result,.recon-result,.output-panel,.report-output,.ocr-page-list,.pdf-file-list){
+html body :is(.result,.calc-result,.recon-result,.output-panel,.report-output,.ocr-page-list,.pdf-file-list):not(.error):not(.success):not(.warning):not(.good):not(.warn):not(.alert):not(.alert-box):not(.ok-box):not(.warning-panel):not(.success-panel):not(.error-panel){
   background:var(--pr-tool-section)!important;border:1px solid var(--pr-tool-border)!important;
   border-radius:12px!important;color:var(--pr-tool-ink)!important;
 }
-html body :is(.result,.calc-result,.recon-result,.output-panel,.report-output,.ocr-page-list,.pdf-file-list) :is(h2,h3,p,span,strong,small){
+html body :is(.result,.calc-result,.recon-result,.output-panel,.report-output,.ocr-page-list,.pdf-file-list):not(.error):not(.success):not(.warning):not(.good):not(.warn):not(.alert):not(.alert-box):not(.ok-box):not(.warning-panel):not(.success-panel):not(.error-panel) :is(h2,h3,p,span,strong,small){
   color:var(--pr-tool-ink)!important;
 }
 html body :is(.notice,.callout,.info-panel,.article-note,.scope-note){
