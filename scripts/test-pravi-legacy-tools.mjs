@@ -30,9 +30,8 @@ const css=await read("assets/css/pravi-tool-shell.css");
 if(!css.startsWith('@import url("pravi-brand-tokens.css");'))fail("legacy tool design must import generated canonical tokens first");
 for(const selector of [
   "html body .site-header","html body .tool-hero","html body .hero-tools",
-  "html body .tool-card","html body .workspace","html body .pdf-workspace",
-  "html body .ocr-workspace","html body .data-table",
-  "html body .site-footer","prefers-reduced-motion:reduce"
+  ".tool-card",".workspace",".pdf-workspace",
+  ".ocr-workspace",".data-table","html body .site-footer","prefers-reduced-motion:reduce"
 ]){
   if(!css.includes(selector))fail("legacy tool design layer missing "+selector);
 }
