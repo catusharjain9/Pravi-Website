@@ -127,7 +127,7 @@ test.describe("Responsive mobile behaviour", () => {
     await expect(menu).toHaveAttribute("aria-expanded", "false");
     await expect(page.locator("nav.nav.open")).toHaveCount(0);
   });
-  for (const route of ["./", "resources.html", "contact.html", "tools.html"]) {
+  for (const route of ["./", "resources.html", "contact.html", "tools.html", "gst-reconciliation.html", "depreciation-register.html", "pdf-tools.html", "ocr-tools.html", "mis-generator.html", "compliance-tracker.html"]) {
     test(`no horizontal overflow on ${route}`, async ({ page }) => {
       await page.goto(route === "/" ? "./" : route);
       const metrics = await page.evaluate(() => ({
@@ -190,7 +190,7 @@ test.describe("Responsive mobile behaviour", () => {
 test.describe("Legacy tools remain reachable", () => {
   const tools = [
     "tools.html", "gst-reconciliation.html", "tax-calculators.html",
-    "depreciation-calculator.html", "depreciation-register.html", "currency-converter.html",
+    "depreciation-calculator.html", "depreciation-register.html", "currency-converter.html", "ocr-tools.html",
     "cashflow-planner.html", "mis-generator.html", "compliance-tracker.html", "pdf-tools.html"
   ];
   for (const route of tools) {
@@ -199,8 +199,9 @@ test.describe("Legacy tools remain reachable", () => {
       await expect(page.locator("body")).toBeVisible();
       await expect(page.locator("body")).not.toBeEmpty();
       await expect(page.locator('link[href*="pravi-yellow-system.css"]')).toHaveCount(1);
+      await expect(page.locator('link[href*="pravi-tool-shell.css"]')).toHaveCount(1);
       const footerColor = await page.locator(".site-footer").evaluate(el => getComputedStyle(el).backgroundColor);
-      expect(footerColor).toBe("rgb(255, 251, 237)");
+      expect(footerColor).toBe("rgb(252, 249, 241)");
       await expect(page.locator(".pravi-intro")).toHaveCount(0);
       const hiddenLegacyArt = await page.locator(".pravi-doodle-scene, .doodle-corner, .doodle-card-mark").evaluateAll(nodes => nodes.every(node => getComputedStyle(node).display === "none"));
       expect(hiddenLegacyArt).toBe(true);
