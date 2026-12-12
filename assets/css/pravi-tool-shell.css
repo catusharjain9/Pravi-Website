@@ -1,0 +1,319 @@
+@import url("pravi-brand-tokens.css");
+
+/* PRAVI Phase 3 — legacy tools and utility workspaces.
+   Tokens are generated from tokens/pravi.tokens.json; keep tool logic untouched. */
+:root{
+  --pr-tool-canvas:var(--pravi-color-surface-ivory);
+  --pr-tool-surface:var(--pravi-color-surface-white);
+  --pr-tool-section:var(--pravi-color-surface-beige);
+  --pr-tool-accent:var(--pravi-color-brand-yellow);
+  --pr-tool-accent-soft:var(--pravi-color-brand-yellow-pale);
+  --pr-tool-ink:var(--pravi-color-text-primary);
+  --pr-tool-muted:var(--pravi-color-text-muted);
+  --pr-tool-border:var(--pravi-color-border-default);
+  --pr-tool-radius:16px;
+}
+html{background:var(--pr-tool-canvas)!important;color:var(--pr-tool-ink)!important}
+body{
+  background:var(--pr-tool-canvas)!important;
+  background-image:none!important;
+  color:var(--pr-tool-ink)!important;
+  font-family:var(--pravi-font-family-body)!important;
+}
+body::before,body::after{background-image:none!important}
+h1,h2,h3,h4,h5,h6{color:var(--pr-tool-ink)!important;font-family:var(--pravi-font-family-display)!important}
+p,li,label,small,dt,dd{color:inherit}
+a{color:var(--pr-tool-ink)}
+:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{
+  outline:3px solid var(--pr-tool-accent)!important;
+  outline-offset:3px!important;
+  box-shadow:0 0 0 2px var(--pr-tool-canvas)!important;
+}
+::selection{background:var(--pr-tool-accent)!important;color:var(--pr-tool-ink)!important}
+button,input,select,textarea{accent-color:var(--pr-tool-accent)}
+
+/* Shared shell */
+html body .site-header{
+  background:rgba(252,249,241,.96)!important;
+  background-image:none!important;
+  border-bottom:1px solid var(--pr-tool-border)!important;
+  box-shadow:0 5px 22px rgba(31,42,46,.045)!important;
+  backdrop-filter:blur(16px);
+}
+html body .nav-link{color:var(--pr-tool-ink)!important;font-weight:600!important}
+html body .nav-link:hover,
+html body .nav-link[aria-current=page]{color:var(--pr-tool-muted)!important}
+html body .nav-link[aria-current=page]::after{background:var(--pr-tool-accent)!important}
+html body .menu-toggle{
+  background:var(--pr-tool-surface)!important;
+  border:1px solid var(--pr-tool-border)!important;
+  color:var(--pr-tool-ink)!important;
+}
+html body .menu-toggle:hover{background:var(--pr-tool-accent-soft)!important}
+html body .primary-nav{background:var(--pr-tool-canvas)!important}
+html body .nav-actions .btn,
+html body .site-header .nav-actions .btn{
+  background:var(--pr-tool-ink)!important;border-color:var(--pr-tool-ink)!important;
+  color:var(--pr-tool-surface)!important;box-shadow:none!important;border-radius:999px!important;
+}
+html body .nav-actions .btn:hover,
+html body .site-header .nav-actions .btn:hover{
+  background:var(--pr-tool-accent)!important;border-color:var(--pr-tool-accent)!important;
+  color:var(--pr-tool-ink)!important;transform:translateY(-2px)!important;
+}
+html body .container{width:min(1240px,calc(100% - 56px))!important}
+
+/* Tool mastheads: warm editorial canvas, restrained yellow markers, charcoal type. */
+html body .tool-hero,
+html body .tax-hero,
+html body .hero-tools,
+html body .pdf-hero,
+html body .ocr-hero,
+html body .notice-hero,
+html body .cms-header,
+html body .dep-hero,
+html body .fx-hero{
+  position:relative;
+  background:linear-gradient(125deg,var(--pr-tool-canvas) 0%,var(--pr-tool-surface) 62%,var(--pr-tool-section) 100%)!important;
+  background-color:var(--pr-tool-canvas)!important;
+  background-image:linear-gradient(125deg,var(--pr-tool-canvas) 0%,var(--pr-tool-surface) 62%,var(--pr-tool-section) 100%)!important;
+  color:var(--pr-tool-ink)!important;
+  border-bottom:1px solid var(--pr-tool-border)!important;
+}
+html body main.pravi-editorial-page .hero-tools{
+  background:linear-gradient(125deg,var(--pr-tool-canvas) 0%,var(--pr-tool-surface) 62%,var(--pr-tool-section) 100%)!important;
+  background-color:var(--pr-tool-canvas)!important;
+  background-image:linear-gradient(125deg,var(--pr-tool-canvas) 0%,var(--pr-tool-surface) 62%,var(--pr-tool-section) 100%)!important;
+}
+html body .tool-hero::after,
+html body .hero-tools::after,
+html body .tax-hero::after,
+html body .pdf-hero::after,
+html body .ocr-hero::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:3px;
+  background:linear-gradient(90deg,var(--pr-tool-accent),transparent 48%);pointer-events:none;
+}
+html body .tool-hero :is(h1,h2,p,.kicker,.eyebrow),
+html body .tax-hero :is(h1,h2,p,.kicker,.eyebrow),
+html body .hero-tools :is(h1,h2,p,.kicker,.eyebrow),
+html body .pdf-hero :is(h1,h2,p,.kicker,.eyebrow),
+html body .ocr-hero :is(h1,h2,p,.kicker,.eyebrow),
+html body .notice-hero :is(h1,h2,p,.kicker,.eyebrow),
+html body .cms-header :is(h1,h2,p,.kicker,.eyebrow){
+  color:var(--pr-tool-ink)!important;
+}
+html body :is(.kicker,.eyebrow,.section-kicker,.panel-kicker,.ocr-kicker,.pdf-step,.tool-label){
+  color:var(--pr-tool-muted)!important;letter-spacing:.13em!important;font-weight:700!important;
+}
+html body :is(.kicker,.eyebrow,.section-kicker,.ocr-kicker)::before{
+  background:var(--pr-tool-accent)!important;
+}
+
+/* Tool hub and utility cards */
+html body :is(.tool-card,.tool-review-card,.tool-cta,.service-card,.content-card,.resource-card,.insight-card,.article-card,.feature-card,.card,.panel,.pane){
+  background:var(--pr-tool-surface)!important;
+  color:var(--pr-tool-ink)!important;
+  border:1px solid var(--pr-tool-border)!important;
+  border-radius:var(--pr-tool-radius)!important;
+  box-shadow:var(--pravi-shadow-soft)!important;
+}
+html body :is(.tool-card,.tool-review-card,.service-card,.content-card,.resource-card,.insight-card,.article-card,.feature-card,.card):hover{
+  border-color:var(--pr-tool-accent)!important;
+  box-shadow:var(--pravi-shadow-card)!important;
+}
+html body :is(.tool-card,.tool-review-card,.tool-cta,.service-card,.content-card,.resource-card,.insight-card,.article-card,.feature-card,.card) :is(h2,h3,h4,strong){
+  color:var(--pr-tool-ink)!important;
+}
+html body :is(.tool-card,.tool-review-card,.tool-cta,.service-card,.content-card,.resource-card,.insight-card,.article-card,.feature-card,.card) :is(p,small,span:not(.icon)){
+  color:var(--pr-tool-muted)!important;
+}
+html body .tool-icon,
+html body .tool-review-number,
+html body .service-icon,
+html body .card-icon,
+html body .icon{
+  background:var(--pr-tool-accent-soft)!important;color:var(--pr-tool-ink)!important;
+  border:1px solid var(--pr-tool-border)!important;border-radius:12px!important;
+}
+html body :is(.utility-section,.tool-review-strip,.tool-review-band,.ocr-how,.pdf-workflows,.tool-how,.tool-info-band){
+  background:var(--pr-tool-section)!important;border:1px solid var(--pr-tool-border)!important;
+  border-radius:var(--pr-tool-radius)!important;color:var(--pr-tool-ink)!important;
+}
+html body :is(.utility-section,.tool-review-strip,.tool-review-band,.ocr-how,.pdf-workflows,.tool-how,.tool-info-band) :is(h2,h3,p,small){
+  color:var(--pr-tool-ink)!important;
+}
+html body .utility-links button,
+html body .tool-filter,
+html body .pdf-filter{
+  background:var(--pr-tool-surface)!important;border:1px solid var(--pr-tool-border)!important;
+  color:var(--pr-tool-ink)!important;border-radius:999px!important;
+}
+html body .utility-links button:hover,
+html body .tool-filter:hover,
+html body .pdf-filter:hover,
+html body .pdf-filter[aria-pressed="true"]{
+  background:var(--pr-tool-accent-soft)!important;border-color:var(--pr-tool-accent)!important;
+  color:var(--pr-tool-ink)!important;
+}
+
+/* Calculation and reconciliation workspaces */
+html body :is(.workspace,.tool-shell,.tool-panel,.calc-shell,.calc-panel,.workspace-shell,.pdf-workspace,.cms-panel,.fx-shell,.ocr-workspace,.ocr-input-column,.ocr-settings,.ocr-page-detail,.ocr-results,.recon-workspace,.recon-panel,.calculator-panel,.cashflow-panel,.mis-panel,.tracker-panel){
+  background:var(--pr-tool-surface)!important;
+  color:var(--pr-tool-ink)!important;
+  border:1px solid var(--pr-tool-border)!important;
+  border-radius:var(--pr-tool-radius)!important;
+  box-shadow:var(--pravi-shadow-soft)!important;
+}
+html body :is(.workspace,.tool-shell,.tool-panel,.calc-shell,.calc-panel,.workspace-shell,.pdf-workspace,.cms-panel,.fx-shell,.ocr-workspace,.ocr-input-column,.ocr-settings,.ocr-page-detail,.ocr-results,.recon-workspace,.recon-panel,.calculator-panel,.cashflow-panel,.mis-panel,.tracker-panel) :is(h1,h2,h3,h4,label,.panel-title,strong){
+  color:var(--pr-tool-ink)!important;
+}
+html body :is(.workspace,.tool-shell,.tool-panel,.calc-shell,.calc-panel,.workspace-shell,.pdf-workspace,.cms-panel,.fx-shell,.ocr-workspace,.ocr-input-column,.ocr-settings,.ocr-page-detail,.ocr-results,.recon-workspace,.recon-panel,.calculator-panel,.cashflow-panel,.mis-panel,.tracker-panel) :is(p,small,.help-text,.muted,.lead,.fine-print){
+  color:var(--pr-tool-muted)!important;
+}
+html body :is(input,select,textarea,.form-control,.field input,.field select,.field textarea,.toolbar input,.toolbar select,.ocr-field select){
+  background:var(--pr-tool-surface)!important;border:1px solid var(--pr-tool-border)!important;
+  color:var(--pr-tool-ink)!important;border-radius:var(--pravi-radius-md)!important;
+}
+html body :is(input,select,textarea,.form-control,.field input,.field select,.field textarea,.toolbar input,.toolbar select,.ocr-field select)::placeholder{
+  color:var(--pr-tool-muted)!important;opacity:1!important;
+}
+html body :is(input,select,textarea,.form-control,.field input,.field select,.field textarea,.toolbar input,.toolbar select,.ocr-field select):focus{
+  outline:3px solid var(--pr-tool-accent-soft)!important;outline-offset:1px!important;
+  border-color:var(--pr-tool-ink)!important;box-shadow:none!important;
+}
+
+/* Primary and secondary actions follow the website's hierarchy. */
+html body :is(.btn-main,.btn-work,.run,.pdf-process,.ocr-primary,.calc-primary,.tool-primary,.cms-button-primary,.button-primary,.btn-primary){
+  background:var(--pr-tool-ink)!important;border:1px solid var(--pr-tool-ink)!important;
+  color:var(--pr-tool-surface)!important;border-radius:999px!important;font-weight:700!important;
+  box-shadow:none!important;
+}
+html body :is(.btn-main,.btn-work,.run,.pdf-process,.ocr-primary,.calc-primary,.tool-primary,.cms-button-primary,.button-primary,.btn-primary):hover{
+  background:var(--pr-tool-accent)!important;border-color:var(--pr-tool-accent)!important;
+  color:var(--pr-tool-ink)!important;transform:translateY(-2px);
+}
+html body :is(.btn-lite,.run.secondary,.secondary,.pdf-secondary,.ocr-secondary,.cms-button,.btn-outline,.button-secondary){
+  background:var(--pr-tool-accent-soft)!important;border:1px solid var(--pr-tool-border)!important;
+  color:var(--pr-tool-ink)!important;border-radius:999px!important;font-weight:650!important;
+}
+html body :is(.btn-lite,.run.secondary,.secondary,.pdf-secondary,.ocr-secondary,.cms-button,.btn-outline,.button-secondary):hover{
+  background:var(--pr-tool-accent)!important;border-color:var(--pr-tool-accent)!important;color:var(--pr-tool-ink)!important;
+}
+html body :is(button:disabled,.btn:disabled,.run:disabled,.pdf-process:disabled,.ocr-primary:disabled){
+  opacity:.48!important;cursor:not-allowed!important;transform:none!important;
+}
+
+/* Tables remain dense and data-first, with warm neutral headers and tabular figures. */
+html body :is(.table-scroll,.table-wrap,.table-responsive,.table-container,.table-wrap,.table-responsive,.ocr-line-table-wrap){
+  max-width:100%!important;overflow-x:auto!important;overscroll-behavior-inline:contain;
+  border:1px solid var(--pr-tool-border)!important;border-radius:12px!important;
+  background:var(--pr-tool-surface)!important;scrollbar-width:thin;
+}
+html body :is(.data-table,.ocr-line-table,.recon-table,.tax-table,.report-table){
+  border-collapse:separate!important;border-spacing:0!important;min-width:640px;
+  width:100%;color:var(--pr-tool-ink)!important;
+}
+html body :is(.data-table,.ocr-line-table,.recon-table,.tax-table,.report-table) th{
+  background:var(--pr-tool-section)!important;color:var(--pr-tool-ink)!important;
+  border-color:var(--pr-tool-border)!important;font-weight:700!important;
+}
+html body :is(.data-table,.ocr-line-table,.recon-table,.tax-table,.report-table) td{
+  background:var(--pr-tool-surface)!important;color:var(--pr-tool-ink)!important;
+  border-color:var(--pr-tool-border)!important;
+}
+html body :is(.data-table,.ocr-line-table,.recon-table,.tax-table,.report-table) tr:nth-child(even) td{
+  background:var(--pr-tool-canvas)!important;
+}
+html body :is(.data-table,.ocr-line-table,.recon-table,.tax-table,.report-table) :is(input,select){
+  min-width:76px;border-radius:8px!important;
+}
+html body :is(.kpi,.kpis .kpi,.metric-card,.summary-card,.ocr-metric,.ocr-metrics>div){
+  background:var(--pr-tool-section)!important;border:1px solid var(--pr-tool-border)!important;
+  border-radius:12px!important;color:var(--pr-tool-ink)!important;
+}
+html body :is(.kpi,.kpis .kpi,.metric-card,.summary-card,.ocr-metric,.ocr-metrics>div) :is(span,strong,b,small){
+  color:var(--pr-tool-ink)!important;
+}
+
+/* Upload areas and result surfaces */
+html body :is(.pdf-dropzone,.ocr-dropzone,.upload-zone,.dropzone,.file-dropzone){
+  background:var(--pr-tool-canvas)!important;border:1px dashed var(--pr-tool-border)!important;
+  border-radius:var(--pr-tool-radius)!important;color:var(--pr-tool-ink)!important;
+}
+html body :is(.pdf-dropzone,.ocr-dropzone,.upload-zone,.dropzone,.file-dropzone):hover{
+  background:var(--pr-tool-accent-soft)!important;border-color:var(--pr-tool-accent)!important;
+}
+html body :is(.result,.calc-result,.recon-result,.output-panel,.report-output,.ocr-page-list,.pdf-file-list){
+  background:var(--pr-tool-section)!important;border:1px solid var(--pr-tool-border)!important;
+  border-radius:12px!important;color:var(--pr-tool-ink)!important;
+}
+html body :is(.result,.calc-result,.recon-result,.output-panel,.report-output,.ocr-page-list,.pdf-file-list) :is(h2,h3,p,span,strong,small){
+  color:var(--pr-tool-ink)!important;
+}
+html body :is(.notice,.callout,.info-panel,.article-note,.scope-note){
+  background:var(--pr-tool-accent-soft)!important;border:1px solid var(--pr-tool-border)!important;
+  border-radius:10px!important;color:var(--pr-tool-ink)!important;
+}
+html body :is(.notice,.callout,.info-panel,.article-note,.scope-note) :is(h2,h3,p,strong,span){
+  color:var(--pr-tool-ink)!important;
+}
+
+/* Preserve explicit semantic feedback; colour conveys state, not brand. */
+html body :is(.status,.error,.success,.good,.warning,.warn,.alert,.alert-box,.ok-box,.warning-panel,.success-panel,.error-panel,.notice.warn,.notice.error,[data-state="success"],[data-state="warning"],[data-state="error"]){
+  border-radius:8px;
+}
+html body :is(.error,.error-panel,[data-state="error"]){color:#8B2F2F!important}
+html body :is(.success,.good,.success-panel,.ok-box,[data-state="success"]){color:#286247!important}
+html body :is(.warning,.warn,.warning-panel,.notice.warn,[data-state="warning"]){color:#80551B!important}
+html body :is(.status,.error,.success,.good,.warning,.warn,.alert,.alert-box,.ok-box,.warning-panel,.success-panel,.error-panel,.notice.warn,.notice.error) :is(p,strong,span){
+  color:inherit!important;
+}
+
+/* Footer */
+html body .site-footer{
+  background:var(--pr-tool-canvas)!important;background-image:none!important;
+  color:var(--pr-tool-ink)!important;border-top:1px solid var(--pr-tool-border)!important;
+}
+html body .site-footer :is(.footer-title,.footer-bottom,.footer-links a,.footer-description){
+  color:var(--pr-tool-muted)!important;
+}
+html body .site-footer .footer-links a:hover{
+  color:var(--pr-tool-ink)!important;text-decoration-color:var(--pr-tool-accent)!important;
+}
+html body .site-footer .footer-cta{
+  background:var(--pr-tool-accent-soft)!important;border:1px solid var(--pr-tool-border)!important;
+  border-radius:var(--pr-tool-radius)!important;
+}
+html body .site-footer .footer-cta :is(h2,p,strong,span){color:var(--pr-tool-ink)!important}
+html body .site-footer .footer-cta-button{
+  background:var(--pr-tool-ink)!important;border-color:var(--pr-tool-ink)!important;
+  color:var(--pr-tool-surface)!important;border-radius:999px!important;
+}
+
+/* Responsive safeguards for legacy workpapers */
+@media(max-width:820px){
+  html body .primary-nav{
+    background:var(--pr-tool-canvas)!important;border:1px solid var(--pr-tool-border)!important;
+    box-shadow:0 18px 38px rgba(31,42,46,.12)!important;
+  }
+  html body .primary-nav .nav-link{color:var(--pr-tool-ink)!important}
+  html body .tool-hero,html body .hero-tools,html body .pdf-hero,html body .ocr-hero{padding-block:42px!important}
+}
+@media(max-width:600px){
+  html body .container{width:calc(100% - 36px)!important}
+  html body :is(.workspace,.tool-shell,.tool-panel,.calc-shell,.calc-panel,.pdf-workspace,.ocr-workspace,.ocr-results,.recon-panel){
+    padding:18px 15px!important;
+  }
+  html body :is(.toolbar,.pdf-process-row,.ocr-export-actions,.tool-actions){
+    gap:8px!important;flex-wrap:wrap!important;
+  }
+  html body :is(.toolbar button,.toolbar .btn,.pdf-process,.ocr-primary,.ocr-secondary){
+    min-height:44px;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto!important}
+  html body :is(.tool-card,.tool-review-card,.workspace,.panel,.pane,.pdf-tool,.pdf-process,.ocr-primary,.btn-main,.btn-work,.run){
+    transition:none!important;transform:none!important;animation:none!important;
+  }
+}
