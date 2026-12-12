@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 import fs from "node:fs";
 
 function makeSearchablePdf(label) {
-  const stream = "BT /F1 18 Tf 40 200 Td (" + label.replace(/[\\\\()]/g, "\\\\$&") + ") Tj ET\n";
+  const stream = "BT /F1 18 Tf 40 200 Td (" + label + ") Tj ET\n";
   const objects = [
     "<< /Type /Catalog /Pages 2 0 R >>",
     "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
