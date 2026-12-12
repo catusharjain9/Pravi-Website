@@ -15,8 +15,8 @@ The token source follows the November 2026 approved identity:
 | Ivory canvas | `#FCF9F1` |
 | Warm beige | `#FFF7E1` |
 | White surface | `#FFFFFF` |
-| Primary charcoal | `#1F2A2E` |
-| Muted text | `#66716C` |
+| Primary navy | `#1C2740` |
+| Muted text | `#596579` |
 | Stone border | `#D9D2C6` |
 
 Poppins remains the display and body family. Inter is a supporting numeric/table family. Noto Sans Devanagari and Noto Sans Gujarati are declared as language-specific fallbacks; they are not asserted to be self-hosted yet.
