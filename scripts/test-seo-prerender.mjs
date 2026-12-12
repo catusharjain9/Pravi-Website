@@ -47,6 +47,10 @@ for (const article of cmsIndex) {
 }
 
 assert.ok(!sitemap.includes("privacy.html") && !sitemap.includes("admin.html"), "Private/draft pages must not be indexed");
+assert.ok(!urls.some(url => url.endsWith("/office-print.html")), "Noindex Office Print gateway must not appear in the sitemap");
+assert.ok(urls.some(url => url.endsWith("/pdf-tools-licenses.html")), "Public PDF library notices must remain discoverable");
+const officePrint = fs.readFileSync(path.join(dist, "office-print.html"), "utf8");
+assert.match(officePrint, /name="robots"[^>]+content="noindex,nofollow"/i, "Office Print gateway must remain noindex,nofollow");
 const robots = fs.readFileSync(path.join(dist, "robots.txt"), "utf8");
 assert.ok(robots.includes(`Sitemap: ${new URL("sitemap.xml", base).href}`), "robots.txt sitemap directive is missing");
 console.log(`SEO prerender checks passed: ${routes.length} static React pages and ${urls.length} public sitemap URLs.`);

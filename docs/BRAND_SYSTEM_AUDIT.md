@@ -1,6 +1,6 @@
 # PRAVI Brand System — Phase 1 Foundation and Phase 1B Palette Consolidation
 
-**Status:** Phase 1, Phase 1B and Phase 2A homepage/shared shell merged into `main`; Phase 1C shared Penpot library created; Phase 2B inner-page refinement merged into main; Phase 3 legacy tools theme in review.  
+**Status:** Phase 1, Phase 1B and Phase 2A homepage/shared shell merged into `main`; Phase 1C shared Penpot library created; Phase 2B inner-page refinement and Phase 3 legacy tools theme merged into main; Phase 4 release-readiness review in progress.  
 **Source of truth:** `tokens/pravi.tokens.json`  
 **CSS outputs:** `src/brand-tokens.css` (React) and `assets/css/pravi-brand-tokens.css` (standalone HTML pages), both generated from the same DTCG source.
 
@@ -37,7 +37,7 @@ The React entry point loads three main stylesheets: `src/styles.css`, `src/pravi
 
 Phase 1 established canonical aliases. Phase 1B now migrates the first controlled batch of legacy palette literals across the three active React stylesheets: legacy yellow (`#FFE000`, `#F2C653`), warm paper (`#FFFBF3`), charcoal (`#1A2325`) and stone border (`#E8E1D5`) are mapped to their approved token values. A regression check prevents these deprecated shared values from reappearing in the active React stylesheets.
 
-This is not a blanket replacement of every colour literal. Semantic chart series, status indicators, illustration details, and specialist data visualisations may carry meaning and are intentionally retained pending visual review. Phase 3 applies the canonical palette to 11 standalone finance and document tools: the Tools hub, GST reconciliation, tax calculators, depreciation calculator/register, currency converter, cash-flow planner, MIS generator, compliance tracker, PDF tools and OCR workspace. These pages load `assets/css/pravi-tool-shell.css` after the legacy theme layer. The shared finance-tool calculations, CSV handling, file processing, data models and user workflows are not rewritten.
+This is not a blanket replacement of every colour literal. Semantic chart series, status indicators, illustration details, and specialist data visualisations may carry meaning and are intentionally retained pending visual review. Phase 3 applies the canonical palette to 11 standalone finance and document tools: the Tools hub, GST reconciliation, tax calculators, depreciation calculator/register, currency converter, cash-flow planner, MIS generator, compliance tracker, PDF tools and OCR workspace. These pages load `assets/css/pravi-tool-shell.css` after the legacy theme layer. The shared finance-tool calculations, CSV handling, file processing, data models and user workflows are not rewritten. The PDF library notices page now uses the same token-backed utility theme.
 
 ## 4. Brand implementation rules
 
