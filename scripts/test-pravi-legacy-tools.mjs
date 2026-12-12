@@ -20,8 +20,8 @@ for(const value of [
   "--pravi-color-brand-yellow-pale: #FFF0C8",
   "--pravi-color-surface-ivory: #FCF9F1",
   "--pravi-color-surface-beige: #FFF7E1",
-  "--pravi-color-text-primary: #1F2A2E",
-  "--pravi-color-text-muted: #66716C",
+  "--pravi-color-text-primary: #1C2740",
+  "--pravi-color-text-muted: #596579",
   "--pravi-color-border-default: #D9D2C6"
 ]){
   if(!tokens.includes(value))fail("generated static token mirror is missing "+value);
