@@ -92,14 +92,18 @@ for page in pages:
     if "<title>" not in html.lower():
         fail(f"{page.name} is missing a document title")
 
-    # The final palette stylesheet must be the last stylesheet in every page head.
+    # The legacy palette layer remains final on general pages. Standalone tool pages
+    # load the canonical token-driven tool layer after it.
+    has_tool_theme = "assets/css/pravi-tool-shell.css" in head
+    final_stylesheet_name = "pravi-tool-shell.css" if has_tool_theme else "pravi-yellow-system.css"
+    expected_theme_colour = "#FCF9F1" if has_tool_theme else "#FFFFFF"
     stylesheet_links = []
     for match in re.finditer(r"<link\b[^>]*>", head, re.I):
         tag = match.group(0)
         if re.search(r"""rel=["']stylesheet["']""", tag, re.I) and ".css" in tag.lower():
             stylesheet_links.append((match.start(), tag))
-    if not stylesheet_links or "pravi-yellow-system.css" not in stylesheet_links[-1][1]:
-        fail(f"{page.name} does not load the final three-colour stylesheet last")
+    if not stylesheet_links or final_stylesheet_name not in stylesheet_links[-1][1]:
+        fail(f"{page.name} does not load its final approved PRAVI stylesheet last")
 
     theme_position = stylesheet_links[-1][0]
     if any(match.start() > theme_position for match in re.finditer(r"<style\b", head, re.I)):
@@ -109,8 +113,8 @@ for page in pages:
         tag = match.group(0)
         name = re.search(r"""name=["']theme-color["']""", tag, re.I)
         content = re.search(r"""content=["']([^"']+)["']""", tag, re.I)
-        if name and content and content.group(1).upper() != "#FFFFFF":
-            fail(f"{page.name} browser theme colour must be pure white")
+        if name and content and content.group(1).upper() != expected_theme_colour:
+            fail(f"{page.name} browser theme colour must be {expected_theme_colour}")
 
-print(f"PASS: {len(pages) - 1} legacy pages load the approved logo and final palette stylesheet; React homepage entry point verified.")
+print(f"PASS: {len(pages) - 1} legacy pages load the approved logo and final PRAVI stylesheet; React homepage entry point verified.")
 print("PASS: three-colour palette, Poppins, focus, responsive navigation and reduced-motion rules.")
