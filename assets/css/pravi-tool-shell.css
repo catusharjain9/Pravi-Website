@@ -418,3 +418,20 @@ html body .ocr-settings .ocr-secondary:hover{
   background:var(--pr-tool-accent)!important;border-color:var(--pr-tool-accent)!important;
   color:var(--pr-tool-ink)!important;
 }
+
+/* Release-readiness refinement for the public PDF-library notices page. */
+html body .notice-card{
+  background:var(--pr-tool-surface)!important;border:1px solid var(--pr-tool-border)!important;
+  border-radius:var(--pr-tool-radius)!important;box-shadow:var(--pravi-shadow-soft)!important;
+}
+html body .notice-card :is(h2,p,li){color:var(--pr-tool-ink)!important}
+html body .notice-card a{color:var(--pr-tool-ink)!important;text-decoration-color:var(--pr-tool-accent)!important}
+html body .notice-label{
+  background:var(--pr-tool-accent-soft)!important;border:1px solid var(--pr-tool-border)!important;
+  color:var(--pr-tool-ink)!important;border-radius:999px!important;
+}
+html body .notice-caveat{
+  background:var(--pr-tool-section)!important;border:1px solid var(--pr-tool-border)!important;
+  border-left:3px solid var(--pr-tool-accent)!important;border-radius:10px!important;color:var(--pr-tool-ink)!important;
+}
+html body .skip-link{background:var(--pr-tool-accent)!important;color:var(--pr-tool-ink)!important}
