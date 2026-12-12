@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const sourcePath = resolve(root, "tokens/pravi.tokens.json");
-const outputPath = resolve(root, "src/brand-tokens.css");
+const outputPaths = [resolve(root, "src/brand-tokens.css"), resolve(root, "assets/css/pravi-brand-tokens.css")];
 const source = JSON.parse(await readFile(sourcePath, "utf8"));
 const declarations = [];
 
@@ -80,15 +80,19 @@ const css = [
 ].join("\n");
 
 if (process.argv.includes("--check")) {
-  let current = "";
-  try { current = await readFile(outputPath, "utf8"); } catch {}
-  if (current !== css) {
-    console.error("PRAVI CSS tokens are stale. Run: npm run build:brand-tokens");
+  const stale = [];
+  for (const outputPath of outputPaths) {
+    let current = "";
+    try { current = await readFile(outputPath, "utf8"); } catch {}
+    if (current !== css) stale.push(outputPath.replace(root + "/", ""));
+  }
+  if (stale.length) {
+    console.error("PRAVI CSS token outputs are stale: " + stale.join(", ") + ". Run: npm run build:brand-tokens");
     process.exitCode = 1;
   } else {
-    console.log(`PASS: ${declarations.length} DTCG 2025.10 PRAVI CSS design tokens are current.`);
+    console.log(`PASS: ${declarations.length} DTCG 2025.10 PRAVI CSS tokens are current in React and static-page outputs.`);
   }
 } else {
-  await writeFile(outputPath, css, "utf8");
-  console.log(`Generated ${declarations.length} DTCG 2025.10 PRAVI CSS design tokens: src/brand-tokens.css`);
+  for (const outputPath of outputPaths) await writeFile(outputPath, css, "utf8");
+  console.log(`Generated ${declarations.length} DTCG 2025.10 PRAVI CSS design tokens: ${outputPaths.map(path => path.replace(root + "/", "")).join(", ")}`);
 }
