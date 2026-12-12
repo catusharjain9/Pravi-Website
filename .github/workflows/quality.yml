@@ -66,6 +66,8 @@ jobs:
         run: npm run test:brand-tokens
       - name: Test responsive PRAVI site system and canonical visual identity
         run: npm run test:site-system
+      - name: Test PRAVI inner-page system and route preservation
+        run: npm run test:inner-pages
       - name: Test approved PRAVI brand refinement layer
         run: python scripts/test-brand-refinement.py
       - name: Check depreciation calculator JavaScript syntax
