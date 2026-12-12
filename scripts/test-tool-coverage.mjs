@@ -57,3 +57,13 @@ assert.ok(
   "Vulnerable legacy SheetJS 0.18.5 must not be used by OCR export"
 );
 console.log("OCR export dependency coverage passed: official SheetJS 0.20.3 CDN is configured.");
+
+for (const feature of [
+  "merge", "split", "unlock", "compress", "pdfToJpg", "pdfToWord",
+  "pdfToExcel", "imagesToPdf", "rotate", "pageNumbers", "watermark",
+  "removePages", "extractPages"
+]) {
+  assert.ok(pdfPage.includes(`data-tool="${feature}"`), `Missing PDF workspace card: ${feature}`);
+  assert.ok(pdfEngine.includes(`case "${feature}"`), `Missing PDF operation processor: ${feature}`);
+}
+console.log("PDF operation coverage passed: all 13 workspace actions have cards and processing cases.");
