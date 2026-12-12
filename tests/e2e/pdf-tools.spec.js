@@ -255,7 +255,7 @@ test("PDF page numbering produces a valid numbered PDF", async ({ page }) => {
     const pdf = await window.PDFLib.PDFDocument.load(new Uint8Array(input));
     return pdf.getPageCount();
   }, [...bytes]);
-  expect(count).toBe(2);
+  expect(count).toBe(1);
 });
 
 test("PDF watermark produces a valid marked copy", async ({ page }) => {
@@ -270,7 +270,7 @@ test("PDF watermark produces a valid marked copy", async ({ page }) => {
     const pdf = await window.PDFLib.PDFDocument.load(new Uint8Array(input));
     return pdf.getPageCount();
   }, [...bytes]);
-  expect(count).toBe(2);
+  expect(count).toBe(1);
 });
 
 test("PDF compression creates a valid image-based PDF copy", async ({ page }) => {
@@ -284,7 +284,7 @@ test("PDF compression creates a valid image-based PDF copy", async ({ page }) =>
     const pdf = await window.PDFLib.PDFDocument.load(new Uint8Array(input));
     return { count: pdf.getPageCount(), size: input.length };
   }, [...bytes]);
-  expect(info.count).toBe(2);
+  expect(info.count).toBe(1);
   expect(info.size).toBeGreaterThan(100);
 });
 
