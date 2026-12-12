@@ -19,7 +19,7 @@ const GuidePage=loadPage("GuidePage");
 const ArticlePage=loadPage("ArticlePage");
 const ContactPage=loadPage("ContactPage");
 const PrivacyPage=loadPage("PrivacyPage");
-const nav=[["About","/about.html"],["Services","/services.html"],["Who we help","/who-we-help.html"],["Tools","/tools.html"],["Resources","/resources.html"],["Insights","/insights.html"]];
+const nav=[["Services","/services.html"],["Who we help","/who-we-help.html"],["Virtual CFO","/virtual-cfo.html"],["Insights","/insights.html"]];
 const legacyHref=(path)=>`${import.meta.env.BASE_URL.replace(/\/$/,"")}${path}`;
 
 const routeMeta={
@@ -99,8 +99,8 @@ function Header(){
    </button>
    <nav id="main-navigation" className={open?"nav open":"nav"} aria-label="Main navigation">
     {nav.map(([n,p])=><a key={p} href={legacyHref(p)} onClick={()=>setOpen(false)}>{n}</a>)}
-    <a className="nav-link" href={OFFICE_PRINT_PORTAL_URL} target="_blank" rel="noopener noreferrer" onClick={()=>setOpen(false)}>Office Print ↗</a>
-    <a className="nav-cta" href={legacyHref("/contact.html")} onClick={()=>setOpen(false)}>Get in touch ↗</a>
+    <a className="nav-utility" href={OFFICE_PRINT_PORTAL_URL} target="_blank" rel="noopener noreferrer" onClick={()=>setOpen(false)}>Office Print ↗</a>
+    <a className="nav-cta" href={legacyHref("/contact.html")} onClick={()=>setOpen(false)}>Let’s talk ↗</a>
    </nav>
   </div>
  </header>;
@@ -163,6 +163,7 @@ export default function App(){
     <div className="footer-editorial-brand">
      <Brand full/>
      <p>Finance clarity for founders and growing businesses.</p>
+     <p className="footer-sanskrit">लेखा&nbsp; | &nbsp;अर्थ&nbsp; | &nbsp;वृद्धि</p>
     </div>
     <div className="footer-column">
      <h2>Explore</h2>
