@@ -11,7 +11,7 @@ const requiredPages=[
   "tools.html","gst-reconciliation.html","tax-calculators.html",
   "depreciation-calculator.html","depreciation-register.html","currency-converter.html",
   "cashflow-planner.html","mis-generator.html","compliance-tracker.html",
-  "pdf-tools.html","ocr-tools.html"
+  "pdf-tools.html","ocr-tools.html","pdf-tools-licenses.html"
 ];
 const tokens=await read("assets/css/pravi-brand-tokens.css").catch(()=>null);
 if(!tokens)fail("generated token mirror for standalone HTML tools is missing");
