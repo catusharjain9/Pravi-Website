@@ -1,6 +1,6 @@
 # PRAVI Brand System — Phase 1 Foundation and Phase 1B Palette Consolidation
 
-**Status:** Phase 1 and Phase 1B merged into `main`; Phase 1C shared Penpot library created; Phase 2 homepage redesign in review.  
+**Status:** Phase 1, Phase 1B and Phase 2A homepage/shared shell merged into `main`; Phase 1C shared Penpot library created; Phase 2B inner-page refinement in review.  
 **Source of truth:** `tokens/pravi.tokens.json`  
 **CSS output:** `src/brand-tokens.css`
 
@@ -59,6 +59,7 @@ This is not a blanket replacement of every colour literal. Semantic chart series
 
 - Remaining one-off colour literals in the React stylesheets, including semantic chart series, status indicators, and specialist visualisations; migrate only after route-by-route visual review.
 - Visual regression snapshots for the public routes and legacy tool pages.
+- Route-by-route visual review of the refined inner-page system before release.
 - Self-hosted licensed font files and font-subsetting.
 - Penpot component library and export conventions (the shared PRAVI core library is now created; deeper component composition remains ongoing).
 - Style Dictionary package integration after a lockfile-safe test.
