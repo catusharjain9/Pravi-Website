@@ -19,6 +19,7 @@ test("public routes meet the release-readiness accessibility and SEO baseline", 
   for (const route of releaseRoutes) {
     await page.goto(route, { waitUntil: "domcontentloaded" });
     await expect(page.locator("main").first(), "Missing main landmark on " + route).toBeVisible();
+    await expect(page.locator("main h1").first(), "The route heading should finish rendering on " + route).toBeVisible();
 
     const audit = await page.evaluate(() => {
       const visible = (element) => {
@@ -155,6 +156,7 @@ test("contact form prepares the correct WhatsApp enquiry without sending automat
   await page.locator('input[name="name"]').fill("Release Test Founder");
   await page.locator('input[name="email"]').fill("founder@example.com");
   await page.locator('select[name="service"]').selectOption({ label: "Virtual CFO & finance leadership" });
+  await page.locator(".contact-form-react details > summary").click();
   await page.locator('input[name="organisation"]').fill("Example Ventures Private Limited");
   await page.locator('textarea[name="message"]').fill("We need a monthly MIS and a rolling cash-flow forecast for management review.");
   await page.locator(".consent-react input[type=checkbox]").check();
