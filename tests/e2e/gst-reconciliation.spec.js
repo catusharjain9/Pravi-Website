@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import fs from "node:fs";
 
 test("GSTR-2B reconciliation classifies matched, variance and missing invoices", async ({ page }) => {
   await page.goto("gst-reconciliation.html");
@@ -90,7 +91,7 @@ test("GSTR-2B reconciliation reads real XLSX workbooks and exports an exception 
   await page.locator("#exportRecon").click();
   const download = await downloadPromise;
   expect(download.suggestedFilename()).toBe("PRAVI_GSTR2B_purchase_register_reconciliation.csv");
-  const report = (await download.path()) && require("node:fs").readFileSync(await download.path(), "utf8");
+  const report = fs.readFileSync(await download.path(), "utf8");
   expect(report).toContain("XLSX-001");
   expect(report).toContain("Value variance");
 });
