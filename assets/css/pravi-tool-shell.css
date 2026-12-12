@@ -321,3 +321,58 @@ html body .site-footer .footer-cta-button{
     transition:none!important;transform:none!important;animation:none!important;
   }
 }
+
+/* Page-specific PDF and OCR controls complete the same visual language. */
+html body .pdf-tool{
+  background:var(--pr-tool-surface)!important;border:1px solid var(--pr-tool-border)!important;
+  border-radius:var(--pr-tool-radius)!important;box-shadow:var(--pravi-shadow-soft)!important;
+}
+html body .pdf-tool:hover,
+html body .pdf-tool:focus-visible{
+  border-color:var(--pr-tool-accent)!important;box-shadow:var(--pravi-shadow-card)!important;
+}
+html body .pdf-tool :is(h3,.pdf-card-arrow){color:var(--pr-tool-ink)!important}
+html body .pdf-tool p{color:var(--pr-tool-muted)!important}
+html body :is(.pdf-tool-icon,.pdf-how span,.pdf-drop-icon,.ocr-upload-icon,.ocr-how-grid article>span,.ocr-file-type){
+  background:var(--pr-tool-accent-soft)!important;color:var(--pr-tool-ink)!important;
+  border:1px solid var(--pr-tool-border)!important;box-shadow:none!important;
+}
+html body .pdf-options{
+  background:var(--pr-tool-surface)!important;border:1px solid var(--pr-tool-border)!important;
+  border-radius:12px!important;
+}
+html body .pdf-option{color:var(--pr-tool-ink)!important}
+html body .pdf-dropzone{background:var(--pr-tool-canvas)!important;border-color:var(--pr-tool-border)!important}
+html body .pdf-dropzone:hover,
+html body .pdf-dropzone.dragover{background:var(--pr-tool-accent-soft)!important;border-color:var(--pr-tool-accent)!important}
+html body :is(.pdf-check-note,.pdf-data-note,.pdf-conversion-note){
+  background:var(--pr-tool-section)!important;border:1px solid var(--pr-tool-border)!important;
+  border-radius:12px!important;color:var(--pr-tool-muted)!important;
+}
+html body :is(.pdf-check-note,.pdf-data-note,.pdf-conversion-note) :is(strong,p){color:var(--pr-tool-ink)!important}
+html body .pdf-data-note svg{color:var(--pr-tool-ink)!important}
+html body .pdf-cta{
+  background:var(--pr-tool-accent-soft)!important;border:1px solid var(--pr-tool-border)!important;
+  border-radius:var(--pr-tool-radius)!important;
+}
+html body .pdf-cta :is(strong,p){color:var(--pr-tool-ink)!important}
+html body .pdf-workflows>p{color:var(--pr-tool-muted)!important}
+html body .pdf-file-row{border-color:var(--pr-tool-border)!important;border-radius:10px!important}
+html body .pdf-file-type{background:var(--pr-tool-accent-soft)!important;color:var(--pr-tool-ink)!important}
+html body .ocr-local-pill{background:var(--pr-tool-surface)!important;border-color:var(--pr-tool-border)!important;color:var(--pr-tool-ink)!important}
+html body .ocr-local-pill span{background:#286247!important;box-shadow:0 0 0 4px rgba(40,98,71,.10)!important}
+html body .ocr-how-grid article{
+  background:var(--pr-tool-surface)!important;border:1px solid var(--pr-tool-border)!important;
+  border-radius:12px!important;
+}
+html body .ocr-how-grid article :is(h3,p){color:var(--pr-tool-ink)!important}
+html body .ocr-file-row{background:var(--pr-tool-surface)!important;border-color:var(--pr-tool-border)!important}
+html body .ocr-page-button[aria-pressed="true"]{
+  background:var(--pr-tool-accent-soft)!important;border-color:var(--pr-tool-ink)!important;
+  box-shadow:inset 3px 0 var(--pr-tool-accent)!important;
+}
+html body .ocr-page-detail-head{background:var(--pr-tool-section)!important;border-color:var(--pr-tool-border)!important}
+html body .ocr-line-table th{background:var(--pr-tool-section)!important;color:var(--pr-tool-ink)!important;border-color:var(--pr-tool-border)!important}
+html body .ocr-line-table td{border-color:var(--pr-tool-border)!important}
+html body .ocr-disclaimer{background:var(--pr-tool-section)!important;border-left-color:var(--pr-tool-accent)!important;color:var(--pr-tool-muted)!important}
+html body .ocr-disclaimer strong{color:var(--pr-tool-ink)!important}
