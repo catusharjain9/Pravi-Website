@@ -140,7 +140,7 @@ test.describe("Responsive mobile behaviour", () => {
     });
   }
 
-  test("standalone tools use the canonical PRAVI ivory, yellow and charcoal system", async ({ page }) => {
+  test("standalone tools use the canonical PRAVI ivory, yellow and navy system", async ({ page }) => {
     await page.goto("tools.html");
     const bodyBackground = await page.locator("body").evaluate(el => getComputedStyle(el).backgroundColor);
     expect(bodyBackground).toBe("rgb(252, 249, 241)");
@@ -156,7 +156,7 @@ test.describe("Responsive mobile behaviour", () => {
       background: getComputedStyle(el).backgroundColor,
       foreground: getComputedStyle(el).color
     }));
-    expect(actionColours).toEqual({background:"rgb(31, 42, 46)",foreground:"rgb(255, 255, 255)"});
+    expect(actionColours).toEqual({background:"rgb(28, 39, 64)",foreground:"rgb(255, 255, 255)"});
     const headerColour = await page.locator("#assetInputTable th").first().evaluate(el => getComputedStyle(el).backgroundColor);
     expect(headerColour).toBe("rgb(255, 247, 225)");
   });
