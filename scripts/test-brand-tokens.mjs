@@ -17,8 +17,8 @@ const required = [
   ["color.surface.ivory", "#FCF9F1"],
   ["color.surface.beige", "#FFF7E1"],
   ["color.surface.white", "#FFFFFF"],
-  ["color.text.primary", "#1F2A2E"],
-  ["color.text.muted", "#66716C"],
+  ["color.text.primary", "#1C2740"],
+  ["color.text.muted", "#596579"],
   ["color.border.default", "#D9D2C6"]
 ];
 function getPath(object, dottedPath) {
@@ -70,10 +70,10 @@ function contrast(foreground, background) {
   return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
 }
 const combinations = [
-  ["charcoal on ivory", "#1F2A2E", "#FCF9F1"],
-  ["muted on ivory", "#66716C", "#FCF9F1"],
-  ["charcoal on yellow", "#1F2A2E", "#F6D365"],
-  ["charcoal on beige", "#1F2A2E", "#FFF7E1"]
+  ["navy on ivory", "#1C2740", "#FCF9F1"],
+  ["muted on ivory", "#596579", "#FCF9F1"],
+  ["navy on yellow", "#1C2740", "#F6D365"],
+  ["navy on beige", "#1C2740", "#FFF7E1"]
 ];
 for (const [label, foreground, background] of combinations) {
   const ratio = contrast(foreground, background);

@@ -37,7 +37,7 @@ class InstagramWorkflowTests(unittest.TestCase):
             "--pr-paper": ("color.surface.ivory", draft.BRAND_PALETTE["ivory"]),
             "--pr-paper-deep": ("color.surface.beige", draft.BRAND_PALETTE["beige"]),
             "--pr-yellow": ("color.brand.yellow", draft.BRAND_PALETTE["yellow"]),
-            "--pr-ink": ("color.text.primary", draft.BRAND_PALETTE["charcoal"]),
+            "--pr-ink": ("color.text.primary", draft.BRAND_PALETTE["navy"]),
             "--pr-muted": ("color.text.muted", draft.BRAND_PALETTE["muted"]),
         }
         for alias, (token_path, value) in expected.items():
