@@ -6,7 +6,7 @@
 
 ## 1. Updated working palette (yellow retained)
 
-Following the user's direction, yellow remains the signature color while the supporting charcoal and green-gray tones shift to navy and slate:
+Following the user's direction, yellow remains the signature color while the supporting green-charcoal and olive-gray tones shift to navy and slate:
 
 | Role | Value |
 |---|---|
@@ -35,7 +35,7 @@ The DTCG token file is designed for future Style Dictionary interoperability. Th
 
 The React entry point loads three main stylesheets: `src/styles.css`, `src/pravi-redesign.css` and `src/pravi-pages.css`. Before this change, the shared root palette used several competing values, including `#FFE000`, `#F2C653`, `#FFFBF3`, `#1A2325` and `#E8E1D5`.
 
-Phase 1 established canonical aliases. Phase 1B now migrates the first controlled batch of legacy palette literals across the three active React stylesheets: legacy yellow (`#FFE000`, `#F2C653`), warm paper (`#FFFBF3`), charcoal (`#1A2325`) and stone border (`#E8E1D5`) are mapped to their approved token values. A regression check prevents these deprecated shared values from reappearing in the active React stylesheets.
+Phase 1 established canonical aliases. Phase 1B now migrates the first controlled batch of legacy palette literals across the three active React stylesheets: legacy yellow (`#FFE000`, `#F2C653`), warm paper (`#FFFBF3`), green-charcoal (`#1A2325`) and stone border (`#E8E1D5`) are mapped to their approved token values. A regression check prevents these deprecated shared values from reappearing in the active React stylesheets.
 
 This is not a blanket replacement of every colour literal. Semantic chart series, status indicators, illustration details, and specialist data visualisations may carry meaning and are intentionally retained pending visual review. Phase 3 applies the canonical palette to 11 standalone finance and document tools: the Tools hub, GST reconciliation, tax calculators, depreciation calculator/register, currency converter, cash-flow planner, MIS generator, compliance tracker, PDF tools and OCR workspace. These pages load `assets/css/pravi-tool-shell.css` after the legacy theme layer. The shared finance-tool calculations, CSV handling, file processing, data models and user workflows are not rewritten. The PDF library notices page now uses the same token-backed utility theme.
 
@@ -44,7 +44,7 @@ This is not a blanket replacement of every colour literal. Semantic chart series
 1. Use navy for ordinary text on ivory, beige, white and yellow surfaces.
 2. Use yellow as an accent and for deliberate emphasis, not as a large continuous page background.
 3. Use ivory as the primary page canvas, beige as a secondary section surface, white for content panels and stone for quiet dividers.
-4. Avoid adding new green, blue, purple or copper brand colours without a formal identity revision.
+4. Use navy and slate as the only supporting cool tones; reserve other hues for semantic status and data visualisation.
 5. Do not recolour, redraw or distort the approved logo in routine layouts.
 6. Keep Devanagari/Gujarati typography separate from the Latin wordmark.
 7. Preserve reduced-motion support and visible keyboard focus.
