@@ -64,6 +64,8 @@ jobs:
         run: python scripts/test-theme-accessibility.py
       - name: Test canonical PRAVI design tokens and CSS output
         run: npm run test:brand-tokens
+      - name: Test responsive PRAVI site system and canonical visual identity
+        run: npm run test:site-system
       - name: Test approved PRAVI brand refinement layer
         run: python scripts/test-brand-refinement.py
       - name: Check depreciation calculator JavaScript syntax
