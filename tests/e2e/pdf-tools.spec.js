@@ -137,7 +137,6 @@ function makePdfPages(labels) {
   ];
 
   labels.forEach((label, index) => {
-    const pageId = index + 3;
     const contentId = firstContentId + index;
     objects.push(
       `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 300 300] /Resources << /Font << /F1 ${fontId} 0 R >> >> /Contents ${contentId} 0 R >>`
@@ -146,25 +145,25 @@ function makePdfPages(labels) {
   objects.push("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>");
 
   labels.forEach((label) => {
-    const safeLabel = String(label).replace(/[\\\\()]/g, "\\\\$&");
-    const stream = `BT /F1 18 Tf 40 200 Td (${safeLabel}) Tj ET\\n`;
+    const safeLabel = String(label).replace(/[\\()]/g, "\\$&");
+    const stream = `BT /F1 18 Tf 40 200 Td (${safeLabel}) Tj ET\n`;
     objects.push(
-      `<< /Length ${Buffer.byteLength(stream, "ascii")} >>\\nstream\\n${stream}endstream`
+      `<< /Length ${Buffer.byteLength(stream, "ascii")} >>\nstream\n${stream}endstream`
     );
   });
 
-  let output = "%PDF-1.4\\n";
+  let output = "%PDF-1.4\n";
   const offsets = [0];
   objects.forEach((object, index) => {
     offsets.push(Buffer.byteLength(output, "ascii"));
-    output += `${index + 1} 0 obj\\n${object}\\nendobj\\n`;
+    output += `${index + 1} 0 obj\n${object}\nendobj\n`;
   });
   const xrefOffset = Buffer.byteLength(output, "ascii");
-  output += `xref\\n0 ${objects.length + 1}\\n0000000000 65535 f \\n`;
+  output += `xref\n0 ${objects.length + 1}\n0000000000 65535 f \n`;
   for (let index = 1; index < offsets.length; index++) {
     output += offsets[index].toString().padStart(10, "0") + " 00000 n \\n";
   }
-  output += `trailer\\n<< /Size ${objects.length + 1} /Root 1 0 R >>\\nstartxref\\n${xrefOffset}\\n%%EOF`;
+  output += `trailer\n<< /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xrefOffset}\n%%EOF`;
   return Buffer.from(output, "ascii");
 }
 
