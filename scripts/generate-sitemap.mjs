@@ -25,7 +25,7 @@ if (!fs.existsSync(dist)) {
 }
 
 const siteRoot = new URL(basePathInput, origin);
-const excluded = new Set(["404.html", "admin.html", "article.html", "privacy.html"]);
+const excluded = new Set(["404.html", "admin.html", "article.html", "privacy.html", "office-print.html"]);
 const files = fs.readdirSync(dist)
   .filter((file) => file.endsWith(".html") && !excluded.has(file))
   .sort((a, b) => a === "index.html" ? -1 : b === "index.html" ? 1 : a.localeCompare(b));
@@ -60,4 +60,4 @@ const entries = urls.map((url) => `  <url><loc>${xmlEscape(url)}</loc></url>`).j
 const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries}\n</urlset>\n`;
 fs.writeFileSync(path.join(dist, "sitemap.xml"), xml, "utf8");
 fs.writeFileSync(path.join(dist, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${new URL("sitemap.xml", siteRoot).href}\n`, "utf8");
-console.log(`Generated ${urls.length} public sitemap URLs in dist. Draft privacy and admin pages are excluded; no invented last-modified dates are emitted.`);
+console.log(`Generated ${urls.length} public sitemap URLs in dist. Draft privacy/admin pages and the noindex Office Print gateway are excluded; no invented last-modified dates are emitted.`);
