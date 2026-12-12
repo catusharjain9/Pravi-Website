@@ -29,8 +29,8 @@ function FinanceControlPanel() {
         </div>
         <svg className="pr-chart-svg" viewBox="0 0 560 185" role="img" aria-label="Illustrative cash-flow trend line, not client data">
           <defs><linearGradient id="prChartFill" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#F2C653" stopOpacity=".34" />
-            <stop offset="100%" stopColor="#F2C653" stopOpacity="0" />
+            <stop offset="0%" stopColor="#F6D365" stopOpacity=".34" />
+            <stop offset="100%" stopColor="#F6D365" stopOpacity="0" />
           </linearGradient></defs>
           <g className="pr-chart-grid"><path d="M16 28H544 M16 67H544 M16 106H544 M16 145H544" /></g>
           <path className="pr-chart-area" d="M18 138 C54 130 68 104 106 111 S165 91 202 101 S260 80 298 86 S355 62 392 72 S456 42 492 48 S527 30 542 27 L542 155 L18 155Z" />
