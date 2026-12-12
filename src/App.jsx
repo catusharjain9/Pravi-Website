@@ -20,6 +20,8 @@ const ArticlePage=loadPage("ArticlePage");
 const ContactPage=loadPage("ContactPage");
 const PrivacyPage=loadPage("PrivacyPage");
 const nav=[["Services","/services.html"],["Who we help","/who-we-help.html"],["Virtual CFO","/virtual-cfo.html"],["Insights","/insights.html"]];
+const SITE_ORIGIN=(import.meta.env.VITE_SITE_ORIGIN||"https://catusharjain9.github.io").replace(/\/+$/,"");
+const SITE_BASE_URL=new URL(import.meta.env.BASE_URL,`${SITE_ORIGIN}/`);
 const legacyHref=(path)=>`${import.meta.env.BASE_URL.replace(/\/$/,"")}${path}`;
 
 const routeMeta={
@@ -58,8 +60,8 @@ function RouteMeta(){
    node.setAttribute("content",value);
   };
   const canonicalPath=path==="/"?"":path.replace(/^\/+/, "");
-  const canonical=new URL(import.meta.env.BASE_URL+canonicalPath,window.location.origin).href;
-  const socialImage=new URL("assets/img/social-card.svg",new URL(import.meta.env.BASE_URL,window.location.origin)).href;
+  const canonical=new URL(canonicalPath,SITE_BASE_URL).href;
+  const socialImage=new URL("assets/img/social-card.svg",SITE_BASE_URL).href;
   setMeta("description",meta.description);
   setMeta("og:title",meta.title,"property");
   setMeta("og:description",meta.description,"property");
