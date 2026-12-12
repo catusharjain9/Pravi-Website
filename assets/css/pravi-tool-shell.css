@@ -376,3 +376,45 @@ html body .ocr-line-table th{background:var(--pr-tool-section)!important;color:v
 html body .ocr-line-table td{border-color:var(--pr-tool-border)!important}
 html body .ocr-disclaimer{background:var(--pr-tool-section)!important;border-left-color:var(--pr-tool-accent)!important;color:var(--pr-tool-muted)!important}
 html body .ocr-disclaimer strong{color:var(--pr-tool-ink)!important}
+
+/* High-specificity action overrides outrank the older broad :is() selector. */
+html body .workspace .btn-main,
+html body .workspace .run,
+html body .workspace .btn-work,
+html body .pdf-workspace .pdf-process,
+html body .ocr-settings .ocr-primary,
+html body .calc-shell .calc-primary,
+html body .tool-panel .tool-primary,
+html body .cms-panel .cms-button-primary{
+  background:var(--pr-tool-ink)!important;border-color:var(--pr-tool-ink)!important;
+  color:var(--pr-tool-surface)!important;
+}
+html body .workspace .btn-main:hover,
+html body .workspace .run:hover,
+html body .workspace .btn-work:hover,
+html body .pdf-workspace .pdf-process:hover,
+html body .ocr-settings .ocr-primary:hover,
+html body .calc-shell .calc-primary:hover,
+html body .tool-panel .tool-primary:hover,
+html body .cms-panel .cms-button-primary:hover{
+  background:var(--pr-tool-accent)!important;border-color:var(--pr-tool-accent)!important;
+  color:var(--pr-tool-ink)!important;
+}
+html body .workspace .btn-lite,
+html body .workspace .run.secondary,
+html body .workspace .secondary,
+html body .pdf-workspace .pdf-secondary,
+html body .pdf-workspace .pdf-filter,
+html body .ocr-settings .ocr-secondary{
+  background:var(--pr-tool-accent-soft)!important;border-color:var(--pr-tool-border)!important;
+  color:var(--pr-tool-ink)!important;
+}
+html body .workspace .btn-lite:hover,
+html body .workspace .run.secondary:hover,
+html body .workspace .secondary:hover,
+html body .pdf-workspace .pdf-secondary:hover,
+html body .pdf-workspace .pdf-filter:hover,
+html body .ocr-settings .ocr-secondary:hover{
+  background:var(--pr-tool-accent)!important;border-color:var(--pr-tool-accent)!important;
+  color:var(--pr-tool-ink)!important;
+}
