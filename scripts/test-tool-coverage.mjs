@@ -46,3 +46,14 @@ for (const feature of ["pdfToWord", "pdfToExcel"]) {
 }
 assert.ok(pdfPage.includes("pdf-tools-licenses.html"), "PDF library notices must be linked from the workspace");
 console.log("PDF conversion coverage passed: PDF to Word and PDF to Excel are listed, wired and linked to library notices.");
+
+const ocrEngine = read("assets/js/pravi-ocr.js");
+assert.ok(
+  ocrEngine.includes("https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"),
+  "OCR Excel export must use the patched official SheetJS CDN build"
+);
+assert.ok(
+  !ocrEngine.includes("xlsx@0.18.5"),
+  "Vulnerable legacy SheetJS 0.18.5 must not be used by OCR export"
+);
+console.log("OCR export dependency coverage passed: official SheetJS 0.20.3 CDN is configured.");
