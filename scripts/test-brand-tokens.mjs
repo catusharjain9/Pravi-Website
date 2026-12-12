@@ -32,6 +32,8 @@ for (const [path, value] of required) {
     fail(`token ${path} must use a valid DTCG sRGB color object`);
   }
 }
+const staticTokens = await read("assets/css/pravi-brand-tokens.css").catch(() => "");
+if (!staticTokens.includes("--pravi-color-brand-yellow: #F6D365") || !staticTokens.includes("--pravi-color-surface-ivory: #FCF9F1")) fail("standalone HTML token mirror must contain the canonical brand variables");
 const main = await read("src/main.jsx");
 const base = await read("src/styles.css");
 const redesign = await read("src/pravi-redesign.css");
