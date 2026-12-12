@@ -21,6 +21,15 @@ Increase confidence in the document-processing workspaces using synthetic files 
 
 The added tests generate small in-memory PDFs, one-pixel PNG fixtures and workbook rows with fictional GSTINs and invoice references. No client files, bank statements, tax identifiers or production exports are used.
 
+
+### Dependency advisory context
+
+The previous OCR URL referenced SheetJS CE `0.18.5`. The upstream advisories identify versions through `0.19.2` as affected by CVE-2023-30533 (prototype pollution) and versions before `0.20.2` as affected by CVE-2024-22363 (regular-expression denial of service). The adopted `0.20.3` official CDN build is above both remediation thresholds:
+- [SheetJS advisory — CVE-2023-30533](https://cdn.sheetjs.com/advisories/CVE-2023-30533)
+- [SheetJS advisory — CVE-2024-22363](https://cdn.sheetjs.com/advisories/CVE-2024-22363)
+
+This is a targeted correction for the OCR export library reference, not a complete third-party dependency or supply-chain audit.
+
 ## Explicitly not changed
 
 - No GST matching, tolerance, tax calculation or accounting logic.
