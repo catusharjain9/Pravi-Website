@@ -140,13 +140,25 @@ test.describe("Responsive mobile behaviour", () => {
     });
   }
 
-  test("legacy tools use the warm ivory and butter-yellow visual system", async ({ page }) => {
+  test("standalone tools use the canonical PRAVI ivory, yellow and charcoal system", async ({ page }) => {
     await page.goto("tools.html");
     const bodyBackground = await page.locator("body").evaluate(el => getComputedStyle(el).backgroundColor);
-    expect(bodyBackground).toBe("rgb(255, 251, 243)");
+    expect(bodyBackground).toBe("rgb(252, 249, 241)");
     const heroBackground = await page.locator(".hero-tools").evaluate(el => getComputedStyle(el).backgroundColor);
-    expect(heroBackground).toBe("rgb(255, 240, 200)");
+    expect(heroBackground).toBe("rgb(252, 249, 241)");
+    await expect(page.locator('link[href*="pravi-tool-shell.css"]')).toHaveCount(1);
     await expect(page.locator(".tool-card").first()).toBeVisible();
+
+    await page.goto("depreciation-register.html");
+    const action = page.locator("#calcAssets");
+    await expect(action).toBeVisible();
+    const actionColours = await action.evaluate(el => ({
+      background: getComputedStyle(el).backgroundColor,
+      foreground: getComputedStyle(el).color
+    }));
+    expect(actionColours).toEqual({background:"rgb(31, 42, 46)",foreground:"rgb(255, 255, 255)"});
+    const headerColour = await page.locator("#assetInputTable th").first().evaluate(el => getComputedStyle(el).backgroundColor);
+    expect(headerColour).toBe("rgb(255, 247, 225)");
   });
 
   test("resource cards stack in one column", async ({ page }) => {
