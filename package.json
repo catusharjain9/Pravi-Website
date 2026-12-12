@@ -25,7 +25,8 @@
     "test:firestore-rules": "firebase emulators:exec --only firestore --project demo-pravi-website-rules \"node scripts/test-firestore-rules.mjs\"",
     "test:published-articles": "node scripts/test-published-articles.mjs",
     "build:brand-tokens": "node scripts/build-brand-tokens.mjs",
-    "test:brand-tokens": "node scripts/test-brand-tokens.mjs"
+    "test:brand-tokens": "node scripts/test-brand-tokens.mjs",
+    "test:site-system": "node scripts/test-pravi-site-system.mjs"
   },
   "dependencies": {
     "@vitejs/plugin-react": "^5.0.0",
