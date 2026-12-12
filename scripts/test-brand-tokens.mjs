@@ -35,6 +35,13 @@ for (const [path, value] of required) {
 const main = await read("src/main.jsx");
 const base = await read("src/styles.css");
 const redesign = await read("src/pravi-redesign.css");
+const pages = await read("src/pravi-pages.css");
+for (const [path, stylesheet] of [["src/styles.css", base], ["src/pravi-redesign.css", redesign], ["src/pravi-pages.css", pages]]) {
+  for (const legacyColor of ["#FFE000", "#F2C653", "#FFFBF3", "#1A2325", "#E8E1D5"]) {
+    if (stylesheet.toUpperCase().includes(legacyColor)) fail(`deprecated shared palette value ${legacyColor} remains in ${path}`);
+  }
+}
+
 if (!main.startsWith('import "./brand-tokens.css";')) fail("React entry point must import canonical tokens before application styles");
 if (!base.includes("--yellow:var(--pravi-color-brand-yellow)")) fail("base stylesheet must alias yellow to the approved PRAVI accent");
 for (const declaration of [
