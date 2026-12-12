@@ -1,6 +1,6 @@
 # PRAVI Brand System — Phase 1 Foundation and Phase 1B Palette Consolidation
 
-**Status:** Phase 1, Phase 1B and Phase 2A homepage/shared shell merged into `main`; Phase 1C shared Penpot library created; Phase 2B inner-page refinement in review.  
+**Status:** Phase 1, Phase 1B and Phase 2A homepage/shared shell merged into `main`; Phase 1C shared Penpot library created; Phase 2B inner-page refinement merged into main; Phase 3 legacy tools theme in review.  
 **Source of truth:** `tokens/pravi.tokens.json`  
 **CSS output:** `src/brand-tokens.css`
 
@@ -37,7 +37,7 @@ The React entry point loads three main stylesheets: `src/styles.css`, `src/pravi
 
 Phase 1 established canonical aliases. Phase 1B now migrates the first controlled batch of legacy palette literals across the three active React stylesheets: legacy yellow (`#FFE000`, `#F2C653`), warm paper (`#FFFBF3`), charcoal (`#1A2325`) and stone border (`#E8E1D5`) are mapped to their approved token values. A regression check prevents these deprecated shared values from reappearing in the active React stylesheets.
 
-This is not a blanket replacement of every colour literal. Semantic chart series, status indicators, illustration details, and specialist data visualisations may carry meaning and are intentionally retained pending visual review. Legacy static tools and embedded pages remain outside this pass.
+This is not a blanket replacement of every colour literal. Semantic chart series, status indicators, illustration details, and specialist data visualisations may carry meaning and are intentionally retained pending visual review. Phase 3 extends the generated DTCG token system to the standalone finance tools through a second generated CSS mirror.
 
 ## 4. Brand implementation rules
 
@@ -59,7 +59,8 @@ This is not a blanket replacement of every colour literal. Semantic chart series
 
 - Remaining one-off colour literals in the React stylesheets, including semantic chart series, status indicators, and specialist visualisations; migrate only after route-by-route visual review.
 - Visual regression snapshots for the public routes and legacy tool pages.
-- Route-by-route visual review of the refined inner-page system before release.
+- Phase 3 legacy tool theme refinement is in review; the finance calculations and user workflows remain unchanged.
+- Responsive visual review of the inner-page and standalone tool systems, including screenshots at desktop, tablet and mobile widths.
 - Self-hosted licensed font files and font-subsetting.
 - Penpot component library and export conventions (the shared PRAVI core library is now created; deeper component composition remains ongoing).
 - Style Dictionary package integration after a lockfile-safe test.
