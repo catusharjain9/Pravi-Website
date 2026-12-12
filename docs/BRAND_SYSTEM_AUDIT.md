@@ -2,7 +2,7 @@
 
 **Status:** Phase 1, Phase 1B and Phase 2A homepage/shared shell merged into `main`; Phase 1C shared Penpot library created; Phase 2B inner-page refinement merged into main; Phase 3 legacy tools theme in review.  
 **Source of truth:** `tokens/pravi.tokens.json`  
-**CSS output:** `src/brand-tokens.css`
+**CSS outputs:** `src/brand-tokens.css` (React) and `assets/css/pravi-brand-tokens.css` (standalone HTML pages), both generated from the same DTCG source.
 
 ## 1. Approved identity values
 
@@ -24,9 +24,9 @@ Poppins remains the display and body family. Inter is a supporting numeric/table
 ## 2. Architecture decision
 
 - The token source follows the stable DTCG Format Module 2025.10, using typed color, dimension, duration, fontFamily, fontWeight and shadow values.
-- `scripts/build-brand-tokens.mjs` generates CSS variables using Node.js built-ins.
-- The token CSS is imported before the React application styles.
-- Legacy React theme variables are aliases to the canonical token variables where the main shared theme is declared.
+- `scripts/build-brand-tokens.mjs` generates CSS variables using Node.js built-ins and keeps both React and standalone-page outputs byte-identical.
+- The React token CSS is imported before application styles. Standalone tool pages import the generated token mirror through `assets/css/pravi-tool-shell.css`.
+- Legacy React theme variables and the standalone tool theme both resolve to the canonical token variables.
 - No new runtime library or npm dependency is added in this phase. This avoids changing the locked dependency graph before a controlled Style Dictionary integration has been tested.
 
 The DTCG token file is designed for future Style Dictionary interoperability. The current build adapter is deliberately small and dependency-free; it is not represented as Style Dictionary itself.
@@ -37,7 +37,7 @@ The React entry point loads three main stylesheets: `src/styles.css`, `src/pravi
 
 Phase 1 established canonical aliases. Phase 1B now migrates the first controlled batch of legacy palette literals across the three active React stylesheets: legacy yellow (`#FFE000`, `#F2C653`), warm paper (`#FFFBF3`), charcoal (`#1A2325`) and stone border (`#E8E1D5`) are mapped to their approved token values. A regression check prevents these deprecated shared values from reappearing in the active React stylesheets.
 
-This is not a blanket replacement of every colour literal. Semantic chart series, status indicators, illustration details, and specialist data visualisations may carry meaning and are intentionally retained pending visual review. Phase 3 extends the generated DTCG token system to the standalone finance tools through a second generated CSS mirror.
+This is not a blanket replacement of every colour literal. Semantic chart series, status indicators, illustration details, and specialist data visualisations may carry meaning and are intentionally retained pending visual review. Phase 3 applies the canonical palette to 11 standalone finance and document tools: the Tools hub, GST reconciliation, tax calculators, depreciation calculator/register, currency converter, cash-flow planner, MIS generator, compliance tracker, PDF tools and OCR workspace. These pages load `assets/css/pravi-tool-shell.css` after the legacy theme layer. The shared finance-tool calculations, CSV handling, file processing, data models and user workflows are not rewritten.
 
 ## 4. Brand implementation rules
 
@@ -52,14 +52,14 @@ This is not a blanket replacement of every colour literal. Semantic chart series
 ## 5. Validation
 
 - `npm run build:brand-tokens` regenerates the CSS.
-- `npm run test:brand-tokens` verifies the generated CSS matches the DTCG source and the app imports/uses the canonical aliases.
-- Existing build, brand, theme, route and Playwright workflows remain in place.
+- `npm run test:brand-tokens` verifies both generated CSS outputs match the DTCG source and the app imports/uses canonical aliases.
+- `npm run test:legacy-tools` verifies the standalone tool pages load the generated token mirror and final design layer.
+- Playwright checks canonical colours, mobile overflow, preserved tool routes and existing tool functionality.
 
 ## 6. Deferred work
 
 - Remaining one-off colour literals in the React stylesheets, including semantic chart series, status indicators, and specialist visualisations; migrate only after route-by-route visual review.
 - Visual regression snapshots for the public routes and legacy tool pages.
-- Phase 3 legacy tool theme refinement is in review; the finance calculations and user workflows remain unchanged.
 - Responsive visual review of the inner-page and standalone tool systems, including screenshots at desktop, tablet and mobile widths.
 - Self-hosted licensed font files and font-subsetting.
 - Penpot component library and export conventions (the shared PRAVI core library is now created; deeper component composition remains ongoing).
