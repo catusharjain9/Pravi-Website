@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 
 const root=resolve(dirname(fileURLToPath(import.meta.url)),"..");
 const read=path=>readFile(resolve(root,path),"utf8");
-const fail=message=>{console.error(\`FAIL: \${message}\`);process.exit(1);};
+const fail=message=>{console.error("FAIL: "+message);process.exit(1);};
 const [main,css,app,pages]=await Promise.all([
   read("src/main.jsx"),
   read("src/pravi-inner-pages.css"),
@@ -28,7 +28,7 @@ const tokens=[
   "--pravi-color-border-default"
 ];
 for(const token of tokens){
-  if(!css.includes(token))fail(\`inner-page design must use canonical token \${token}\`);
+  if(!css.includes(token))fail("inner-page design must use canonical token "+token);
 }
 const selectors=[
   ".pr-page-hero-grid",".pr-page-hero-panel",".pr-story-panel",
@@ -39,10 +39,10 @@ const selectors=[
   ".sector-detail-react"
 ];
 for(const selector of selectors){
-  if(!css.includes(selector))fail(\`inner-page styling missing: \${selector}\`);
+  if(!css.includes(selector))fail("inner-page styling missing: "+selector);
 }
 for(const rule of ["@media(max-width:1080px)","@media(max-width:820px)","@media(max-width:560px)","@media(prefers-reduced-motion:reduce)"]){
-  if(!css.includes(rule))fail(\`responsive or reduced-motion rule missing: \${rule}\`);
+  if(!css.includes(rule))fail("responsive or reduced-motion rule missing: "+rule);
 }
 for(const route of [
   'path="/about.html"','path="/services.html"','path="/who-we-help.html"',
@@ -50,14 +50,14 @@ for(const route of [
   'path="/gst-compliance.html"','path="/accounting-mis.html"','path="/business-advisory.html"',
   'path="/resources.html"','path="/insights.html"','path="/contact.html"'
 ]){
-  if(!app.includes(route))fail(\`existing inner route must remain available: \${route}\`);
+  if(!app.includes(route))fail("existing inner route must remain available: "+route);
 }
 for(const component of [
   "AboutPage","ServicesPage","VirtualCfoPage","StartupSupportPage",
   "DirectTaxPage","GstCompliancePage","AccountingMisPage",
   "BusinessAdvisoryPage","ResourcesPage","InsightsPage","ContactPage"
 ]){
-  if(!pages.includes(\`export function \${component}(\`))fail(\`inner page component missing: \${component}\`);
+  if(!pages.includes("export function "+component+"("))fail("inner page component missing: "+component);
 }
 if(/#(?:3F6254|486C63|F2C653|FFFBF3)/i.test(css))fail("new inner-page layer must not reintroduce legacy palette literals");
 console.log("PASS: inner-page routes retained; canonical PRAVI tokens, responsive layouts, reduced-motion and core page patterns verified.");
