@@ -68,6 +68,8 @@ jobs:
         run: npm run test:site-system
       - name: Test PRAVI inner-page system and route preservation
         run: npm run test:inner-pages
+      - name: Test canonical PRAVI design system on legacy tools
+        run: npm run test:legacy-tools
       - name: Test approved PRAVI brand refinement layer
         run: python scripts/test-brand-refinement.py
       - name: Check depreciation calculator JavaScript syntax
