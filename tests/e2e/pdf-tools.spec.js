@@ -161,7 +161,7 @@ function makePdfPages(labels) {
   const xrefOffset = Buffer.byteLength(output, "ascii");
   output += `xref\n0 ${objects.length + 1}\n0000000000 65535 f \n`;
   for (let index = 1; index < offsets.length; index++) {
-    output += offsets[index].toString().padStart(10, "0") + " 00000 n \\n";
+    output += offsets[index].toString().padStart(10, "0") + " 00000 n \n";
   }
   output += `trailer\n<< /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xrefOffset}\n%%EOF`;
   return Buffer.from(output, "ascii");
