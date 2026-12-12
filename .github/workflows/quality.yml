@@ -35,8 +35,8 @@ jobs:
         run: npm ci --no-audit --no-fund
       - name: Audit runtime dependencies for high and critical advisories
         run: npm audit --omit=dev --audit-level=high
-      - name: Install Chromium for prerendering and responsive browser tests
-        run: npx playwright install --with-deps chromium
+      - name: Install Chromium, Firefox and WebKit for cross-browser tests
+        run: npx playwright install --with-deps chromium firefox webkit
       - name: Build, generate sitemap and prerender React routes
         env:
           FIREBASE_SERVICE_ACCOUNT_JSON: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && secrets.FIREBASE_SERVICE_ACCOUNT_JSON || '' }}
