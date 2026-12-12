@@ -43,7 +43,7 @@ test("OCR extracts selectable PDF text directly and exports a structured Excel w
   const downloadPromise = page.waitForEvent("download");
   await page.locator("#ocr-download-xlsx").click();
   const download = await downloadPromise;
-  expect(download.suggestedFilename()).toMatch(/^PRAVI-OCR-Workpaper-\\d{4}-\\d{2}-\\d{2}\\.xlsx$/);
+  expect(download.suggestedFilename()).toMatch(/^PRAVI-OCR-Workpaper-\d{4}-\d{2}-\d{2}\.xlsx$/);
 
   const bytes = fs.readFileSync(await download.path());
   const workbook = await page.evaluate(input => {
