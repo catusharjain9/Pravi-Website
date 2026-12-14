@@ -53,7 +53,10 @@ assert.ok(redesignCss.includes("--pr-paper-soft:var(--pr-paper-deep)"), "Shared 
 assert.ok(!pagesCss.includes(":root{"), "Inner-page CSS must consume shared brand tokens instead of redefining them");
 
 const homeSource = read("../src/HomeRedesign.jsx");
-assert.ok(!homeSource.includes("pravi-doodle-") && !homeSource.includes("doodle"), "Founder-first homepage must not reintroduce decorative doodle assets");
+assert.ok(homeSource.includes("pravi-doodle-compliance.svg") && homeSource.includes("pravi-doodle-cashflow.svg") && homeSource.includes("pravi-doodle-founder.svg") && homeSource.includes("pravi-doodle-growth.svg"), "Homepage finance and compliance doodles missing");
+assert.ok(existsSync(new URL("../assets/img/pravi-doodle-compliance.svg", import.meta.url)) && existsSync(new URL("../assets/img/pravi-doodle-cashflow.svg", import.meta.url)) && existsSync(new URL("../assets/img/pravi-doodle-founder.svg", import.meta.url)) && existsSync(new URL("../assets/img/pravi-doodle-growth.svg", import.meta.url)), "Homepage doodle artwork files missing");
+assert.ok(homeSource.includes("preload=\"none\"") && homeSource.includes("controls muted playsInline"), "Homepage film must remain user initiated and muted by default");
+assert.ok(read("../src/pravi-reference-system.css").includes("@media(prefers-reduced-motion:reduce)"), "Decorative motion must respect reduced-motion preferences");
 assert.ok(!pagesSource.includes("pravi-doodle-") && !pagesSource.includes("doodleFor"), "Inner pages must not reintroduce decorative doodle assets");
 assert.ok(existsSync(new URL("../assets/img/favicon.svg", import.meta.url)), "Approved PRAVI favicon missing");
 const sitemapUrls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1]);
