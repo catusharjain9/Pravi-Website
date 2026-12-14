@@ -46,13 +46,17 @@ test.describe("Approved PRAVI identity and founder-first homepage", () => {
     await expect.poll(() => footerLogo.evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true);
   });
 
-  test("homepage presents the finance and compliance control panel without decorative doodles", async ({ page }) => {
+  test("homepage pairs the finance and compliance control panel with original doodles and user-played film", async ({ page }) => {
     await page.goto("./");
     await expect(page.getByRole("heading", { name: "Build the business. Stay in control." })).toBeVisible();
     await expect(page.locator(".pr-finance-board")).toBeVisible();
     await expect(page.locator(".pr-chart-svg")).toBeVisible();
     await expect(page.locator(".pr-board-metric")).toHaveCount(2);
-    await expect(page.locator(".finance-doodle-scene, .service-card-doodle, .closing-doodle")).toHaveCount(0);
+    await expect(page.locator(".pr-service-doodle")).toHaveCount(4);
+    const film = page.locator(".pr-home-film video");
+    await expect(film).toHaveAttribute("controls", "");
+    await expect(film).toHaveAttribute("preload", "none");
+    await expect(page.locator(".pr-film-frame-label")).toHaveText("ILLUSTRATIVE FOOTAGE");
     await page.goto("resources.html");
     await expect(page.locator(".pr-page-hero-panel")).toBeVisible();
     await expect(page.locator(".pr-page-panel-row")).toHaveCount(3);
@@ -183,7 +187,7 @@ test.describe("Responsive mobile behaviour", () => {
     await expect(page.getByRole("heading", { name: "Website privacy information — publication review pending." })).toBeVisible();
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex,follow");
     await expect(page.locator(".privacy-status-react")).toContainText("Draft — not approved for publication");
-    await expect(page.locator("footer .footer-editorial-bottom a")).toContainText("Privacy information (draft)");
+    await expect(page.locator('footer .footer-editorial-bottom a[aria-label^="Privacy information"]')).toContainText("Privacy information (draft)");
   });
 });
 
