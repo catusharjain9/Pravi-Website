@@ -187,7 +187,7 @@ test.describe("Responsive mobile behaviour", () => {
     await expect(page.getByRole("heading", { name: "Website privacy information — publication review pending." })).toBeVisible();
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex,follow");
     await expect(page.locator(".privacy-status-react")).toContainText("Draft — not approved for publication");
-    await expect(page.locator("footer .footer-editorial-bottom a")).toContainText("Privacy information (draft)");
+    await expect(page.locator('footer .footer-editorial-bottom a[aria-label^="Privacy information"]')).toContainText("Privacy information (draft)");
   });
 });
 
