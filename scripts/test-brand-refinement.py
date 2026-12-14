@@ -9,7 +9,7 @@ PAPER=ROOT/"assets/css/paper-texture.css"
 STYLE=ROOT/"assets/css/style.css"
 YELLOW=ROOT/"assets/css/pravi-yellow-system.css"
 PALETTE=("#FFFFFF","#FFE000","#303030")
-MODERN_PALETTE=("#FFFBF3","#FFF0C8","#F2C653","#1A2325")
+MODERN_PALETTE=("#FFFBF3","#FFF5B8","#F2C653","#1A2325")
 def fail(message):
  print("FAIL:",message,file=sys.stderr); raise SystemExit(1)
 for path in (CSS,PAPER,STYLE,YELLOW):

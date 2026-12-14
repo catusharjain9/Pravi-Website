@@ -8,6 +8,7 @@ import "./pravi-redesign.css";
 import "./pravi-pages.css";
 import "./pravi-site-system.css";
 import "./pravi-inner-pages.css";
+import "./pravi-reference-system.css";
 
 const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
 createRoot(document.getElementById("root")).render(

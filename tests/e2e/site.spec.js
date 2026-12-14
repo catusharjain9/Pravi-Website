@@ -140,12 +140,12 @@ test.describe("Responsive mobile behaviour", () => {
     });
   }
 
-  test("standalone tools use the canonical PRAVI ivory, yellow and navy system", async ({ page }) => {
+  test("standalone tools use the PRAVI white, yellow and ink system", async ({ page }) => {
     await page.goto("tools.html");
     const bodyBackground = await page.locator("body").evaluate(el => getComputedStyle(el).backgroundColor);
-    expect(bodyBackground).toBe("rgb(252, 249, 241)");
+    expect(bodyBackground).toBe("rgb(255, 255, 255)");
     const heroBackground = await page.locator(".hero-tools").evaluate(el => getComputedStyle(el).backgroundColor);
-    expect(heroBackground).toBe("rgb(252, 249, 241)");
+    expect(heroBackground).toBe("rgb(255, 255, 255)");
     await expect(page.locator('link[href*="pravi-tool-shell.css"]')).toHaveCount(1);
     await expect(page.locator(".tool-card").first()).toBeVisible();
 
@@ -158,7 +158,7 @@ test.describe("Responsive mobile behaviour", () => {
     }));
     expect(actionColours).toEqual({background:"rgb(28, 39, 64)",foreground:"rgb(255, 255, 255)"});
     const headerColour = await page.locator("#assetInputTable th").first().evaluate(el => getComputedStyle(el).backgroundColor);
-    expect(headerColour).toBe("rgb(255, 247, 225)");
+    expect(headerColour).toBe("rgb(255, 250, 229)");
   });
 
   test("resource cards stack in one column", async ({ page }) => {
@@ -201,7 +201,7 @@ test.describe("Legacy tools remain reachable", () => {
       await expect(page.locator('link[href*="pravi-yellow-system.css"]')).toHaveCount(1);
       await expect(page.locator('link[href*="pravi-tool-shell.css"]')).toHaveCount(1);
       const footerColor = await page.locator(".site-footer").evaluate(el => getComputedStyle(el).backgroundColor);
-      expect(footerColor).toBe("rgb(252, 249, 241)");
+      expect(footerColor).toBe("rgb(28, 39, 64)");
       await expect(page.locator(".pravi-intro")).toHaveCount(0);
       const hiddenLegacyArt = await page.locator(".pravi-doodle-scene, .doodle-corner, .doodle-card-mark").evaluateAll(nodes => nodes.every(node => getComputedStyle(node).display === "none"));
       expect(hiddenLegacyArt).toBe(true);

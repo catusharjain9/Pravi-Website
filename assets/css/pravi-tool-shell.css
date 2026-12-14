@@ -3,15 +3,15 @@
 /* PRAVI Phase 3 — legacy tools and utility workspaces.
    Tokens are generated from tokens/pravi.tokens.json; keep tool logic untouched. */
 :root{
-  --pr-tool-canvas:var(--pravi-color-surface-ivory);
+  --pr-tool-canvas:#FFFFFF;
   --pr-tool-surface:var(--pravi-color-surface-white);
-  --pr-tool-section:var(--pravi-color-surface-beige);
-  --pr-tool-accent:var(--pravi-color-brand-yellow);
-  --pr-tool-accent-soft:var(--pravi-color-brand-yellow-pale);
+  --pr-tool-section:#FFFAE5;
+  --pr-tool-accent:#F2CF00;
+  --pr-tool-accent-soft:#FFF5B8;
   --pr-tool-ink:var(--pravi-color-text-primary);
   --pr-tool-muted:var(--pravi-color-text-muted);
-  --pr-tool-border:var(--pravi-color-border-default);
-  --pr-tool-radius:16px;
+  --pr-tool-border:#D5D9E0;
+  --pr-tool-radius:20px;
 }
 html{background:var(--pr-tool-canvas)!important;color:var(--pr-tool-ink)!important}
 body{
@@ -34,7 +34,7 @@ button,input,select,textarea{accent-color:var(--pr-tool-accent)}
 
 /* Shared shell */
 html body .site-header{
-  background:rgba(252,249,241,.96)!important;
+  background:rgba(255,255,255,.97)!important;
   background-image:none!important;
   border-bottom:1px solid var(--pr-tool-border)!important;
   box-shadow:0 5px 22px rgba(31,42,46,.045)!important;

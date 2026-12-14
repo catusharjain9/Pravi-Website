@@ -16,8 +16,8 @@ const requiredPages=[
 const tokens=await read("assets/css/pravi-brand-tokens.css").catch(()=>null);
 if(!tokens)fail("generated token mirror for standalone HTML tools is missing");
 for(const value of [
-  "--pravi-color-brand-yellow: #F6D365",
-  "--pravi-color-brand-yellow-pale: #FFF0C8",
+  "--pravi-color-brand-yellow: #F2CF00",
+  "--pravi-color-brand-yellow-pale: #FFF5B8",
   "--pravi-color-surface-ivory: #FCF9F1",
   "--pravi-color-surface-beige: #FFF7E1",
   "--pravi-color-text-primary: #1C2740",

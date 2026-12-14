@@ -13,7 +13,7 @@ if (tokens.$schema !== "https://www.designtokens.org/schemas/2025.10/format.json
   fail("DTCG 2025.10 schema reference missing");
 }
 const required = [
-  ["color.brand.yellow", "#F6D365"],
+  ["color.brand.yellow", "#F2CF00"],
   ["color.surface.ivory", "#FCF9F1"],
   ["color.surface.beige", "#FFF7E1"],
   ["color.surface.white", "#FFFFFF"],
@@ -33,7 +33,7 @@ for (const [path, value] of required) {
   }
 }
 const staticTokens = await read("assets/css/pravi-brand-tokens.css").catch(() => "");
-if (!staticTokens.includes("--pravi-color-brand-yellow: #F6D365") || !staticTokens.includes("--pravi-color-surface-ivory: #FCF9F1")) fail("standalone HTML token mirror must contain the canonical brand variables");
+if (!staticTokens.includes("--pravi-color-brand-yellow: #F2CF00") || !staticTokens.includes("--pravi-color-surface-ivory: #FCF9F1")) fail("standalone HTML token mirror must contain the canonical brand variables");
 const main = await read("src/main.jsx");
 const base = await read("src/styles.css");
 const redesign = await read("src/pravi-redesign.css");
@@ -72,7 +72,7 @@ function contrast(foreground, background) {
 const combinations = [
   ["navy on ivory", "#1C2740", "#FCF9F1"],
   ["muted on ivory", "#596579", "#FCF9F1"],
-  ["navy on yellow", "#1C2740", "#F6D365"],
+  ["navy on yellow", "#1C2740", "#F2CF00"],
   ["navy on beige", "#1C2740", "#FFF7E1"]
 ];
 for (const [label, foreground, background] of combinations) {
@@ -80,7 +80,7 @@ for (const [label, foreground, background] of combinations) {
   if (ratio < 4.5) fail(`${label} contrast is ${ratio.toFixed(2)}:1; minimum 4.5:1 required`);
   console.log(`PASS: ${label} contrast ${ratio.toFixed(2)}:1`);
 }
-if (contrast("#F6D365", "#FFFFFF") >= 3) fail("yellow must not be used as foreground text on white");
+if (contrast("#F2CF00", "#FFFFFF") >= 3) fail("yellow must not be used as foreground text on white");
 
 console.log("PASS: DTCG 2025.10 token source, generated CSS, React aliases and brand contrast checks.");
 console.log("PASS: no npm dependency or package-lock change is required for the token build.");

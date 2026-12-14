@@ -39,7 +39,7 @@ header.header .menu:hover{background:var(--pravi-color-brand-yellow-pale)}
 /* Homepage hero — spacious editorial grid, one strong message and one clear proof-of-work visual. */
 .pr-home{overflow:clip;background:var(--pravi-color-surface-ivory);color:var(--pravi-color-text-primary)}
 .pr-home-hero{position:relative;isolation:isolate;overflow:hidden;border:0;border-bottom:1px solid var(--pravi-color-border-default);background:
-  radial-gradient(ellipse at 88% 11%,rgba(246,211,101,.22),transparent 31%),
+  radial-gradient(ellipse at 88% 11%,rgba(242,207,0,.22),transparent 31%),
   linear-gradient(135deg,var(--pravi-color-surface-ivory) 0%,#fff 58%,var(--pravi-color-surface-beige) 100%)}
 .pr-home-hero::before{position:absolute;z-index:-1;top:-230px;right:-160px;width:620px;height:620px;border:1px solid rgba(217,210,198,.42);border-radius:50%;content:"";box-shadow:0 0 0 46px rgba(217,210,198,.10),0 0 0 96px rgba(217,210,198,.07)}
 .pr-home-hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);align-items:center;gap:clamp(38px,5vw,76px);width:min(var(--pr-site-width),calc(100% - var(--pr-site-gutter) - var(--pr-site-gutter)));min-height:660px;margin-inline:auto;padding:clamp(66px,7.2vw,100px) 0 clamp(75px,8vw,108px)}
@@ -71,7 +71,7 @@ header.header .menu:hover{background:var(--pravi-color-brand-yellow-pale)}
 .pr-board-kicker,.pr-chart-head>div>span,.pr-chart-period,.pr-board-metric>span{color:var(--pravi-color-text-muted)}
 .pr-chart-line{stroke:var(--pravi-color-brand-yellow)}
 .pr-chart-point{fill:var(--pravi-color-brand-yellow)}
-.pr-chart-area{fill:rgba(246,211,101,.2)}
+.pr-chart-area{fill:rgba(242,207,0,.2)}
 .pr-chart-secondary{stroke:var(--pravi-color-border-default)}
 .pr-chart-grid path{stroke:rgba(217,210,198,.72)}
 .pr-board-metric{border-color:var(--pravi-color-border-default)}
@@ -106,7 +106,7 @@ header.header .menu:hover{background:var(--pravi-color-brand-yellow-pale)}
 .pr-section-heading>p{max-width:450px;margin:0 0 4px;color:var(--pravi-color-text-muted);font-size:13px;line-height:1.85}
 .pr-service-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .pr-service-card{position:relative;min-height:285px;display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding:30px 31px 25px;border:1px solid var(--pravi-color-border-default);border-radius:var(--pr-site-radius-md);background:#fff;color:var(--pravi-color-text-primary);box-shadow:none;transform:none;transition:transform .28s var(--pr-site-transition),box-shadow .28s ease,border-color .28s ease}
-.pr-service-card::before{width:140px;height:140px;right:-75px;top:-78px;border-color:rgba(246,211,101,.42);box-shadow:0 0 0 18px rgba(246,211,101,.08),0 0 0 38px rgba(246,211,101,.05)}
+.pr-service-card::before{width:140px;height:140px;right:-75px;top:-78px;border-color:rgba(242,207,0,.42);box-shadow:0 0 0 18px rgba(242,207,0,.08),0 0 0 38px rgba(242,207,0,.05)}
 .pr-service-card:hover{transform:translateY(-5px);border-color:#C9B77E;box-shadow:0 18px 40px rgba(28,39,64,.08)}
 .pr-service-card-01,.pr-service-card-featured{background:linear-gradient(135deg,#FFF7E1 0%,#fff 100%);border-color:#E7D8AC}
 .pr-service-card-02{background:var(--pravi-color-text-primary);border-color:var(--pravi-color-text-primary);color:#fff}
@@ -181,7 +181,7 @@ header.header .menu:hover{background:var(--pravi-color-brand-yellow-pale)}
 .pr-journey-heading>p:not(.pr-section-label){max-width:440px;color:rgba(255,255,255,.72);font-size:13px;line-height:1.85;margin:20px 0 0}
 .pr-journey-stamp{display:flex;align-items:center;justify-content:space-between;max-width:240px;border-top:1px solid rgba(255,255,255,.18);margin-top:38px;padding-top:13px;color:rgba(255,255,255,.55);font-size:8px;letter-spacing:.15em;font-weight:700}
 .pr-journey-stamp b{color:var(--pravi-color-brand-yellow);font-size:10px}
-.pr-journey-console{background:var(--pravi-color-surface-ivory);color:var(--pravi-color-text-primary);border:1px solid rgba(246,211,101,.55);border-radius:var(--pr-site-radius-md);box-shadow:14px 14px 0 rgba(246,211,101,.14);min-width:0;overflow:hidden}
+.pr-journey-console{background:var(--pravi-color-surface-ivory);color:var(--pravi-color-text-primary);border:1px solid rgba(242,207,0,.55);border-radius:var(--pr-site-radius-md);box-shadow:14px 14px 0 rgba(242,207,0,.14);min-width:0;overflow:hidden}
 .pr-journey-console-head,.pr-journey-console-foot{display:flex;justify-content:space-between;gap:12px;padding:15px 20px;background:var(--pravi-color-surface-beige);font-size:8px;letter-spacing:.14em;font-weight:700;color:var(--pravi-color-text-muted)}
 .pr-journey-console-head{border-bottom:1px solid var(--pravi-color-border-default)}
 .pr-journey-console-foot{border-top:1px solid var(--pravi-color-border-default)}
