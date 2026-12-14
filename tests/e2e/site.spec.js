@@ -65,10 +65,11 @@ test.describe("Approved PRAVI identity and founder-first homepage", () => {
     await expect(page.locator(".resource-card-react")).toHaveCount(8);
   });
 
-  test("inner pages use information-led panels and contain no decorative doodle assets", async ({ page }) => {
+  test("inner pages pair their information panels with a relevant finance doodle", async ({ page }) => {
     for (const route of ["about.html","services.html","startup-support.html","virtual-cfo.html","gst-compliance.html","resources.html","insights.html","contact.html"]) {
       await page.goto(route);
       await expect(page.locator(".pr-page-hero-panel")).toBeVisible();
+      await expect(page.locator(".pr-page-hero-doodle")).toBeVisible();
       await expect(page.locator(".page-hero-art, .story-visual img, .resource-card-react img")).toHaveCount(0);
     }
   });
