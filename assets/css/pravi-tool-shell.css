@@ -275,14 +275,14 @@ html body :is(.status,.error,.success,.good,.warning,.warn,.alert,.alert-box,.ok
 
 /* Footer */
 html body .site-footer{
-  background:var(--pr-tool-canvas)!important;background-image:none!important;
-  color:var(--pr-tool-ink)!important;border-top:1px solid var(--pr-tool-border)!important;
+  background:var(--pr-tool-ink)!important;background-image:none!important;
+  color:var(--pr-tool-surface)!important;border-top:1px solid var(--pr-tool-ink)!important;
 }
 html body .site-footer :is(.footer-title,.footer-bottom,.footer-links a,.footer-description){
-  color:var(--pr-tool-muted)!important;
+  color:rgba(255,255,255,.78)!important;
 }
 html body .site-footer .footer-links a:hover{
-  color:var(--pr-tool-ink)!important;text-decoration-color:var(--pr-tool-accent)!important;
+  color:var(--pr-tool-accent)!important;text-decoration-color:var(--pr-tool-accent)!important;
 }
 html body .site-footer .footer-cta{
   background:var(--pr-tool-accent-soft)!important;border:1px solid var(--pr-tool-border)!important;
@@ -290,8 +290,8 @@ html body .site-footer .footer-cta{
 }
 html body .site-footer .footer-cta :is(h2,p,strong,span){color:var(--pr-tool-ink)!important}
 html body .site-footer .footer-cta-button{
-  background:var(--pr-tool-ink)!important;border-color:var(--pr-tool-ink)!important;
-  color:var(--pr-tool-surface)!important;border-radius:999px!important;
+  background:var(--pr-tool-accent)!important;border-color:var(--pr-tool-accent)!important;
+  color:var(--pr-tool-ink)!important;border-radius:5px!important;
 }
 
 /* Responsive safeguards for legacy workpapers */
