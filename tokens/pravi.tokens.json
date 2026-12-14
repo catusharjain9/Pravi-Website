@@ -8,12 +8,12 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.9647058823529412,
-            0.8274509803921568,
-            0.396078431372549
+            0.9490196078431372,
+            0.8117647058823529,
+            0
           ],
           "alpha": 1,
-          "hex": "#F6D365"
+          "hex": "#F2CF00"
         },
         "$description": "Primary PRAVI accent. Use sparingly for highlights, markers and calls to action."
       },
@@ -23,11 +23,11 @@
           "colorSpace": "srgb",
           "components": [
             1,
-            0.9411764705882353,
-            0.7843137254901961
+            0.9607843137254902,
+            0.7215686274509804
           ],
           "alpha": 1,
-          "hex": "#FFF0C8"
+          "hex": "#FFF5B8"
         },
         "$description": "Soft highlight surface; never use as small-text foreground."
       }

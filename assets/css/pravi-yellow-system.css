@@ -523,7 +523,7 @@ html body.brego-home.pravi-homepage .brego-hero .brego-hero-grid .brego-hero-vis
    Added after all retained legacy styles so tool layouts and calculations remain untouched. */
 :root{
   --navy:#1A2325;--navy-2:#1A2325;--navy-3:#1A2325;--ink:#1A2325;
-  --muted:#64706D;--soft-muted:#64706D;--gold:#F2C653;--gold-light:#FFF0C8;
+  --muted:#64706D;--soft-muted:#64706D;--gold:#F2C653;--gold-light:#FFF5B8;
   --paper:#FFFBF3;--white:#FFFFFF;--sand:#E8E1D5;--line:#E8E1D5;
   --green:#486C63;--green-soft:#EAF0EB;--red:#A84A43;
   --pravi-ink:#1A2325;--pravi-muted:#64706D;--pravi-yellow:#F2C653;--pravi-yellow-strong:#E7B947;
@@ -545,7 +545,7 @@ a{color:inherit}
 .nav-link:hover,.nav-link[aria-current=page]{color:#486C63!important}
 .nav-link[aria-current=page]::after{background:#F2C653!important}
 .menu-toggle{border-color:#D8D8CF!important;border-radius:4px!important;background:#FFFFFF!important;color:#1A2325!important}
-.menu-toggle:hover{background:#FFF0C8!important}
+.menu-toggle:hover{background:#FFF5B8!important}
 .nav-actions .btn,.site-header .nav-actions .btn{background:#F2C653!important;border-color:#F2C653!important;color:#1A2325!important;box-shadow:none!important}
 .nav-actions .btn:hover,.site-header .nav-actions .btn:hover{background:#E7B947!important;border-color:#E7B947!important;color:#1A2325!important;transform:translateY(-1px)!important}
 .brand,.brand-logo{background:transparent!important;filter:none!important}
@@ -566,8 +566,8 @@ a{color:inherit}
   background:#486C63!important;border-color:#486C63!important;color:#FFFFFF!important
 }
 .btn-outline,.btn-outline-light{background:#FFFFFF!important;border-color:#D0D4CC!important;color:#1A2325!important}
-.btn-outline:hover,.btn-outline-light:hover{background:#FFF0C8!important;border-color:#E6C96F!important;color:#1A2325!important}
-.secondary,.run.secondary{background:#FFF0C8!important;border-color:#E8D59C!important;color:#29332F!important}
+.btn-outline:hover,.btn-outline-light:hover{background:#FFF5B8!important;border-color:#E6C96F!important;color:#1A2325!important}
+.secondary,.run.secondary{background:#FFF5B8!important;border-color:#E8D59C!important;color:#29332F!important}
 button,input,select,textarea{accent-color:#B78325}
 input,select,textarea,.form-control{background:#FFFEFB!important;border-color:#D9DCD4!important;color:#1A2325!important}
 input::placeholder,textarea::placeholder{color:#929A92!important}
@@ -580,7 +580,7 @@ input:focus,select:focus,textarea:focus{border-color:#B78325!important;box-shado
 .page-hero h1,.page-hero h2,.page-hero p,.page-hero .eyebrow,
 .hero h1,.hero h2,.hero p,.hero .eyebrow{color:#1A2325!important}
 .tool-hero,.tax-hero,.hero-tools,.pdf-hero,.notice-hero,.cms-header,
-.section-dark,.cta-band,.dark-band{background:#FFF0C8!important;background-image:none!important;color:#1A2325!important}
+.section-dark,.cta-band,.dark-band{background:#FFF5B8!important;background-image:none!important;color:#1A2325!important}
 .tool-hero h1,.tool-hero h2,.tool-hero p,.tool-hero .eyebrow,
 .tax-hero h1,.tax-hero h2,.tax-hero p,.hero-tools h1,.hero-tools h2,.hero-tools p,
 .pdf-hero h1,.pdf-hero h2,.pdf-hero p,.notice-hero h1,.notice-hero p,
@@ -607,21 +607,21 @@ input:focus,select:focus,textarea:focus{border-color:#B78325!important;box-shado
 .service-card:hover,.content-card:hover,.resource-card:hover,.insight-card:hover,
 .article-card:hover,.tool-card:hover{border-color:#D8C27C!important;box-shadow:0 12px 26px rgba(26,35,37,.06)!important}
 .service-yellow,.service-yellow-soft,.quick-start-card.is-featured,.featured-card,
-.tool-highlight,.highlight-panel{background:#FFF0C8!important;color:#1A2325!important;border-color:#E8D59C!important}
+.tool-highlight,.highlight-panel{background:#FFF5B8!important;color:#1A2325!important;border-color:#E8D59C!important}
 .service-yellow h3,.service-yellow p,.service-yellow span,.service-yellow b,
 .service-yellow-soft h3,.service-yellow-soft p,.featured-card h3,.featured-card p{color:#1A2325!important}
-.icon,.tool-icon,.service-icon,.card-icon,.tool-review-number{background:#FFF0C8!important;color:#8A6C29!important;border-radius:4px!important}
+.icon,.tool-icon,.service-icon,.card-icon,.tool-review-number{background:#FFF5B8!important;color:#8A6C29!important;border-radius:4px!important}
 .section-heading h2,.section-heading p{color:#1A2325!important}
 .section-heading .muted,.muted,.fine-print,.fineprint{color:#68736D!important}
 
 /* Tools hub */
-.hero-tools{background:#FFF0C8!important;border-bottom:1px solid #E8D59C!important}
+.hero-tools{background:#FFF5B8!important;border-bottom:1px solid #E8D59C!important}
 .hero-tools h1{font-size:clamp(2.3rem,5vw,3.8rem)!important;line-height:1.08!important;letter-spacing:-.055em!important;font-weight:700!important}
 .hero-tools p{color:#64706D!important}
 .tool-area{background:#FFFBF3!important}
 .tool-card{border-radius:5px!important;padding:24px!important;min-height:220px!important}
 .tool-card:hover{transform:translateY(-3px)!important;border-color:#D8C27C!important}
-.tool-icon{background:#FFF0C8!important;color:#886A27!important;width:42px!important;height:42px!important;border-radius:4px!important}
+.tool-icon{background:#FFF5B8!important;color:#886A27!important;width:42px!important;height:42px!important;border-radius:4px!important}
 .tool-label{color:#8A6C29!important}
 .card-link{color:#486C63!important}
 .utility-section,.tool-review-strip{background:#FFF7E3!important;border:1px solid #E8E1D5!important;border-radius:5px!important}
@@ -631,11 +631,11 @@ input:focus,select:focus,textarea:focus{border-color:#B78325!important;box-shado
 .result{background:#FFF7E3!important;border:1px solid #E8E1D5!important;color:#34423B!important;border-radius:3px!important}
 .tool-cta{background:#FFF7E3!important;border:1px solid #E8E1D5!important;border-radius:4px!important}
 .tool-review-card{border-radius:4px!important}
-.tool-review-number{background:#FFF0C8!important;color:#8A6C29!important;border-radius:3px!important}
+.tool-review-number{background:#FFF5B8!important;color:#8A6C29!important;border-radius:3px!important}
 
 /* Reading tables and workpaper grids retain their structure and controls. */
 table{border-color:#E8E1D5!important}
-th,thead th{background:#FFF0C8!important;color:#29342F!important;border-color:#E8E1D5!important}
+th,thead th{background:#FFF5B8!important;color:#29342F!important;border-color:#E8E1D5!important}
 td,tbody td{border-color:#E8E1D5!important;color:#34423B!important}
 tbody tr:nth-child(even){background:#FFFCF7!important}
 .table-wrap,.table-scroll,.table-scroll-container{overflow:auto!important}
@@ -644,7 +644,7 @@ tbody tr:nth-child(even){background:#FFFCF7!important}
   background:#FFFBED!important;background-color:#FFFBED!important;background-image:none!important;
   color:#1A2325!important;border-top:1px solid #E8E1D5!important
 }
-.site-footer .footer-cta{background:#FFF0C8!important;border-color:#E8D59C!important}
+.site-footer .footer-cta{background:#FFF5B8!important;border-color:#E8D59C!important}
 .site-footer .footer-cta-eyebrow,.site-footer .footer-cta h2,
 .site-footer .footer-cta-copy>p:last-child,.site-footer .footer-cta *{color:#1A2325!important}
 .site-footer .footer-cta-button,.site-footer .footer-cta-button *{
@@ -671,8 +671,8 @@ tbody tr:nth-child(even){background:#FFFCF7!important}
 
 /* Specificity guard: the Tools hub had a retained product-theme selector. */
 html body .hero-tools{
-  background:#FFF0C8!important;
-  background-color:#FFF0C8!important;
+  background:#FFF5B8!important;
+  background-color:#FFF5B8!important;
   background-image:none!important;
   color:#1A2325!important;
 }
@@ -682,8 +682,8 @@ html body .hero-tools h1,html body .hero-tools h2,html body .hero-tools p{
 
 /* Outrank retained page-scoped hero declarations on the Tools hub. */
 html body main.pravi-editorial-page .hero-tools{
-  background:#FFF0C8!important;
-  background-color:#FFF0C8!important;
+  background:#FFF5B8!important;
+  background-color:#FFF5B8!important;
   background-image:none!important;
 }
 html body main.pravi-editorial-page .hero-tools :is(h1,h2,p,.eyebrow){
@@ -737,3 +737,35 @@ html body .site-footer .footer-brand .brand-logo{display:block!important;width:1
  .page-404-body .page-404-header .brand-logo{height:58px}
  .page-404-body .page-404-main{min-height:0}
 }
+
+/* Reference-led refresh: white paper, vivid yellow, fine ink outlines. */
+:root{
+  --reference-yellow:#F2CF00;--reference-yellow-soft:#FFF5B8;--reference-ink:#1C2740;
+  --reference-muted:#596579;--reference-line:#D5D9E0;--reference-paper:#FFFFFF;
+}
+html,body{background:var(--reference-paper)!important;color:var(--reference-ink)!important}
+body{background-image:none!important}
+.site-header{background:rgba(255,255,255,.97)!important;border-bottom:1px solid var(--reference-line)!important;box-shadow:none!important}
+.nav-link,.nav-link:hover,.nav-link[aria-current=page]{color:var(--reference-ink)!important}
+.nav-link[aria-current=page]::after{background:var(--reference-yellow)!important}
+.nav-actions .btn,.site-header .nav-actions .btn{background:var(--reference-yellow)!important;border-color:var(--reference-yellow)!important;color:var(--reference-ink)!important;box-shadow:none!important;border-radius:5px!important}
+.nav-actions .btn:hover,.site-header .nav-actions .btn:hover{background:var(--reference-ink)!important;border-color:var(--reference-ink)!important;color:#fff!important}
+.page-hero,.brego-hero,.hero,.hero-home,.hero-section,.service-hero,.contact-hero,.pravi-page-hero,.pravi-editorial-hero{background:#fff!important;background-image:none!important;color:var(--reference-ink)!important}
+.page-hero h1,.page-hero h2,.page-hero p,.page-hero .eyebrow,.hero h1,.hero h2,.hero p,.hero .eyebrow{color:var(--reference-ink)!important}
+.tool-hero,.tax-hero,.hero-tools,.pdf-hero,.notice-hero,.cms-header,.section-dark,.cta-band,.dark-band{background:#fff!important;background-image:none!important;color:var(--reference-ink)!important;border-bottom:1px solid var(--reference-line)!important}
+.tool-hero :is(h1,h2,p),.tax-hero :is(h1,h2,p),.hero-tools :is(h1,h2,p),.pdf-hero :is(h1,h2,p),.notice-hero :is(h1,h2,p),.cms-header :is(h1,h2,p),.section-dark :is(h1,h2,p),.cta-band :is(h1,h2,p),.dark-band :is(h1,h2,p){color:var(--reference-ink)!important}
+.btn-primary,.btn-yellow,.button-primary,.floating-whatsapp{background:var(--reference-yellow)!important;border-color:var(--reference-yellow)!important;color:var(--reference-ink)!important;box-shadow:none!important}
+.btn-dark,.btn-secondary-dark{background:var(--reference-ink)!important;border-color:var(--reference-ink)!important;color:#fff!important}
+.btn-outline,.btn-outline-light{background:#fff!important;border-color:var(--reference-ink)!important;color:var(--reference-ink)!important}
+.btn,.button-primary,.btn-primary{border-radius:5px!important}
+.service-card,.tool-card,.tool-review-card,.content-card,.resource-card,.insight-card,.article-card,.feature-card,.card,.panel,.pane,.step-card,.process-step{background:#fff!important;color:var(--reference-ink)!important;border:1px solid var(--reference-ink)!important;border-radius:20px!important;box-shadow:5px 5px 0 var(--reference-yellow-soft)!important}
+.service-card:hover,.tool-card:hover,.resource-card:hover,.insight-card:hover,.article-card:hover,.feature-card:hover,.card:hover{transform:translateY(-3px);box-shadow:5px 8px 0 var(--reference-yellow)!important}
+.service-card :is(h2,h3,p),.tool-card :is(h2,h3,p),.content-card :is(h2,h3,p),.resource-card :is(h2,h3,p){color:var(--reference-ink)!important}
+.section,.quick-start,.services-process{background:#fff!important}
+.section-kicker,.section-label,.panel-kicker,.feature-index,.feature-label,.eyebrow{color:var(--reference-muted)!important}
+.section-kicker::before,.eyebrow::before{background:var(--reference-yellow)!important}
+.tool-card .feature-index,.step-number,.process-number,.art-step-num{background:var(--reference-yellow)!important;color:var(--reference-ink)!important}
+.site-footer{background:var(--reference-ink)!important;color:#fff!important}
+input,select,textarea,.form-control{border-color:var(--reference-line)!important;border-radius:6px!important}
+input:focus,select:focus,textarea:focus{border-color:var(--reference-ink)!important;box-shadow:0 0 0 3px rgba(242,207,0,.34)!important}
+@media(max-width:700px){.service-card,.tool-card,.resource-card,.article-card{border-radius:16px!important}}

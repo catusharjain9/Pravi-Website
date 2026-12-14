@@ -10,8 +10,8 @@ Following the user's direction, yellow remains the signature color while the sup
 
 | Role | Value |
 |---|---|
-| Brand yellow | `#F6D365` |
-| Pale yellow | `#FFF0C8` |
+| Brand yellow | `#F2CF00` |
+| Pale yellow | `#FFF5B8` |
 | Ivory canvas | `#FCF9F1` |
 | Warm beige | `#FFF7E1` |
 | White surface | `#FFFFFF` |

@@ -2,13 +2,13 @@
    Additive visual layer. Preserves approved wordmark, Poppins, palette, URLs and tool logic.
    Marketing surfaces: expressive/editorial. Workpapers: quiet, legible and task-focused. */
 :root{
-  --pravi-ink:#1F2A2E;--pravi-yellow:#F6D365;--pravi-ivory:#FCF9F1;--pravi-beige:#FFF7E1;
+  --pravi-ink:#1F2A2E;--pravi-yellow:#F2CF00;--pravi-ivory:#FCF9F1;--pravi-beige:#FFF7E1;
   --pravi-stone:#D9D2C6;--pravi-muted:#59615F;--pravi-radius:20px;
   --pravi-shadow:0 18px 55px rgba(31,42,46,.09);
   --pravi-shadow-hover:0 24px 60px rgba(31,42,46,.14);
 }
 html{scroll-behavior:smooth;scroll-padding-top:100px}
-body{background-color:var(--pravi-ivory);background-image:radial-gradient(ellipse at 88% 4%,rgba(246,211,101,.13),transparent 34%),radial-gradient(ellipse at 4% 48%,rgba(217,210,198,.17),transparent 32%);color:var(--pravi-ink)}
+body{background-color:var(--pravi-ivory);background-image:radial-gradient(ellipse at 88% 4%,rgba(242,207,0,.13),transparent 34%),radial-gradient(ellipse at 4% 48%,rgba(217,210,198,.17),transparent 32%);color:var(--pravi-ink)}
 ::selection{background:var(--pravi-yellow);color:var(--pravi-ink)}
 .container{width:min(1200px,calc(100% - 56px))}
 h1,h2,h3,h4{letter-spacing:-.055em}
@@ -34,8 +34,8 @@ p{line-height:1.72}
 .btn-outline,.btn-outline-light{border-radius:999px}
 /* High-impact homepage */
 .hero{isolation:isolate;background:#1F2A2E}
-.hero::before,.hero::after{border-color:rgba(246,211,101,.22)}
-.hero-pattern{opacity:.34;background-image:radial-gradient(circle at 76% 26%,rgba(246,211,101,.17),transparent 26%),radial-gradient(circle at 20% 84%,rgba(255,255,255,.08),transparent 28%)}
+.hero::before,.hero::after{border-color:rgba(242,207,0,.22)}
+.hero-pattern{opacity:.34;background-image:radial-gradient(circle at 76% 26%,rgba(242,207,0,.17),transparent 26%),radial-gradient(circle at 20% 84%,rgba(255,255,255,.08),transparent 28%)}
 .hero-inner{min-height:680px;padding-block:clamp(72px,9vw,120px)}
 .hero h1{max-width:780px;font-size:clamp(3.2rem,6.5vw,6.2rem);letter-spacing:-.075em}
 .hero h1 em{color:var(--pravi-yellow)}
@@ -49,8 +49,8 @@ p{line-height:1.72}
 .dashboard-heading{font-size:clamp(1.45rem,2vw,2rem);letter-spacing:-.05em}
 .dashboard-kpi,.dashboard-chart,.dashboard-checks{border:1px solid rgba(255,255,255,.1);border-radius:14px;background:rgba(255,255,255,.045)}
 .dashboard-kpi strong{color:var(--pravi-yellow)}
-.dashboard-bars i{border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,#F6D365,#b28b2e)}
-.dashboard-check b{background:var(--pravi-yellow);box-shadow:0 0 0 4px rgba(246,211,101,.12)}
+.dashboard-bars i{border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,#F2CF00,#b28b2e)}
+.dashboard-check b{background:var(--pravi-yellow);box-shadow:0 0 0 4px rgba(242,207,0,.12)}
 .dashboard-foot{color:#c6d0cb}
 .value-strip{background:rgba(255,253,249,.86);border-bottom-color:rgba(31,42,46,.09)}
 .value-point{padding-block:25px}
@@ -79,7 +79,7 @@ p{line-height:1.72}
 .text-link{font-weight:700}
 .insight-band{background:linear-gradient(120deg,#f2ead8,#fff8e9);border-block:1px solid rgba(31,42,46,.06)}
 .cta-band{background:#1F2A2E}
-.cta-band::after{border-color:rgba(246,211,101,.22)}
+.cta-band::after{border-color:rgba(242,207,0,.22)}
 .cta-inner{padding-block:clamp(48px,6vw,76px)}
 .cta-inner h2{font-size:clamp(2rem,4vw,3.5rem);letter-spacing:-.06em}
 .site-footer{background:#1F2A2E}
@@ -88,7 +88,7 @@ p{line-height:1.72}
 .footer-links a:hover{color:var(--pravi-yellow)}
 /* Interior editorial mastheads */
 .page-hero{background:linear-gradient(125deg,#1F2A2E 0%,#26363a 68%,#35403a 100%);color:#fff;isolation:isolate}
-.page-hero::before,.page-hero::after{border-color:rgba(246,211,101,.19)}
+.page-hero::before,.page-hero::after{border-color:rgba(242,207,0,.19)}
 .page-hero h1{max-width:900px;color:#fff;font-size:clamp(2.65rem,5.5vw,5rem)}
 .page-hero p:not(.eyebrow):not(.breadcrumb){max-width:720px;color:#d5ded9!important;font-size:1.04rem}
 .page-hero .breadcrumb{color:#c6cec9!important}

@@ -8,9 +8,9 @@
 .cta-band>.pravi-doodle-scene{right:4%;top:50%;width:clamp(180px,22vw,300px);opacity:.34}
 .hero-inner,.page-hero-inner,.cta-inner{position:relative;z-index:1}
 .pravi-doodle-scene .doodle-stroke{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:240;stroke-dashoffset:240}
-.pravi-doodle-scene .doodle-fill{fill:rgba(246,211,101,.12);stroke:currentColor;stroke-width:1.5;stroke-linejoin:round}
+.pravi-doodle-scene .doodle-fill{fill:rgba(242,207,0,.12);stroke:currentColor;stroke-width:1.5;stroke-linejoin:round}
 .pravi-doodle-scene .doodle-dash{stroke-dasharray:4 7}
-.pravi-doodle-scene .doodle-dot{fill:#F6D365;stroke:#80631F;stroke-width:1.2}
+.pravi-doodle-scene .doodle-dot{fill:#F2CF00;stroke:#80631F;stroke-width:1.2}
 .pravi-doodle-scene .doodle-label{fill:currentColor;stroke:none;font:700 9px Poppins,Arial,sans-serif;letter-spacing:1.8px}
 .pravi-doodle-scene .doodle-orbit{transform-origin:180px 140px;animation:pravi-doodle-orbit 28s linear infinite}
 .pravi-doodle-scene .doodle-float{animation:pravi-doodle-float 6.5s ease-in-out infinite}

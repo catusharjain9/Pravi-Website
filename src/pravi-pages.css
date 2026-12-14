@@ -201,14 +201,14 @@ main:not(.pr-home) .contact-aside-react p{font-size:10px;line-height:1.8;color:#
 .sector-detail-label{margin:0 0 13px;color:#D9C58C;font-size:8px;letter-spacing:.14em;font-weight:700}
 .sector-detail-grid ul{display:grid;gap:12px;margin:0;padding:0;list-style:none}
 .sector-detail-grid li{position:relative;padding-left:17px;color:#E0E5DE;font-size:10px;line-height:1.8}
-.sector-detail-grid li::before{position:absolute;left:0;top:.76em;width:6px;height:2px;background:#F6D365;content:""}
+.sector-detail-grid li::before{position:absolute;left:0;top:.76em;width:6px;height:2px;background:#F2CF00;content:""}
 .sector-workstream-list{display:grid;gap:8px}
 .sector-workstream-list>a{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:12px 13px;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.13);color:#FCF9F1;transition:background .2s ease,border-color .2s ease}
 .sector-workstream-list>a:hover{background:rgba(255,255,255,.1);border-color:#D9C58C}
 .sector-workstream-list>a span{display:grid;gap:4px}
 .sector-workstream-list strong{font-size:10px}
 .sector-workstream-list small{color:#BEC8BE;font-size:8px;line-height:1.65}
-.sector-workstream-list b{font-size:16px;font-weight:400;color:#F6D365}
+.sector-workstream-list b{font-size:16px;font-weight:400;color:#F2CF00}
 .sector-prepare{margin:14px 0 0;padding:12px 13px;background:rgba(242,198,83,.1);color:#DCE2DA;font-size:9px;line-height:1.75}
 .sector-prepare strong{display:block;margin-bottom:4px;color:#F0D99D;font-size:9px}
 .sector-detail-note{margin:0;padding-top:13px;border-top:1px solid rgba(255,255,255,.14);color:#B6C0B7;font-size:8px;line-height:1.8}

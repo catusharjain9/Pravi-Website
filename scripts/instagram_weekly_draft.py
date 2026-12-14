@@ -21,14 +21,14 @@ API_URL = "https://api.openai.com/v1/images/generations"
 BRAND_PALETTE = {
     "ivory": "#FCF9F1",
     "beige": "#FFF7E1",
-    "yellow": "#F6D365",
-    "pale_yellow": "#FFF0C8",
+    "yellow": "#F2CF00",
+    "pale_yellow": "#FFF5B8",
     "navy": "#1C2740",
     "muted": "#596579",
 }
 BRAND_PROMPT = """Create a premium square Instagram editorial infographic for PRAVI Business Advisors LLP.
 Use ONLY this visual palette: warm ivory #FCF9F1, warm beige #FFF7E1,
-sunrise yellow #F6D365, pale yellow #FFF0C8, navy #1C2740 and slate grey #596579.
+sunrise yellow #F2CF00, pale yellow #FFF5B8, navy #1C2740 and slate grey #596579.
 Use clean Poppins-inspired typography,
 generous whitespace, clear hierarchy, editorial startup-business design and
 simple finance/compliance illustrations. Use only the listed navy tone; do not add other blue hues or corporate gradients,
