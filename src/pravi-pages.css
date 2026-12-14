@@ -33,6 +33,8 @@ main:not(.pr-home) a:hover{color:var(--pr-green)}
 .pr-page-panel-row small{font-size:9px;line-height:1.55;color:#758079}
 .pr-page-panel-row i{font-style:normal;font-size:13px;color:#AE8734;text-align:right}
 .pr-page-panel-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px;padding-top:13px;border-top:1px solid var(--pr-line);font-size:7px;letter-spacing:.13em;font-weight:700;color:#90978F}
+.pr-page-hero-doodle{position:absolute;right:20px;bottom:-28px;width:76px;height:76px;object-fit:contain;padding:10px;border:1px solid rgba(28,39,64,.18);border-radius:50%;background:var(--pr-yellow-pale);box-shadow:4px 5px 0 rgba(28,39,64,.08);animation:pr-page-doodle-float 5s ease-in-out infinite}
+@keyframes pr-page-doodle-float{0%,100%{transform:translateY(0) rotate(3deg)}50%{transform:translateY(-5px) rotate(-2deg)}}
 
 /* Connected working sequence — replaces all remaining doodle illustrations. */
 .pr-story{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(38px,5vw,72px);align-items:center;padding-top:clamp(58px,6.5vw,82px);padding-bottom:clamp(58px,6.5vw,82px);border-bottom:1px solid var(--pr-line)}
@@ -147,6 +149,7 @@ main:not(.pr-home) .contact-aside-react p{font-size:10px;line-height:1.8;color:#
   .pr-page-hero-copy h1{font-size:clamp(37px,9vw,50px)}
   .pr-page-lead{font-size:11px}
   .pr-page-hero-panel{width:calc(100% - 9px);margin:0 9px 9px 0;padding:18px 17px 14px}
+  .pr-page-hero-doodle{right:9px;bottom:-23px;width:62px;height:62px;padding:8px}
   .pr-page-hero-panel::before{inset:10px -8px -8px 13px}
   .pr-page-hero-panel h2{font-size:19px}
   .pr-story{grid-template-columns:1fr;gap:24px;padding-top:52px;padding-bottom:52px}
@@ -172,6 +175,7 @@ main:not(.pr-home) .contact-aside-react p{font-size:10px;line-height:1.8;color:#
 }
 @media(prefers-reduced-motion:reduce){
   .pr-page-hero-panel,.pr-story-panel,.pr-resource-card{transition:none!important;transform:none!important}
+  .pr-page-hero-doodle{animation:none!important;transform:none!important}
 }
 
 

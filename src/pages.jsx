@@ -14,6 +14,7 @@ const heroProfiles = [
       ["EVIDENCE", "Work from records and identify what is missing"],
       ["ACCOUNTABILITY", "Agree scope, reviewer and next action"]
     ],
+    doodle: "pravi-doodle-founder.svg",
     footer: "PROFESSIONAL RIGOUR / CLEAR COMMUNICATION"
   },
   {
@@ -25,6 +26,7 @@ const heroProfiles = [
       ["FINANCE", "Virtual CFO, cash flow and management reporting"],
       ["OPERATIONS", "Accounting, tax workflows and reconciliations"]
     ],
+    doodle: "pravi-doodle-compliance.svg",
     footer: "STARTUP / FINANCE / COMPLIANCE"
   },
   {
@@ -36,6 +38,7 @@ const heroProfiles = [
       ["GOVERNANCE", "Minutes, resolutions and statutory registers"],
       ["OWNERSHIP", "Filing trigger, information owner and reviewer"]
     ],
+    doodle: "pravi-doodle-compliance.svg",
     footer: "STARTUP FOUNDATION / COMPLIANCE CONTROL"
   },
   {
@@ -47,6 +50,7 @@ const heroProfiles = [
       ["PERFORMANCE", "Revenue, margin and budget movement"],
       ["ACTIONS", "Management questions, owners and due dates"]
     ],
+    doodle: "pravi-doodle-cashflow.svg",
     footer: "FORECAST / REVIEW / ACTION"
   },
   {
@@ -58,6 +62,7 @@ const heroProfiles = [
       ["PORTAL", "Return data, statements and acknowledgements"],
       ["EXCEPTIONS", "Differences, evidence and review decisions"]
     ],
+    doodle: "pravi-doodle-compliance.svg",
     footer: "SOURCE DATA / RECONCILIATION / REVIEW"
   },
   {
@@ -69,6 +74,7 @@ const heroProfiles = [
       ["RECONCILE", "Bank, tax, control accounts and schedules"],
       ["REPORT", "Variance notes, balance-sheet review and actions"]
     ],
+    doodle: "pravi-doodle-growth.svg",
     footer: "CLOSE / RECONCILE / REPORT"
   },
   {
@@ -80,6 +86,7 @@ const heroProfiles = [
       ["SENSITIVITY", "Scenarios, constraints and funding needs"],
       ["DECISION", "Options, milestones and accountable owners"]
     ],
+    doodle: "pravi-doodle-growth.svg",
     footer: "ASSUMPTIONS / SCENARIOS / DECISIONS"
   },
   {
@@ -91,6 +98,7 @@ const heroProfiles = [
       ["ORGANISE", "Use a checklist or repeatable workflow"],
       ["APPLY", "Verify the facts and current requirements"]
     ],
+    doodle: "pravi-doodle-founder.svg",
     footer: "GUIDES / EXPLAINERS / WORKPAPERS"
   },
   {
@@ -102,6 +110,7 @@ const heroProfiles = [
       ["CONTEXT", "Entity, stage, records and relevant timing"],
       ["SCOPE", "Inputs, boundaries and practical next steps"]
     ],
+    doodle: "pravi-doodle-founder.svg",
     footer: "CONTEXT / SCOPE / NEXT STEP"
   }
 ];
@@ -116,6 +125,7 @@ function getHeroProfile(value = "") {
       ["EVIDENCE", "Review records, assumptions and dependencies"],
       ["DELIVERY", "Agree outputs, owners and review points"]
     ],
+    doodle: "pravi-doodle-growth.svg",
     footer: "CLARITY / CONTROL / GROWTH"
   };
 }
@@ -154,6 +164,7 @@ function PageHero({kicker,title,lead}) {
             ))}
           </div>
           <div className="pr-page-panel-foot"><span>WORKING VIEW</span><span>CLARITY → CONTROL</span></div>
+          <img className="pr-page-hero-doodle" src={import.meta.env.BASE_URL + "assets/img/" + profile.doodle} alt="" aria-hidden="true" />
         </motion.aside>
       </div>
     </section>

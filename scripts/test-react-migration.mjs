@@ -57,7 +57,8 @@ assert.ok(homeSource.includes("pravi-doodle-compliance.svg") && homeSource.inclu
 assert.ok(existsSync(new URL("../assets/img/pravi-doodle-compliance.svg", import.meta.url)) && existsSync(new URL("../assets/img/pravi-doodle-cashflow.svg", import.meta.url)) && existsSync(new URL("../assets/img/pravi-doodle-founder.svg", import.meta.url)) && existsSync(new URL("../assets/img/pravi-doodle-growth.svg", import.meta.url)), "Homepage doodle artwork files missing");
 assert.ok(homeSource.includes("preload=\"none\"") && homeSource.includes("controls muted playsInline"), "Homepage film must remain user initiated and muted by default");
 assert.ok(read("../src/pravi-reference-system.css").includes("@media(prefers-reduced-motion:reduce)"), "Decorative motion must respect reduced-motion preferences");
-assert.ok(!pagesSource.includes("pravi-doodle-") && !pagesSource.includes("doodleFor"), "Inner pages must not reintroduce decorative doodle assets");
+assert.ok(pagesSource.includes("pr-page-hero-doodle") && pagesSource.includes("profile.doodle"), "Inner-page finance doodle treatment missing");
+assert.ok(read("../src/pravi-pages.css").includes(".pr-page-hero-doodle") && read("../src/pravi-pages.css").includes("prefers-reduced-motion:reduce"), "Inner-page doodle styling or reduced-motion handling missing");
 assert.ok(existsSync(new URL("../assets/img/favicon.svg", import.meta.url)), "Approved PRAVI favicon missing");
 const sitemapUrls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1]);
 assert.ok(sitemapUrls.length >= 30, "Production sitemap is missing public routes/tools");
