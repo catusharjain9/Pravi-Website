@@ -192,6 +192,7 @@ export default function App(){
    </div>
    <div className="wrap footer-editorial-bottom">
     <span>© {new Date().getFullYear()} PRAVI Business Advisors LLP. All rights reserved.</span>
+    <a className="media-credit" href="https://www.pexels.com/video/a-woman-computing-data-in-a-chart-7552429/" target="_blank" rel="noopener noreferrer">Footage: Vlada Karpovich / Pexels ↗</a>
     <a href={legacyHref("/privacy.html")} aria-label="Privacy information (draft; not approved for publication)">Privacy information (draft)</a>
    </div>
   </footer>

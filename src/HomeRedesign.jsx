@@ -62,16 +62,16 @@ function FinanceControlPanel() {
 const services = [
   { number:"01", category:"STARTUP / LEGAL & ROC COMPLIANCE", title:"Get the foundations right.",
     copy:"A structured route through entity setup, registrations, corporate records and recurring statutory responsibilities.",
-    detail:"Entity pathway · ROC calendar · Registers & minutes", href:"/startup-support.html", featured:true },
+    detail:"Entity pathway · ROC calendar · Registers & minutes", art:"pravi-doodle-compliance.svg", href:"/startup-support.html", featured:true },
   { number:"02", category:"FINANCE LEADERSHIP / VIRTUAL CFO", title:"Know where the business stands.",
     copy:"Cash-flow visibility, budgets, management reporting and finance routines that bring better information into decisions.",
-    detail:"13-week cash flow · Budgets · Monthly MIS", href:"/virtual-cfo.html", featured:true },
+    detail:"13-week cash flow · Budgets · Monthly MIS", art:"pravi-doodle-cashflow.svg", href:"/virtual-cfo.html", featured:true },
   { number:"03", category:"ACCOUNTING / REPORTING", title:"Make the records useful.",
     copy:"Accounting, reconciliations and a dependable month-end process that turns transaction data into a clear view of performance.",
-    detail:"Books · Reconciliations · Close process", href:"/accounting-mis.html" },
+    detail:"Books · Reconciliations · Close process", art:"pravi-doodle-founder.svg", href:"/accounting-mis.html" },
   { number:"04", category:"TAX / REGULATORY WORKFLOWS", title:"Keep obligations organised.",
     copy:"GST, direct-tax and TDS workflows supported by reconciled information, documented exceptions and clear follow-through.",
-    detail:"GST · Direct tax · TDS", href:"/gst-compliance.html" }
+    detail:"GST · Direct tax · TDS", art:"pravi-doodle-growth.svg", href:"/gst-compliance.html" }
 ];
 
 function ServiceCard({ item, index }) {
@@ -82,6 +82,7 @@ function ServiceCard({ item, index }) {
       transition={{ duration:reduce ? 0 : 0.48, delay:reduce ? 0 : index*0.07, ease:"easeOut" }}>
       <div className="pr-service-card-top"><span className="pr-service-number">{item.number}</span><span className="pr-service-category">{item.category}</span></div>
       <div className="pr-service-card-copy"><h3>{item.title}</h3><p>{item.copy}</p></div>
+      <img className="pr-service-doodle" src={import.meta.env.BASE_URL + "assets/img/" + item.art} alt="" aria-hidden="true" loading="lazy" />
       <div className="pr-service-card-foot"><span>{item.detail}</span><Link to={item.href} aria-label={"Explore " + item.title}>Explore <b>↗</b></Link></div>
     </motion.article>
   );
@@ -232,6 +233,33 @@ function FounderJourney(){
   </section>;
 }
 
+function FinanceFilm(){
+  return <section className="pr-home-film" aria-labelledby="pr-home-film-title">
+    <div className="pr-home-film-inner">
+      <div className="pr-home-film-copy">
+        <p className="pr-section-label">FINANCE, IN PRACTICE</p>
+        <h2 id="pr-home-film-title">A clearer picture<br/><em>changes the conversation.</em></h2>
+        <p>When cash, records and responsibilities are visible together, business owners can focus their discussions on what happens next.</p>
+        <span className="pr-film-note"><i aria-hidden="true"/> 10 SECONDS · SOUND OFF · PLAY WHEN READY</span>
+      </div>
+      <figure className="pr-home-film-frame">
+        <video controls muted playsInline preload="none"
+          poster="https://images.pexels.com/videos/7552429/pexels-photo-7552429.jpeg?auto=compress&dpr=1&h=750&w=1260"
+          aria-label="Illustrative stock footage of colleagues reviewing financial charts and a calculator">
+          <source src="https://videos.pexels.com/video-files/7552429/7552429-hd_1920_1080_25fps.mp4" type="video/mp4" />
+          Your browser does not support embedded video.
+        </video>
+        <span className="pr-film-frame-label">ILLUSTRATIVE FOOTAGE</span>
+        <svg className="pr-film-doodle" viewBox="0 0 220 90" fill="none" aria-hidden="true">
+          <path d="M4 64C50 12 80 82 130 38s64-26 83-20" />
+          <path d="m194 10 20 8-13 17" />
+          <circle cx="48" cy="37" r="5" />
+        </svg>
+      </figure>
+    </div>
+  </section>;
+}
+
 export default function HomeRedesign() {
   const reduce = useReducedMotion();
   return (
@@ -326,6 +354,8 @@ export default function HomeRedesign() {
           </div>
         </div>
       </section>
+
+      <FinanceFilm />
 
       <section className="pr-home-tools">
         <div className="pr-tools-copy">
