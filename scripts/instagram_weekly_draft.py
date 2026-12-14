@@ -23,15 +23,15 @@ BRAND_PALETTE = {
     "beige": "#FFF7E1",
     "yellow": "#F6D365",
     "pale_yellow": "#FFF0C8",
-    "charcoal": "#1F2A2E",
-    "muted": "#66716C",
+    "navy": "#1C2740",
+    "muted": "#596579",
 }
 BRAND_PROMPT = """Create a premium square Instagram editorial infographic for PRAVI Business Advisors LLP.
 Use ONLY this visual palette: warm ivory #FCF9F1, warm beige #FFF7E1,
-sunrise yellow #F6D365, pale yellow #FFF0C8, charcoal #1F2A2E and muted grey #66716C.
+sunrise yellow #F6D365, pale yellow #FFF0C8, navy #1C2740 and slate grey #596579.
 Use clean Poppins-inspired typography,
 generous whitespace, clear hierarchy, editorial startup-business design and
-simple finance/compliance illustrations. Do not use navy, blue corporate gradients,
+simple finance/compliance illustrations. Use only the listed navy tone; do not add other blue hues or corporate gradients,
 metallic gold, stock-photo collages, people, fake testimonials, fake client logos,
 invented contact details, QR codes or guaranteed outcomes. Keep the composition
 minimal, legible and high contrast. Use the exact headline and supporting points
@@ -147,7 +147,7 @@ def apply_brand_lockup(image_path: Path) -> None:
     draw.text(
         (480, logo_y + 34),
         "Startup Compliance  •  Virtual CFO  •  Finance Control",
-        fill=BRAND_PALETTE["charcoal"],
+        fill=BRAND_PALETTE["navy"],
         font=font,
     )
     image.convert("RGB").save(image_path, format="PNG", optimize=True)

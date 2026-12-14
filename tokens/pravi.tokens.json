@@ -1,6 +1,6 @@
 {
   "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
-  "$description": "PRAVI Business Advisors LLP canonical brand tokens. Values follow the approved yellow, ivory, beige, charcoal and stone identity approved in November 2026.",
+  "$description": "PRAVI Business Advisors LLP brand tokens: sunrise yellow, warm ivory and beige, deep navy ink, slate text and stone borders.",
   "color": {
     "brand": {
       "yellow": {
@@ -82,12 +82,12 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.12156862745098039,
-            0.16470588235294117,
-            0.1803921568627451
+            0.10980392156862745,
+            0.15294117647058825,
+            0.25098039215686274
           ],
           "alpha": 1,
-          "hex": "#1F2A2E"
+          "hex": "#1C2740"
         },
         "$description": "Primary body and heading text."
       },
@@ -96,12 +96,12 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.4,
-            0.44313725490196076,
-            0.4235294117647059
+            0.34901960784313724,
+            0.396078431372549,
+            0.4745098039215686
           ],
           "alpha": 1,
-          "hex": "#66716C"
+          "hex": "#596579"
         },
         "$description": "Secondary text; verify contrast for each use."
       }
@@ -359,12 +359,12 @@
         "color": {
           "colorSpace": "srgb",
           "components": [
-            0.12156862745098039,
-            0.16470588235294117,
-            0.1803921568627451
+            0.10980392156862745,
+            0.15294117647058825,
+            0.25098039215686274
           ],
           "alpha": 0.06,
-          "hex": "#1F2A2E"
+          "hex": "#1C2740"
         },
         "offsetX": {
           "value": 0,
@@ -391,12 +391,12 @@
         "color": {
           "colorSpace": "srgb",
           "components": [
-            0.12156862745098039,
-            0.16470588235294117,
-            0.1803921568627451
+            0.10980392156862745,
+            0.15294117647058825,
+            0.25098039215686274
           ],
           "alpha": 0.08,
-          "hex": "#1F2A2E"
+          "hex": "#1C2740"
         },
         "offsetX": {
           "value": 0,
@@ -423,12 +423,12 @@
         "color": {
           "colorSpace": "srgb",
           "components": [
-            0.12156862745098039,
-            0.16470588235294117,
-            0.1803921568627451
+            0.10980392156862745,
+            0.15294117647058825,
+            0.25098039215686274
           ],
           "alpha": 0.12,
-          "hex": "#1F2A2E"
+          "hex": "#1C2740"
         },
         "offsetX": {
           "value": 0,

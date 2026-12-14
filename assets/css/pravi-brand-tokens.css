@@ -11,9 +11,9 @@
   /* Clean content surface. */
   --pravi-color-surface-white: #FFFFFF;
   /* Primary body and heading text. */
-  --pravi-color-text-primary: #1F2A2E;
+  --pravi-color-text-primary: #1C2740;
   /* Secondary text; verify contrast for each use. */
-  --pravi-color-text-muted: #66716C;
+  --pravi-color-text-muted: #596579;
   /* Neutral borders, dividers and table rules. */
   --pravi-color-border-default: #D9D2C6;
   --pravi-font-family-display: Poppins, Arial, sans-serif;
@@ -49,11 +49,11 @@
   --pravi-radius-xl: 24px;
   --pravi-radius-full: 9999px;
   /* Soft surface shadow. */
-  --pravi-shadow-soft: 0px 8px 24px 0px rgba(31, 42, 46, 0.06);
+  --pravi-shadow-soft: 0px 8px 24px 0px rgba(28, 39, 64, 0.06);
   /* Standard card shadow. */
-  --pravi-shadow-card: 0px 16px 42px 0px rgba(31, 42, 46, 0.08);
+  --pravi-shadow-card: 0px 16px 42px 0px rgba(28, 39, 64, 0.08);
   /* Raised surface shadow. */
-  --pravi-shadow-raised: 0px 24px 60px 0px rgba(31, 42, 46, 0.12);
+  --pravi-shadow-raised: 0px 24px 60px 0px rgba(28, 39, 64, 0.12);
   --pravi-layout-content-width: 1220px;
   --pravi-layout-page-gutter: 28px;
   --pravi-layout-section-space: 80px;

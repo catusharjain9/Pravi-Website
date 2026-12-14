@@ -94,7 +94,7 @@ The site now emphasises problem-led positioning, four comprehensible service lay
 
 
 ## Brand identity
-The approved PRAVI visual identity uses sunrise yellow (`#F6D365`), warm beige (`#FFF7E1`), ivory (`#FCF9F1`), charcoal (`#1F2A2E`) and stone grey (`#D9D2C6`), with Poppins typography. Use the lowercase `pravi` wordmark and keep the Sanskrit tagline `लेखा | अर्थ | वृद्धि` separate from the logo mark. Do not put Sanskrit text or symbols inside the logo. The approved mark is used in the site header and favicon.
+The approved PRAVI visual identity uses sunrise yellow (`#F6D365`), warm beige (`#FFF7E1`), ivory (`#FCF9F1`), deep navy (`#1C2740`) and stone grey (`#D9D2C6`), with Poppins typography. Use the lowercase `pravi` wordmark and keep the Sanskrit tagline `लेखा | अर्थ | वृद्धि` separate from the logo mark. Do not put Sanskrit text or symbols inside the logo. The approved mark is used in the site header and favicon.
 
 
 ## Final client logo assets
