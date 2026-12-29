@@ -50,7 +50,7 @@ test("GSTR-2B reconciliation reads real XLSX workbooks and exports an exception 
   const createWorkbook = async rows => Buffer.from(await page.evaluate(data => {
     const workbook = window.XLSX.utils.book_new();
     window.XLSX.utils.book_append_sheet(workbook, window.XLSX.utils.aoa_to_sheet(data), "Invoices");
-    return Array.from(window.XLSX.write(workbook, { bookType: "xlsx", type: "array" }));
+    return Array.from(new Uint8Array(window.XLSX.write(workbook, { bookType: "xlsx", type: "array" })));
   }, rows));
 
   const gstr2b = await createWorkbook([
