@@ -22,6 +22,6 @@ for(const media of ["@media(max-width:1080px)","@media(max-width:820px)","@media
 }
 if(!home.includes("Build the business.")||!home.includes("FinanceControlPanel")||!home.includes("FinanceFitSelector")||!home.includes("FounderJourney"))fail("homepage's key founder content and interactive modules must remain intact");
 if(/#F2C653|#FFE000|#FFFBF3/i.test(home))fail("homepage JSX must not introduce deprecated shared brand palette values");
-if(!app.includes('["Virtual CFO","/virtual-cfo.html"]')||!app.includes('className="nav-utility"')||!app.includes('className="footer-sanskrit"'))fail("primary navigation, office utility link and separate Sanskrit footer signature must be present");
+if(!app.includes('["Virtual CFO","/virtual-cfo.html"]')||app.includes('office-print')||app.includes('OFFICE_PRINT')||!app.includes('className="footer-sanskrit"'))fail("primary navigation and separate Sanskrit footer signature must be present, and the internal Office Print link must stay out of public navigation");
 if(!index.includes('name="theme-color" content="#FCF9F1"'))fail("browser theme colour must match the approved ivory canvas");
 console.log("PASS: canonical token-backed site system, header and mobile navigation, homepage modules, footer identity and reduced-motion rules.");
