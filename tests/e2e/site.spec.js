@@ -38,10 +38,10 @@ test("legacy index.html URL redirects to the canonical homepage", async ({ page 
 test.describe("Approved PRAVI identity and founder-first homepage", () => {
   test("header and footer use the exact approved full logo artwork", async ({ page }) => {
     await page.goto("./");
-    const headerLogo = page.locator("header .brand img");
+    const headerLogo = page.locator("header .px-brand img");
     await expect(headerLogo).toHaveAttribute("src", /pravi-approved-lockup\.webp/);
     await expect.poll(() => headerLogo.evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true);
-    const footerLogo = page.locator("footer .brand-full img");
+    const footerLogo = page.locator("footer .px-brand img");
     await expect(footerLogo).toHaveAttribute("src", /pravi-approved-lockup\.webp/);
     await expect.poll(() => footerLogo.evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true);
   });
@@ -100,7 +100,7 @@ test.describe("Approved PRAVI identity and founder-first homepage", () => {
   test("homepage does not show a blocking logo splash", async ({ page }) => {
     await page.goto("./");
     await expect(page.locator(".logo-intro-react")).toHaveCount(0);
-    await expect(page.locator("header .brand img")).toBeVisible();
+    await expect(page.locator("header .px-brand img")).toBeVisible();
   });
 });
 
@@ -119,18 +119,18 @@ test.describe("Responsive mobile behaviour", () => {
 
   test("mobile navigation opens and closes", async ({ page }) => {
     await page.goto("./");
-    const menu = page.locator("button.menu");
+    const menu = page.locator("button.px-menu");
     await expect(menu).toBeVisible();
     await expect(menu).toHaveAccessibleName("Open navigation");
     await expect(menu).toHaveAttribute("aria-controls", "main-navigation");
     await menu.click();
     await expect(menu).toHaveAttribute("aria-expanded", "true");
     await expect(menu).toHaveAccessibleName("Close navigation");
-    await expect(page.locator("nav.nav.open")).toBeVisible();
-    await expect(page.locator("nav.nav.open a").first()).toBeVisible();
+    await expect(page.locator("nav.px-nav.is-open")).toBeVisible();
+    await expect(page.locator("nav.px-nav.is-open a").first()).toBeVisible();
     await menu.click();
     await expect(menu).toHaveAttribute("aria-expanded", "false");
-    await expect(page.locator("nav.nav.open")).toHaveCount(0);
+    await expect(page.locator("nav.px-nav.is-open")).toHaveCount(0);
   });
   for (const route of ["./", "resources.html", "contact.html", "tools.html", "gst-reconciliation.html", "depreciation-register.html", "pdf-tools.html", "ocr-tools.html", "mis-generator.html", "compliance-tracker.html"]) {
     test(`no horizontal overflow on ${route}`, async ({ page }) => {
@@ -161,7 +161,7 @@ test.describe("Responsive mobile behaviour", () => {
       background: getComputedStyle(el).backgroundColor,
       foreground: getComputedStyle(el).color
     }));
-    expect(actionColours).toEqual({background:"rgb(28, 39, 64)",foreground:"rgb(255, 255, 255)"});
+    expect(actionColours).toEqual({background:"rgb(31, 42, 46)",foreground:"rgb(255, 255, 255)"});
     const headerColour = await page.locator("#assetInputTable th").first().evaluate(el => getComputedStyle(el).backgroundColor);
     expect(headerColour).toBe("rgb(255, 250, 229)");
   });
@@ -188,7 +188,7 @@ test.describe("Responsive mobile behaviour", () => {
     await expect(page.getByRole("heading", { name: "Website privacy information — publication review pending." })).toBeVisible();
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex,follow");
     await expect(page.locator(".privacy-status-react")).toContainText("Draft — not approved for publication");
-    await expect(page.locator('footer .footer-editorial-bottom a[aria-label^="Privacy information"]')).toContainText("Privacy information (draft)");
+    await expect(page.locator('footer .px-footer-bottom a[aria-label^="Privacy information"]')).toContainText("Privacy information (draft)");
   });
 });
 
@@ -205,8 +205,8 @@ test.describe("Legacy tools remain reachable", () => {
       await expect(page.locator("body")).not.toBeEmpty();
       await expect(page.locator('link[href*="pravi-yellow-system.css"]')).toHaveCount(1);
       await expect(page.locator('link[href*="pravi-tool-shell.css"]')).toHaveCount(1);
-      const footerColor = await page.locator(".site-footer").evaluate(el => getComputedStyle(el).backgroundColor);
-      expect(footerColor).toBe("rgb(28, 39, 64)");
+      const footerColor = await page.locator(".px-footer").evaluate(el => getComputedStyle(el).backgroundColor);
+      expect(footerColor).toBe("rgb(252, 249, 241)");
       await expect(page.locator(".pravi-intro")).toHaveCount(0);
       const hiddenLegacyArt = await page.locator(".pravi-doodle-scene, .doodle-corner, .doodle-card-mark").evaluateAll(nodes => nodes.every(node => getComputedStyle(node).display === "none"));
       expect(hiddenLegacyArt).toBe(true);
@@ -239,17 +239,17 @@ test.describe("Legacy tools remain reachable", () => {
 
   test("retained tool pages use the approved logo and current PRAVI navigation", async ({ page }) => {
     await page.goto("tools.html");
-    const headerBrand = page.locator("header.site-header .brand").first();
+    const headerBrand = page.locator("header.px-header .px-brand").first();
     const headerLogo = headerBrand.locator("img");
     await expect(headerBrand).toHaveAttribute("href", "./");
     await expect(headerLogo).toHaveAttribute("src", /pravi-approved-lockup\.webp/);
     await expect.poll(() => headerLogo.evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true);
-    const footerLogo = page.locator("footer.site-footer .footer-brand .brand img");
+    const footerLogo = page.locator("footer.px-footer .px-brand img");
     await expect(footerLogo).toHaveAttribute("src", /pravi-approved-lockup\.webp/);
     await expect.poll(() => footerLogo.evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true);
-    await expect(page.locator("header.site-header .primary-nav .nav-link")).toHaveText(["About", "Services", "Who we help", "Tools", "Resources", "Insights"]);
+    await expect(page.locator("header.px-header .px-nav a:not(.px-cta)")).toHaveText(["Services", "Virtual CFO", "Who we help", "Tools", "Insights", "About"]);
     await expect(page.locator('a[href$="office-print.html"]')).toHaveCount(0);
-    await expect(page.locator("header.site-header .nav-actions a")).toContainText("Get in touch");
+    await expect(page.locator("header.px-header .px-cta")).toContainText("Book a consultation");
     await headerBrand.click();
   await expect(page).toHaveURL(new RegExp("/Pravi-Website/?$"));
     await expect(page.getByRole("heading", { name: "Build the business. Stay in control." })).toBeVisible();

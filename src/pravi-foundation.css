@@ -1,0 +1,10 @@
+/* Readable text floor for every React page. Loaded after page styles. */
+.route-stage main p:not([class]),.route-stage main li,.route-stage main dd{font-size:16px!important;line-height:1.65!important}
+.route-stage main label,.route-stage main input,.route-stage main select,.route-stage main textarea,.route-stage main summary{font-size:16px!important}
+.route-stage main button,.route-stage main a{font-size:max(15px,1em)}
+/* Contrast repairs. */
+.pr-finance-fit .pr-fit-result-grid li,.pr-fit-result-topline span,.pr-board-index,.pr-chart-legend small,.pr-story-panel-foot span{color:var(--pravi-color-text-muted)!important}
+.pr-journey-console-head span,.pr-journey-panel-top b{color:var(--pravi-color-text-primary)!important}
+.sector-detail-intro h2,.sector-detail-intro .eyebrow,.sector-detail-label,.sector-detail-note,.route-stage main .sector-prepare p,.route-stage main .sector-prepare strong{color:var(--pravi-color-surface-ivory)!important}
+.sector-prepare,.sector-prepare strong{background-color:transparent!important}
+.sector-prepare{border:1px solid var(--pravi-color-text-muted)!important}

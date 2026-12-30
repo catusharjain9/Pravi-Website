@@ -9,7 +9,7 @@ STYLE = ROOT / "assets/css/style.css"
 THEME = ROOT / "assets/css/pravi-yellow-system.css"
 PAPER = ROOT / "assets/css/paper-texture.css"
 SITE_JS = ROOT / "assets/js/site.js"
-PALETTE = {"white": "#FFFFFF", "yellow": "#FFE000", "charcoal": "#303030"}
+PALETTE = {"white": "#FFFFFF", "yellow": "#F6D365", "charcoal": "#1F2A2E"}
 
 def fail(message):
     print(f"FAIL: {message}", file=sys.stderr)
@@ -64,7 +64,7 @@ pages = sorted(ROOT.glob("*.html"))
 if len(pages) < 30:
     fail(f"expected at least 30 root HTML pages, found {len(pages)}")
 
-approved_lockup_pages = {"404.html", "tools.html", "gst-reconciliation.html", "tax-calculators.html", "depreciation-calculator.html", "depreciation-register.html", "currency-converter.html", "cashflow-planner.html", "mis-generator.html", "compliance-tracker.html", "pdf-tools.html", "ocr-tools.html"}
+approved_lockup_pages = {"404.html", "tools.html", "gst-reconciliation.html", "tax-calculators.html", "depreciation-calculator.html", "depreciation-register.html", "currency-converter.html", "cashflow-planner.html", "mis-generator.html", "compliance-tracker.html", "pdf-tools.html", "ocr-tools.html", "pdf-tools-licenses.html"}
 
 for page in pages:
     html = page.read_text(encoding="utf-8")

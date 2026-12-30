@@ -8,8 +8,8 @@ CSS=ROOT/"assets/css/brand-audit-refinement.css"
 PAPER=ROOT/"assets/css/paper-texture.css"
 STYLE=ROOT/"assets/css/style.css"
 YELLOW=ROOT/"assets/css/pravi-yellow-system.css"
-PALETTE=("#FFFFFF","#FFE000","#303030")
-MODERN_PALETTE=("#FFFBF3","#FFF5B8","#F2C653","#1A2325")
+PALETTE=("#FFFFFF","#F6D365","#1F2A2E")
+MODERN_PALETTE=("#FCF9F1","#FCEFC4","#F6D365","#1F2A2E")
 def fail(message):
  print("FAIL:",message,file=sys.stderr); raise SystemExit(1)
 for path in (CSS,PAPER,STYLE,YELLOW):
@@ -31,7 +31,7 @@ for rule in (':focus-visible','prefers-reduced-motion','max-width:1100px','.tabl
 pages=sorted(ROOT.glob("*.html"))
 if len(pages)<30: fail(f"expected at least 30 HTML pages, found {len(pages)}")
 react_pages={"index.html","about.html","services.html","who-we-help.html","virtual-cfo.html","startup-support.html","direct-tax.html","gst-compliance.html","accounting-mis.html","business-advisory.html"}
-tool_shell_pages={"tools.html","gst-reconciliation.html","tax-calculators.html","depreciation-calculator.html","depreciation-register.html","currency-converter.html","cashflow-planner.html","mis-generator.html","compliance-tracker.html","pdf-tools.html","ocr-tools.html"}
+tool_shell_pages={"tools.html","gst-reconciliation.html","tax-calculators.html","depreciation-calculator.html","depreciation-register.html","currency-converter.html","cashflow-planner.html","mis-generator.html","compliance-tracker.html","pdf-tools.html","ocr-tools.html","pdf-tools-licenses.html"}
 branded_exception_pages={"404.html"}
 for page in pages:
  if page.name in react_pages:
@@ -42,9 +42,9 @@ for page in pages:
  if page.name in tool_shell_pages:
   if html.count('assets/img/pravi-approved-lockup.webp') < 2: fail(f"{page.name}: header and footer must use the approved full logo lockup")
   if 'href="index.html"' in html or 'href="index.html#who-we-help"' in html: fail(f"{page.name}: legacy homepage route must not point to index.html")
-  nav=re.search(r'<nav\b(?=[^>]*\bclass="primary-nav")[^>]*>(.*?)</nav>',html,re.I|re.S)
+  nav=re.search(r'<nav\b(?=[^>]*\bclass="px-nav")[^>]*>(.*?)</nav>',html,re.I|re.S)
   if not nav: fail(f"{page.name}: primary navigation missing")
-  for href in ('about.html','services.html','who-we-help.html','tools.html','resources.html','insights.html','contact.html'):
+  for href in ('about.html','services.html','virtual-cfo.html','who-we-help.html','tools.html','insights.html','contact.html'):
    if f'href="{href}"' not in nav.group(1): fail(f"{page.name}: current primary navigation link missing: {href}")
  elif page.name in branded_exception_pages:
   if html.count('assets/img/pravi-approved-lockup.webp') < 2: fail(f"{page.name}: must use the approved full logo lockup in header and footer")

@@ -1,0 +1,36 @@
+/* Shared header and footer for React pages and the standalone tools. Uses the canonical PRAVI tokens. */
+.px-wrap{width:min(calc(100% - 40px),var(--pravi-layout-content-width));margin-inline:auto}
+.px-header{position:sticky;top:0;z-index:100;background:var(--pravi-color-surface-ivory);border-bottom:1px solid var(--pravi-color-border-default);font-family:var(--pravi-font-family-body)}
+.px-bar{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:84px}
+.px-brand{display:block;flex:none;line-height:0}
+.px-brand img{display:block;width:136px;height:auto;aspect-ratio:2/1;object-fit:contain}
+.px-nav{display:flex;align-items:center;gap:4px}
+.px-nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 13px;border-radius:var(--pravi-radius-sm);color:var(--pravi-color-text-primary);font-size:15px;font-weight:500;text-decoration:none;white-space:nowrap}
+.px-nav a:not(.px-cta):hover,.px-nav a[aria-current="page"]{text-decoration:underline;text-decoration-color:var(--pravi-color-brand-yellow);text-decoration-thickness:3px;text-underline-offset:8px}
+.px-nav .px-cta{margin-left:12px;padding:0 20px;background:var(--pravi-color-brand-yellow);font-weight:600;transition:background var(--pravi-motion-fast)}
+.px-nav .px-cta:hover{background:var(--pravi-color-text-primary);color:var(--pravi-color-surface-ivory)}
+.px-menu{display:none;flex:none;align-items:center;justify-content:center;width:48px;height:48px;padding:0;border:1px solid var(--pravi-color-border-default);border-radius:var(--pravi-radius-md);background:var(--pravi-color-surface-white);color:var(--pravi-color-text-primary);cursor:pointer}
+.px-menu svg{display:block;width:24px;height:24px}
+.px-header :focus-visible,.px-footer :focus-visible{outline:3px solid var(--pravi-color-text-primary);outline-offset:3px}
+.px-footer{background:var(--pravi-color-surface-ivory);border-top:1px solid var(--pravi-color-border-default);color:var(--pravi-color-text-primary);font-family:var(--pravi-font-family-body);font-size:15px;line-height:1.6}
+.px-footer-top{display:grid;grid-template-columns:1.7fr 1fr 1fr 1fr 1.25fr;gap:40px;padding-block:56px 44px}
+.px-footer .px-brand img{width:168px}
+.px-footer-brand p{max-width:30ch;margin:18px 0 0;color:var(--pravi-color-text-muted);font-size:15px}
+.px-footer h2{margin:0 0 12px;color:var(--pravi-color-text-primary);font-family:var(--pravi-font-family-display);font-size:15px;font-weight:600;letter-spacing:0;line-height:1.4}
+.px-footer ul{margin:0;padding:0;list-style:none}
+.px-footer li{margin:0;padding:0}
+.px-footer li a{display:inline-block;padding:5px 0;color:var(--pravi-color-text-muted);font-size:15px;text-decoration:none;overflow-wrap:anywhere}
+.px-footer a:hover{color:var(--pravi-color-text-primary);text-decoration:underline;text-decoration-color:var(--pravi-color-brand-yellow);text-decoration-thickness:2px;text-underline-offset:4px}
+.px-footer-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 28px;padding-block:20px 28px;border-top:1px solid var(--pravi-color-border-default);color:var(--pravi-color-text-muted);font-size:14px}
+.px-footer-bottom a{color:inherit}
+@media(max-width:1100px){
+ .px-bar{min-height:76px}.px-menu{display:inline-flex}
+ .px-nav{display:none;position:absolute;inset:100% 0 auto;flex-direction:column;align-items:stretch;gap:0;max-height:calc(100dvh - 76px);overflow-y:auto;padding:8px 20px 24px;background:var(--pravi-color-surface-ivory);border-bottom:1px solid var(--pravi-color-border-default)}
+ .px-nav.is-open{display:flex}
+ .px-nav a{min-height:52px;padding:0;border-bottom:1px solid var(--pravi-color-border-default);border-radius:0;font-size:17px}
+ .px-nav .px-cta{justify-content:center;margin:18px 0 0;border:0;border-radius:var(--pravi-radius-sm)}
+ .px-footer-top{grid-template-columns:repeat(2,1fr)}.px-footer-brand{grid-column:1/-1}
+}
+@media(max-width:560px){.px-footer-top{gap:32px 20px;padding-block:40px 32px}}
+@media(prefers-reduced-motion:reduce){.px-nav .px-cta{transition:none}}
+@media print{.px-header,.px-footer{display:none}}

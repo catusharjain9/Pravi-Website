@@ -16,12 +16,12 @@ const requiredPages=[
 const tokens=await read("assets/css/pravi-brand-tokens.css").catch(()=>null);
 if(!tokens)fail("generated token mirror for standalone HTML tools is missing");
 for(const value of [
-  "--pravi-color-brand-yellow: #F2CF00",
-  "--pravi-color-brand-yellow-pale: #FFF5B8",
+  "--pravi-color-brand-yellow: #F6D365",
+  "--pravi-color-brand-yellow-pale: #FCEFC4",
   "--pravi-color-surface-ivory: #FCF9F1",
   "--pravi-color-surface-beige: #FFF7E1",
-  "--pravi-color-text-primary: #1C2740",
-  "--pravi-color-text-muted: #596579",
+  "--pravi-color-text-primary: #1F2A2E",
+  "--pravi-color-text-muted: #59615F",
   "--pravi-color-border-default: #D9D2C6"
 ]){
   if(!tokens.includes(value))fail("generated static token mirror is missing "+value);
@@ -29,9 +29,9 @@ for(const value of [
 const css=await read("assets/css/pravi-tool-shell.css");
 if(!css.startsWith('@import url("pravi-brand-tokens.css");'))fail("legacy tool design must import generated canonical tokens first");
 for(const selector of [
-  "html body .site-header","html body .tool-hero","html body .hero-tools",
+  "html body .tool-hero","html body .hero-tools",
   ".tool-card",".workspace",".pdf-workspace",
-  ".ocr-workspace",".data-table","html body .site-footer","prefers-reduced-motion:reduce"
+  ".ocr-workspace",".data-table","prefers-reduced-motion:reduce"
 ]){
   if(!css.includes(selector))fail("legacy tool design layer missing "+selector);
 }

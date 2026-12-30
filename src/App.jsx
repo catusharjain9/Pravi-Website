@@ -18,7 +18,8 @@ const GuidePage=loadPage("GuidePage");
 const ArticlePage=loadPage("ArticlePage");
 const ContactPage=loadPage("ContactPage");
 const PrivacyPage=loadPage("PrivacyPage");
-const nav=[["Services","/services.html"],["Who we help","/who-we-help.html"],["Virtual CFO","/virtual-cfo.html"],["Insights","/insights.html"]];
+const nav=[["Services","/services.html"],["Virtual CFO","/virtual-cfo.html"],["Who we help","/who-we-help.html"],["Tools","/tools.html"],["Insights","/insights.html"],["About","/about.html"]];
+const footerColumns=[["Services",[["Virtual CFO","/virtual-cfo.html"],["Startup & ROC compliance","/startup-support.html"],["GST","/gst-compliance.html"],["Direct tax","/direct-tax.html"],["Accounting & MIS","/accounting-mis.html"],["Business advisory","/business-advisory.html"]]],["Tools",[["GSTR-2B reconciliation","/gst-reconciliation.html"],["Cash-flow planner","/cashflow-planner.html"],["Monthly MIS","/mis-generator.html"],["PDF workspace","/pdf-tools.html"],["All tools","/tools.html"]]],["Company",[["About PRAVI","/about.html"],["Who we help","/who-we-help.html"],["Resources","/resources.html"],["Insights","/insights.html"]]]];
 const SITE_ORIGIN=(import.meta.env.VITE_SITE_ORIGIN||"https://catusharjain9.github.io").replace(/\/+$/,"");
 const SITE_BASE_URL=new URL(import.meta.env.BASE_URL,`${SITE_ORIGIN}/`);
 const legacyHref=(path)=>`${import.meta.env.BASE_URL.replace(/\/$/,"")}${path}`;
@@ -80,9 +81,9 @@ function RouteMeta(){
  },[location.pathname]);
  return null;
 }
-function Brand({full=false}){
- return <Link className={full?"brand brand-full":"brand"} to="/" aria-label="PRAVI Business Advisors home">
-  <img src={import.meta.env.BASE_URL + "assets/img/pravi-approved-lockup.webp"} alt="PRAVI Business Advisors LLP — approved logo and descriptor"/>
+function Brand(){
+ return <Link className="px-brand" to="/" aria-label="PRAVI Business Advisors home">
+  <img src={import.meta.env.BASE_URL + "assets/img/pravi-approved-lockup.webp"} width="400" height="200" alt="PRAVI Business Advisors LLP — approved logo and descriptor"/>
  </Link>;
 }
 function Header(){
@@ -93,15 +94,15 @@ function Header(){
   window.addEventListener("keydown",closeOnEscape);
   return ()=>window.removeEventListener("keydown",closeOnEscape);
  },[]);
- return <header className="header">
-  <div className="wrap navrow">
+ return <header className="px-header">
+  <div className="px-wrap px-bar">
    <Brand/>
-   <button className="menu" type="button" onClick={()=>setOpen(value=>!value)} aria-controls="main-navigation" aria-expanded={open} aria-label={open?"Close navigation":"Open navigation"}>
-    <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+   <button className="px-menu" type="button" onClick={()=>setOpen(value=>!value)} aria-controls="main-navigation" aria-expanded={open} aria-label={open?"Close navigation":"Open navigation"}>
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d={open?"m6 6 12 12M18 6 6 18":"M4 7h16M4 12h16M4 17h16"}/></svg>
    </button>
-   <nav id="main-navigation" className={open?"nav open":"nav"} aria-label="Main navigation">
+   <nav id="main-navigation" className={open?"px-nav is-open":"px-nav"} aria-label="Main navigation">
     {nav.map(([n,p])=><a key={p} href={legacyHref(p)} aria-current={location.pathname===p?"page":undefined} onClick={()=>setOpen(false)}>{n}</a>)}
-    <a className="nav-cta" href={legacyHref("/contact.html")} onClick={()=>setOpen(false)}>Let’s talk ↗</a>
+    <a className="px-cta" href={legacyHref("/contact.html")} onClick={()=>setOpen(false)}>Book a consultation</a>
    </nav>
   </div>
  </header>;
@@ -159,37 +160,21 @@ export default function App(){
     </Routes>
    </React.Suspense>
   </motion.div>
-  <footer className="footer-editorial">
-   <div className="wrap footer-editorial-top">
-    <div className="footer-editorial-brand">
-     <Brand full/>
-     <p>Finance clarity for founders and growing businesses.</p>
-     <p className="footer-sanskrit">लेखा&nbsp; | &nbsp;अर्थ&nbsp; | &nbsp;वृद्धि</p>
-    </div>
-    <div className="footer-column">
-     <h2>Explore</h2>
-     <a href={legacyHref("/services.html")}>Services</a>
-     <a href={legacyHref("/who-we-help.html")}>Who we help</a>
-     <a href={legacyHref("/about.html")}>About PRAVI</a>
-     <a href={legacyHref("/tools.html")}>Business tools</a>
-     <a href={legacyHref("/resources.html")}>Founder resources</a>
-    </div>
-    <div className="footer-column">
-     <h2>Connect</h2>
-     <a href="mailto:info@praviba.com">info@praviba.com</a>
-     <a href="tel:+919173121611">+91 91731 21611</a>
-     <a href="https://www.linkedin.com/company/145352736/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-     <a href="https://www.instagram.com/pravi.ba/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
-    </div>
-    <div className="footer-editorial-cta">
-     <span>HAVE A BUSINESS QUESTION?</span>
-     <h2>Make the next decision with a clearer picture.</h2>
-     <a href={legacyHref("/contact.html")}>Start a conversation <span aria-hidden="true">↗</span></a>
-    </div>
+  <footer className="px-footer">
+   <div className="px-wrap px-footer-top">
+    <div className="px-footer-brand"><Brand/><p>Financial management, startup advisory and regulatory compliance for growing businesses.</p></div>
+    {footerColumns.map(([title,links])=><div key={title}><h2>{title}</h2><ul>{links.map(([n,p])=><li key={p}><a href={legacyHref(p)}>{n}</a></li>)}</ul></div>)}
+    <div><h2>Contact</h2><ul>
+      <li><a href="mailto:info@praviba.com">info@praviba.com</a></li>
+      <li><a href="tel:+919173121611">+91 91731 21611</a></li>
+      <li><a href="https://wa.me/919173121611" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+      <li><a href="https://www.linkedin.com/company/145352736/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+      <li><a href="https://www.instagram.com/pravi.ba/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+     </ul></div>
    </div>
-   <div className="wrap footer-editorial-bottom">
+   <div className="px-wrap px-footer-bottom">
     <span>© {new Date().getFullYear()} PRAVI Business Advisors LLP. All rights reserved.</span>
-    <a className="media-credit" href="https://www.pexels.com/video/a-woman-computing-data-in-a-chart-7552429/" target="_blank" rel="noopener noreferrer">Footage: Vlada Karpovich / Pexels ↗</a>
+    <a href="https://www.pexels.com/video/a-woman-computing-data-in-a-chart-7552429/" target="_blank" rel="noopener noreferrer">Footage: Vlada Karpovich / Pexels</a>
     <a href={legacyHref("/privacy.html")} aria-label="Privacy information (draft; not approved for publication)">Privacy information (draft)</a>
    </div>
   </footer>
