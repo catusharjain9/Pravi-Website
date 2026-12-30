@@ -124,6 +124,10 @@ function NotFound(){return <main className="wrap legacy"><p className="eyebrow">
 export default function App(){
  const location=useLocation();
  const reduce=useReducedMotion();
+ React.useEffect(()=>{
+  // Keep the skip link working when React replaces the prerendered page.
+  if(window.location.hash==="#main-content")document.getElementById("main-content")?.focus();
+ },[]);
  return <>
   <a className="skip-link" href="#main-content">Skip to main content</a>
   <SiteScrollProgress/>

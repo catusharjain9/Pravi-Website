@@ -437,11 +437,12 @@ html body .notice-caveat{
 html body .skip-link{background:var(--pr-tool-accent)!important;color:var(--pr-tool-ink)!important}
 
 /* Foundation repairs: headings, contrast and controls that looked disabled. */
-html body main :is(h1,h2,h3){font-weight:600!important}
-html body main :is(button:not(:disabled),.pdf-tool,.muted,.fineprint){opacity:1!important}
+html body main#main-content :is(h1,h2,h3){font-weight:600!important}
+html body main :is(.muted,.fineprint){opacity:1!important}
 html body main .muted,html body main .fineprint{color:var(--pravi-color-text-muted)!important}
 html body main .tool-card .tool-icon{color:var(--pravi-color-text-primary)!important}
 html body main .feature-index,html body main .tool-card[href="ocr-tools.html"] .tool-label{color:var(--pravi-color-brand-yellow)!important}
 html body main .dep-field small{color:var(--pravi-color-text-muted)!important}
 html body main .page-hero p:not(.eyebrow):not(.breadcrumb){color:var(--pravi-color-text-muted)!important}
 html body main .page-hero .eyebrow{color:var(--pravi-color-text-primary)!important}
+html body main#main-content .page-hero>.container{padding-block:48px 32px!important}

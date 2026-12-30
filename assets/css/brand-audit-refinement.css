@@ -15,7 +15,7 @@ p{max-width:78ch}p:empty{display:none!important}
 .footer-brand .brand-logo{max-height:74px;max-width:230px}
 :where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:3px solid var(--pravi-focus)!important;outline-offset:3px!important;box-shadow:0 0 0 2px var(--pravi-ivory)!important}
 :where(input,select,textarea){accent-color:var(--pravi-charcoal)}
-:where(input,select,textarea):disabled,:where(button,a[aria-disabled="true"]){cursor:not-allowed;opacity:.62}
+:where(input,select,textarea,button):disabled,:where(a[aria-disabled="true"]){cursor:not-allowed;opacity:.62}
 /* Preserve the dark homepage hero and the intentional warm-yellow interior mastheads. */
 .hero{background-color:var(--pravi-charcoal)}
 .page-hero,.hero-tools,.tool-hero,.tax-hero,.pdf-hero,.notice-hero,.cms-header,.dep-hero,.fx-hero{color:var(--pravi-charcoal)}
