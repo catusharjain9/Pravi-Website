@@ -67,3 +67,8 @@ for (const feature of [
   assert.ok(pdfEngine.includes(`case "${feature}"`), `Missing PDF operation processor: ${feature}`);
 }
 console.log("PDF operation coverage passed: all 13 workspace actions have cards and processing cases.");
+
+// pdf.js 6 has no PDFDocumentProxy.destroy(); calling it broke Compress PDF and PDF to JPG.
+assert.ok(!/await pdf\.destroy\(\)/.test(pdfEngine), "PDF workspace must release pdf.js documents through closeRenderedPdf, not pdf.destroy()");
+assert.ok(pdfEngine.includes("loadingTask?.destroy()"), "closeRenderedPdf must fall back to the pdf.js loading task");
+console.log("PDF teardown coverage passed: rendered documents are released through the pdf.js loading task.");
