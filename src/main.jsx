@@ -8,6 +8,7 @@ import "./pravi-redesign.css";
 import "./pravi-pages.css";
 import "./pravi-site-system.css";
 import "./pravi-inner-pages.css";
+import "./pravi-service-pages.css";
 import "./pravi-reference-system.css";
 import "./pravi-foundation.css";
 import "./pravi-home.css";

@@ -10,7 +10,7 @@ const previewOrigin = "http://127.0.0.1:4173";
 const previewBase = new URL(basePath, previewOrigin).href;
 const publicBase = new URL(basePath, origin).href;
 const routes = [
-  "/", "about.html", "services.html", "virtual-cfo.html", "startup-support.html",
+  "/", "about.html", "services.html", "virtual-cfo.html", "startup-support.html", "roc-compliance.html",
   "direct-tax.html", "gst-compliance.html", "accounting-mis.html", "business-advisory.html",
   "resources.html", "insights.html", "contact.html", "privacy.html", "who-we-help.html",
   "guide-startup-compliance.html", "guide-virtual-cfo.html", "guide-gst-reconciliation.html",

@@ -5,7 +5,7 @@ import path from "node:path";
 const dist = path.resolve("dist");
 const base = "https://catusharjain9.github.io/Pravi-Website/";
 const routes = [
-  "/", "about.html", "services.html", "virtual-cfo.html", "startup-support.html",
+  "/", "about.html", "services.html", "virtual-cfo.html", "startup-support.html", "roc-compliance.html",
   "direct-tax.html", "gst-compliance.html", "accounting-mis.html", "business-advisory.html",
   "resources.html", "insights.html", "contact.html", "privacy.html", "who-we-help.html",
   "guide-startup-compliance.html", "guide-virtual-cfo.html", "guide-gst-reconciliation.html",

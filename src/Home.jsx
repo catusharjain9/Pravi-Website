@@ -74,7 +74,7 @@ function ControlContours() {
 
 const services = [
   { name: "Startup advisory", href: "startup-support.html", problem: "The idea is moving faster than the company behind it.", work: "Choice of LLP or private limited, incorporation, founder records, projections and runway." },
-  { name: "ROC and corporate compliance", href: "startup-support.html", problem: "Annual filings are remembered only when a notice arrives.", work: "Compliance calendar, annual filings, board and AGM papers, statutory registers." },
+  { name: "ROC and corporate compliance", href: "roc-compliance.html", problem: "Annual filings are remembered only when a notice arrives.", work: "Compliance calendar, annual filings, board and AGM papers, statutory registers." },
   { name: "GST", href: "gst-compliance.html", problem: "Your input credit and GSTR-2B don’t agree, and nobody knows why.", work: "Registration, returns, 2B reconciliation, credit review and notices." },
   { name: "Income tax and TDS", href: "direct-tax.html", problem: "Tax is worked out at the deadline, when little can still be changed.", work: "Advance tax, returns, TDS compliance, planning and scrutiny support." },
   { name: "Accounting and reporting", href: "accounting-mis.html", problem: "The books are complete only at year end.", work: "Clean-up, monthly close, chart of accounts, migration and financial statements." },

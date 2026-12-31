@@ -8,7 +8,7 @@ mkdirSync(out, { recursive: true });
 // These public .html URLs are now React routes. Copying the built entry document
 // preserves direct navigation and refresh behaviour on static hosts such as Pages.
 const reactRoutes = [
-  "about.html", "services.html", "virtual-cfo.html", "startup-support.html",
+  "about.html", "services.html", "virtual-cfo.html", "startup-support.html", "roc-compliance.html",
   "direct-tax.html", "gst-compliance.html", "accounting-mis.html", "business-advisory.html",
   "resources.html", "insights.html", "contact.html", "privacy.html", "who-we-help.html",
   "guide-startup-compliance.html", "guide-virtual-cfo.html", "guide-gst-reconciliation.html", "guide-monthly-mis.html",
