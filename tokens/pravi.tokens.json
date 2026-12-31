@@ -1,6 +1,6 @@
 {
   "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
-  "$description": "PRAVI Business Advisors LLP brand tokens: sunrise yellow, warm ivory and beige, deep navy ink, slate text and stone borders.",
+  "$description": "PRAVI Business Advisors LLP brand tokens: signature yellow, warm ivory and beige, charcoal ink, muted charcoal text and stone borders.",
   "color": {
     "brand": {
       "yellow": {
@@ -8,12 +8,12 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.9490196078431372,
-            0.8117647058823529,
-            0
+            0.9647058823529412,
+            0.8274509803921568,
+            0.396078431372549
           ],
           "alpha": 1,
-          "hex": "#F2CF00"
+          "hex": "#F6D365"
         },
         "$description": "Primary PRAVI accent. Use sparingly for highlights, markers and calls to action."
       },
@@ -22,12 +22,12 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            1,
-            0.9607843137254902,
-            0.7215686274509804
+            0.9882352941176471,
+            0.9372549019607843,
+            0.7686274509803922
           ],
           "alpha": 1,
-          "hex": "#FFF5B8"
+          "hex": "#FCEFC4"
         },
         "$description": "Soft highlight surface; never use as small-text foreground."
       }
@@ -82,12 +82,12 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.10980392156862745,
-            0.15294117647058825,
-            0.25098039215686274
+            0.12156862745098039,
+            0.16470588235294117,
+            0.1803921568627451
           ],
           "alpha": 1,
-          "hex": "#1C2740"
+          "hex": "#1F2A2E"
         },
         "$description": "Primary body and heading text."
       },
@@ -97,11 +97,11 @@
           "colorSpace": "srgb",
           "components": [
             0.34901960784313724,
-            0.396078431372549,
-            0.4745098039215686
+            0.3803921568627451,
+            0.37254901960784315
           ],
           "alpha": 1,
-          "hex": "#596579"
+          "hex": "#59615F"
         },
         "$description": "Secondary text; verify contrast for each use."
       }
@@ -359,12 +359,12 @@
         "color": {
           "colorSpace": "srgb",
           "components": [
-            0.10980392156862745,
-            0.15294117647058825,
-            0.25098039215686274
+            0.12156862745098039,
+            0.16470588235294117,
+            0.1803921568627451
           ],
           "alpha": 0.06,
-          "hex": "#1C2740"
+          "hex": "#1F2A2E"
         },
         "offsetX": {
           "value": 0,
@@ -391,12 +391,12 @@
         "color": {
           "colorSpace": "srgb",
           "components": [
-            0.10980392156862745,
-            0.15294117647058825,
-            0.25098039215686274
+            0.12156862745098039,
+            0.16470588235294117,
+            0.1803921568627451
           ],
           "alpha": 0.08,
-          "hex": "#1C2740"
+          "hex": "#1F2A2E"
         },
         "offsetX": {
           "value": 0,
@@ -423,12 +423,12 @@
         "color": {
           "colorSpace": "srgb",
           "components": [
-            0.10980392156862745,
-            0.15294117647058825,
-            0.25098039215686274
+            0.12156862745098039,
+            0.16470588235294117,
+            0.1803921568627451
           ],
           "alpha": 0.12,
-          "hex": "#1C2740"
+          "hex": "#1F2A2E"
         },
         "offsetX": {
           "value": 0,

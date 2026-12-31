@@ -26,7 +26,7 @@ for (const path of ["ocr-tools.html","gst-reconciliation.html","tax-calculators.
   assert.ok(tools.includes(path), `Tools hub no longer links to: ${path}`);
 }
 assert.ok(tools.includes('id="gstcalc"'), "Embedded GST calculator panel missing");
-assert.ok(app.includes('className="footer-editorial"'), "Editorial footer missing from React shell");
+assert.ok(app.includes('className="px-footer"'), "Editorial footer missing from React shell");
 assert.ok(app.includes("pravi-approved-lockup.webp"), "The exact approved PRAVI logo lock-up must be used in the shared shell");
 assert.ok(existsSync(new URL("../assets/img/pravi-approved-lockup.webp", import.meta.url)), "Exact approved PRAVI logo lock-up artwork missing");
 assert.ok(existsSync(new URL("../src/HomeRedesign.jsx", import.meta.url)), "Founder-first homepage component missing");

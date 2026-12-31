@@ -21,17 +21,17 @@ API_URL = "https://api.openai.com/v1/images/generations"
 BRAND_PALETTE = {
     "ivory": "#FCF9F1",
     "beige": "#FFF7E1",
-    "yellow": "#F2CF00",
-    "pale_yellow": "#FFF5B8",
-    "navy": "#1C2740",
-    "muted": "#596579",
+    "yellow": "#F6D365",
+    "pale_yellow": "#FCEFC4",
+    "charcoal": "#1F2A2E",
+    "muted": "#59615F",
 }
 BRAND_PROMPT = """Create a premium square Instagram editorial infographic for PRAVI Business Advisors LLP.
 Use ONLY this visual palette: warm ivory #FCF9F1, warm beige #FFF7E1,
-sunrise yellow #F2CF00, pale yellow #FFF5B8, navy #1C2740 and slate grey #596579.
+signature yellow #F6D365, pale yellow #FCEFC4, charcoal #1F2A2E and muted charcoal #59615F.
 Use clean Poppins-inspired typography,
 generous whitespace, clear hierarchy, editorial startup-business design and
-simple finance/compliance illustrations. Use only the listed navy tone; do not add other blue hues or corporate gradients,
+simple finance/compliance illustrations. Use only the listed charcoal tone; do not add blue hues or corporate gradients,
 metallic gold, stock-photo collages, people, fake testimonials, fake client logos,
 invented contact details, QR codes or guaranteed outcomes. Keep the composition
 minimal, legible and high contrast. Use the exact headline and supporting points
@@ -147,7 +147,7 @@ def apply_brand_lockup(image_path: Path) -> None:
     draw.text(
         (480, logo_y + 34),
         "Startup Compliance  •  Virtual CFO  •  Finance Control",
-        fill=BRAND_PALETTE["navy"],
+        fill=BRAND_PALETTE["charcoal"],
         font=font,
     )
     image.convert("RGB").save(image_path, format="PNG", optimize=True)
