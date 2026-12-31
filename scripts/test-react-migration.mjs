@@ -29,10 +29,9 @@ assert.ok(tools.includes('id="gstcalc"'), "Embedded GST calculator panel missing
 assert.ok(app.includes('className="px-footer"'), "Editorial footer missing from React shell");
 assert.ok(app.includes("pravi-approved-lockup.webp"), "The exact approved PRAVI logo lock-up must be used in the shared shell");
 assert.ok(existsSync(new URL("../assets/img/pravi-approved-lockup.webp", import.meta.url)), "Exact approved PRAVI logo lock-up artwork missing");
-assert.ok(existsSync(new URL("../src/HomeRedesign.jsx", import.meta.url)), "Founder-first homepage component missing");
-const redesignSource = read("../src/HomeRedesign.jsx");
+assert.ok(existsSync(new URL("../src/HomeModules.jsx", import.meta.url)), "Founder-first homepage component missing");
+const redesignSource = read("../src/HomeModules.jsx");
 assert.ok(redesignSource.includes("FounderJourney") && redesignSource.includes("role=\"tablist\""), "Interactive founder journey section missing");
-assert.ok(redesignSource.includes("SectorPathwayPreview") && redesignSource.includes("sectorHighlights"), "Homepage sector pathway discovery missing");
 const pagesSource = read("../src/pages.jsx");
 assert.ok(pagesSource.includes("Startup & corporate compliance") && pagesSource.includes("Virtual CFO & finance leadership"), "Service portfolio must lead with startup compliance and finance leadership");
 assert.ok(pagesSource.indexOf("Startup & corporate compliance") < pagesSource.indexOf("Virtual CFO & finance leadership"), "Startup compliance must be the first service group");
@@ -42,8 +41,6 @@ assert.ok(pagesSource.includes("export function WhoWeHelpPage") && pagesSource.i
 assert.ok(pagesSource.includes("client case studies") && pagesSource.includes("manufacturing"), "Sector page must state its illustrative scope and cover operating contexts");
 assert.ok(redesignSource.includes("Different stages.") && redesignSource.includes("ROC calendar"), "Founder pathway content is incomplete");
 assert.ok(redesignSource.includes("handleTabKey") && redesignSource.includes("ArrowRight") && redesignSource.includes("tabIndex={active===i?0:-1}"), "Founder pathway tabs are missing keyboard navigation");
-assert.ok(redesignSource.includes("pr-hero-orbit") && redesignSource.includes("pr-orbit-dot-a"), "Creative hero orbit treatment is missing");
-assert.ok(redesignSource.includes("pr-service-card-${item.number}") && redesignSource.includes('number:"04"'), "Expressive service bento variants are missing");
 const appSource = read("../src/App.jsx");
 assert.ok(appSource.includes("SiteScrollProgress") && appSource.includes("useScroll"), "Scroll progress indicator missing");
 assert.ok(existsSync(new URL("../src/pravi-pages.css", import.meta.url)), "PRAVI inner-page design system missing");
@@ -52,10 +49,10 @@ const pagesCss = read("../src/pravi-pages.css");
 assert.ok(redesignCss.includes("--pr-paper-soft:var(--pr-paper-deep)"), "Shared React design tokens must expose the inner-page paper alias");
 assert.ok(!pagesCss.includes(":root{"), "Inner-page CSS must consume shared brand tokens instead of redefining them");
 
-const homeSource = read("../src/HomeRedesign.jsx");
-assert.ok(homeSource.includes("pravi-doodle-compliance.svg") && homeSource.includes("pravi-doodle-cashflow.svg") && homeSource.includes("pravi-doodle-founder.svg") && homeSource.includes("pravi-doodle-growth.svg"), "Homepage finance and compliance doodles missing");
+const homeSource = read("../src/Home.jsx");
+assert.ok(homeSource.includes("ControlContours") && homeSource.includes("useReducedMotion"), "Homepage financial contours or their reduced-motion handling missing");
+assert.ok(!homeSource.includes("<video"), "Homepage must not use stock footage");
 assert.ok(existsSync(new URL("../assets/img/pravi-doodle-compliance.svg", import.meta.url)) && existsSync(new URL("../assets/img/pravi-doodle-cashflow.svg", import.meta.url)) && existsSync(new URL("../assets/img/pravi-doodle-founder.svg", import.meta.url)) && existsSync(new URL("../assets/img/pravi-doodle-growth.svg", import.meta.url)), "Homepage doodle artwork files missing");
-assert.ok(homeSource.includes("preload=\"none\"") && homeSource.includes("controls muted playsInline"), "Homepage film must remain user initiated and muted by default");
 assert.ok(read("../src/pravi-reference-system.css").includes("@media(prefers-reduced-motion:reduce)"), "Decorative motion must respect reduced-motion preferences");
 assert.ok(pagesSource.includes("pr-page-hero-doodle") && pagesSource.includes("profile.doodle"), "Inner-page finance doodle treatment missing");
 assert.ok(read("../src/pravi-pages.css").includes(".pr-page-hero-doodle") && read("../src/pravi-pages.css").includes("prefers-reduced-motion:reduce"), "Inner-page doodle styling or reduced-motion handling missing");

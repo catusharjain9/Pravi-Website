@@ -31,7 +31,7 @@ test.describe("React public routes", () => {
 
 test("legacy index.html URL redirects to the canonical homepage", async ({ page }) => {
   await page.goto("index.html");
-  await expect(page.getByRole("heading", { name: "Build the business. Stay in control." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Build stronger businesses with better financial decisions." })).toBeVisible();
   await expect(page).toHaveURL(new RegExp("/Pravi-Website/?$"));
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", new RegExp("/Pravi-Website/$"));
 });
@@ -46,17 +46,20 @@ test.describe("Approved PRAVI identity and founder-first homepage", () => {
     await expect.poll(() => footerLogo.evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true);
   });
 
-  test("homepage pairs the finance and compliance control panel with original doodles and user-played film", async ({ page }) => {
+  test("homepage presents services, process, nine tools and the financial control slider", async ({ page }) => {
     await page.goto("./");
-    await expect(page.getByRole("heading", { name: "Build the business. Stay in control." })).toBeVisible();
-    await expect(page.locator(".pr-finance-board")).toBeVisible();
-    await expect(page.locator(".pr-chart-svg")).toBeVisible();
-    await expect(page.locator(".pr-board-metric")).toHaveCount(2);
-    await expect(page.locator(".pr-service-doodle")).toHaveCount(4);
-    const film = page.locator(".pr-home-film video");
-    await expect(film).toHaveAttribute("controls", "");
-    await expect(film).toHaveAttribute("preload", "none");
-    await expect(page.locator(".pr-film-frame-label")).toHaveText("ILLUSTRATIVE FOOTAGE");
+    await expect(page.getByRole("heading", { name: "Build stronger businesses with better financial decisions." })).toBeVisible();
+    await expect(page.locator(".ph-services li")).toHaveCount(6);
+    await expect(page.locator(".ph-process li")).toHaveCount(5);
+    await expect(page.locator(".ph-tools li")).toHaveCount(9);
+    await expect(page.locator("main video")).toHaveCount(0);
+    const slider = page.getByRole("slider", { name: "How well are your finances under control?" });
+    await expect(slider).toHaveValue("100", { timeout: 8000 });
+    await expect(page.locator(".ph-stage")).toContainText("In control");
+    await slider.fill("0");
+    await expect(page.locator(".ph-stage")).toContainText("Scattered");
+    await slider.press("End");
+    await expect(page.locator(".ph-stage")).toContainText("In control");
     await page.goto("resources.html");
     await expect(page.locator(".pr-page-hero-panel")).toBeVisible();
     await expect(page.locator(".pr-page-panel-row")).toHaveCount(3);
@@ -75,7 +78,7 @@ test.describe("Approved PRAVI identity and founder-first homepage", () => {
   });
 
   test("founder journey tabs update the stage panel and support keyboard navigation", async ({ page }) => {
-    await page.goto("./");
+    await page.goto("startup-support.html");
     const tabs = page.getByRole("tab");
     await expect(tabs).toHaveCount(3);
     await expect(tabs.nth(0)).toHaveAttribute("aria-selected", "true");
@@ -108,8 +111,8 @@ test.describe("PRAVI motion and accessibility", () => {
   test("reduced-motion preference keeps the dashboard readable", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("./");
-    await expect(page.locator(".pr-finance-board")).toBeVisible();
-    await expect(page.locator(".pr-chart-svg")).toBeVisible();
+    await expect(page.getByRole("slider")).toHaveValue("100");
+    await expect(page.locator(".ph-contours-art .is-lead")).toBeVisible();
     await expect(page.locator(".logo-intro-react")).toHaveCount(0);
   });
 });
@@ -252,7 +255,7 @@ test.describe("Legacy tools remain reachable", () => {
     await expect(page.locator("header.px-header .px-cta")).toContainText("Book a consultation");
     await headerBrand.click();
   await expect(page).toHaveURL(new RegExp("/Pravi-Website/?$"));
-    await expect(page.getByRole("heading", { name: "Build the business. Stay in control." })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Build stronger businesses with better financial decisions." })).toBeVisible();
   });
 });
 
@@ -278,12 +281,7 @@ test("finance setup selector updates its pressure points and support pathway", a
 
 
 test("sector pathways tailor review themes and connect to relevant PRAVI services", async ({ page }) => {
-  await page.goto("./");
-  const preview = page.locator(".pr-sector-preview");
-  await expect(preview).toBeVisible();
-  await expect(preview.locator(".pr-sector-preview-card")).toHaveCount(4);
-  await preview.getByRole("link", { name: /Manufacturing & processing/ }).click();
-  await expect(page).toHaveURL(/who-we-help\.html\?sector=manufacturing/);
+  await page.goto("who-we-help.html?sector=manufacturing");
 
   const section = page.locator(".sector-pathways-react");
   const choices = section.getByRole("radio");
