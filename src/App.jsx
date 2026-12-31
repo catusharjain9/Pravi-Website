@@ -1,7 +1,8 @@
 import React from "react";
 import {Link,Navigate,Route,Routes,useLocation} from "react-router-dom";
 import {motion,useReducedMotion,useScroll,useSpring} from "motion/react";
-import HomeRedesign from "./HomeRedesign.jsx";
+import HomePage from "./Home.jsx";
+import { FounderJourney } from "./HomeModules.jsx";
 const loadPage=(name)=>React.lazy(()=>import("./pages.jsx").then((module)=>({default:module[name]})));
 const AboutPage=loadPage("AboutPage");
 const ServicesPage=loadPage("ServicesPage");
@@ -107,7 +108,6 @@ function Header(){
   </div>
  </header>;
 }
-function Home(){return <HomeRedesign/>;}
 
 
 function SiteScrollProgress(){
@@ -121,12 +121,16 @@ function SiteScrollProgress(){
 function SiteReveal(){const location=useLocation();const reduce=useReducedMotion();React.useEffect(()=>{const items=document.querySelectorAll("main .page-hero-react,main .section,main .story-react,main .closing,main .resource-card-react,main .service-card,main .steps-react article,main .scope-react article");if(reduce){items.forEach(el=>el.classList.add("is-visible"));return;}items.forEach(el=>el.classList.add("pravi-reveal"));const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("is-visible");observer.unobserve(entry.target);}});},{threshold:.12,rootMargin:"0px 0px -35px 0px"});items.forEach(el=>observer.observe(el));return()=>observer.disconnect();},[location.pathname,reduce]);return null;}
 
 function NotFound(){return <main className="wrap legacy"><p className="eyebrow">PRAVI BUSINESS ADVISORS LLP</p><h1>Page not found</h1><p>The page may have moved. Return to the homepage or use the navigation to continue.</p><Link to="/">Return home ↗</Link></main>}
+// Remember keyboard focus on the prerendered skip link so it survives React's first render.
+let skipLinkHadFocus=document.activeElement?.classList.contains("skip-link")||false;
+document.addEventListener("focusin",event=>{skipLinkHadFocus=event.target.classList?.contains("skip-link")||false;});
 export default function App(){
  const location=useLocation();
  const reduce=useReducedMotion();
  React.useEffect(()=>{
   // Keep the skip link working when React replaces the prerendered page.
   if(window.location.hash==="#main-content")document.getElementById("main-content")?.focus();
+  else if(skipLinkHadFocus&&document.activeElement===document.body)document.querySelector("a.skip-link")?.focus();
  },[]);
  return <>
   <a className="skip-link" href="#main-content">Skip to main content</a>
@@ -137,13 +141,13 @@ export default function App(){
   <motion.div className="route-stage" id="main-content" tabIndex="-1" key={location.pathname} initial={reduce?false:{opacity:0,y:12}} animate={{opacity:1,y:0}} transition={{duration:.42,ease:"easeOut"}}>
    <React.Suspense fallback={<main className="wrap legacy" aria-live="polite"><p>Loading page…</p></main>}>
     <Routes location={location}>
-     <Route path="/" element={<Home/>}/>
+     <Route path="/" element={<HomePage/>}/>
      <Route path="/index.html" element={<Navigate to="/" replace/>}/>
      <Route path="/about.html" element={<AboutPage/>}/>
      <Route path="/services.html" element={<ServicesPage/>}/>
      <Route path="/who-we-help.html" element={<WhoWeHelpPage/>}/>
      <Route path="/virtual-cfo.html" element={<VirtualCfoPage/>}/>
-     <Route path="/startup-support.html" element={<StartupSupportPage/>}/>
+     <Route path="/startup-support.html" element={<StartupSupportPage><FounderJourney/></StartupSupportPage>}/>
      <Route path="/direct-tax.html" element={<DirectTaxPage/>}/>
      <Route path="/gst-compliance.html" element={<GstCompliancePage/>}/>
      <Route path="/accounting-mis.html" element={<AccountingMisPage/>}/>
@@ -178,7 +182,6 @@ export default function App(){
    </div>
    <div className="px-wrap px-footer-bottom">
     <span>© {new Date().getFullYear()} PRAVI Business Advisors LLP. All rights reserved.</span>
-    <a href="https://www.pexels.com/video/a-woman-computing-data-in-a-chart-7552429/" target="_blank" rel="noopener noreferrer">Footage: Vlada Karpovich / Pexels</a>
     <a href={legacyHref("/privacy.html")} aria-label="Privacy information (draft; not approved for publication)">Privacy information (draft)</a>
    </div>
   </footer>
