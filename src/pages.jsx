@@ -219,7 +219,7 @@ export function AboutPage(){
  </main>;
 }
 const serviceGroups=[
- ["01","Startup & corporate compliance","Entity governance, ROC records and recurring statutory responsibilities.",[["Startup, LLP & company support","/startup-support.html"],["Startup compliance guide","/guide-startup-compliance.html"]]],
+ ["01","Startup & corporate compliance","Entity governance, ROC records and recurring statutory responsibilities.",[["Startup, LLP & company support","/startup-support.html"],["ROC & corporate compliance","/roc-compliance.html"],["Startup compliance guide","/guide-startup-compliance.html"]]],
  ["02","Virtual CFO & finance leadership","Cash visibility, budgets, management reporting and decision support.",[["Virtual CFO","/virtual-cfo.html"],["Planning & feasibility","/business-advisory.html"]]],
  ["03","Accounting & management reporting","Reliable books, reconciliations and a disciplined month-end close.",[["Accounting & MIS","/accounting-mis.html"],["Monthly MIS guide","/guide-monthly-mis.html"]]],
  ["04","Tax and regulatory compliance","GST, direct tax, TDS and tax records, where applicable.",[["Direct tax","/direct-tax.html"],["GST compliance","/gst-compliance.html"]]]
@@ -227,64 +227,253 @@ const serviceGroups=[
 export function ServicesPage(){
  return <main><PageHero kicker="SERVICE AREAS" title="A clear scope for the work your business needs." lead="Startup and company/LLP compliance, ROC and governance records, Virtual CFO support, accounting and management reporting, and tax compliance—scoped to the entity, activity and agreed responsibilities."/>
  <Story index="01 / THE CONNECTED BUSINESS" title="Good finance is a system. Not a pile of filings." body="Entity governance and recurring compliance create the foundation. Finance oversight, dependable accounting records and tax controls then connect that foundation to better business decisions." href="/contact.html" label="Discuss your requirement"/>
- <section className="section wrap"><SectionTitle kicker="SERVICE PORTFOLIO" title="Choose support by the business problem." copy="The detailed service areas explain what may be included. Applicability, inputs, timelines and responsibilities are confirmed for each engagement."/><div className="steps-react">{[["ENTITY & GOVERNANCE","Company/LLP records, ROC calendars, event-based obligations and responsibility mapping."],["FINANCE CONTROL","Cash-flow visibility, budgets, monthly MIS and management review routines."],["TAX & RECORDS","GST, direct tax, TDS and reconciliations, based on the entity and applicable requirements."]].map((x,i)=><article key={i}><small>{x[0]}</small><p>{x[1]}</p></article>)}</div><div className="service-grid service-grid-react">{serviceGroups.map(g=><article className="service-card" key={g[0]}><span>{g[0]} / {g[1]}</span><h3>{g[2]}</h3>{g[3].map(l=>["/direct-tax.html","/gst-compliance.html","/accounting-mis.html","/business-advisory.html","/virtual-cfo.html","/startup-support.html"].includes(l[1])?<Link key={l[1]} to={l[1]}>{l[0]} ↗</Link>:<a key={l[1]} href={legacyHref(l[1])}>{l[0]} ↗</a>)}</article>)}</div></section>
+ <section className="section wrap"><SectionTitle kicker="SERVICE PORTFOLIO" title="Choose support by the business problem." copy="The detailed service areas explain what may be included. Applicability, inputs, timelines and responsibilities are confirmed for each engagement."/><div className="steps-react">{[["ENTITY & GOVERNANCE","Company/LLP records, ROC calendars, event-based obligations and responsibility mapping."],["FINANCE CONTROL","Cash-flow visibility, budgets, monthly MIS and management review routines."],["TAX & RECORDS","GST, direct tax, TDS and reconciliations, based on the entity and applicable requirements."]].map((x,i)=><article key={i}><small>{x[0]}</small><p>{x[1]}</p></article>)}</div><div className="service-grid service-grid-react">{serviceGroups.map(g=><article className="service-card" key={g[0]}><span>{g[0]} / {g[1]}</span><h3>{g[2]}</h3>{g[3].map(l=>["/direct-tax.html","/gst-compliance.html","/accounting-mis.html","/business-advisory.html","/virtual-cfo.html","/startup-support.html","/roc-compliance.html"].includes(l[1])?<Link key={l[1]} to={l[1]}>{l[0]} ↗</Link>:<a key={l[1]} href={legacyHref(l[1])}>{l[0]} ↗</a>)}</article>)}</div></section>
  <section className="section pale-react"><div className="wrap"><SectionTitle kicker="HOW ENGAGEMENTS ARE STRUCTURED" title="A clear path from the question to the workpaper."/><div className="steps-react">{[["01","Understand","Clarify the business question, entity and available information."],["02","Review","Identify evidence, gaps, assumptions and dependencies."],["03","Agree","Confirm scope, deliverables, responsibilities and exclusions."],["04","Execute","Work to the agreed milestones and record open actions."]].map(x=><article key={x[0]}><b>{x[0]}</b><h3>{x[1]}</h3><p>{x[2]}</p></article>)}</div></div></section></main>;
 }
-function ServiceDetail({layer,title,lead,story,items,prep,children}){
- return <main><PageHero kicker={layer} title={title} lead={lead}/><Story index={layer.toUpperCase()} title={story} body="The actual scope, reporting cadence, evidence requirements and responsibility split are agreed for each engagement." href="/contact.html" label="Discuss this service"/><section className="section wrap"><SectionTitle kicker="POTENTIAL SCOPE" title="What this support can include." copy="The work depends on the business, available records and agreed role boundaries."/><div className="scope-react">{items.map((x,i)=><article key={x[0]}><b>{String(i+1).padStart(2,"0")}</b><div><h3>{x[0]}</h3><p>{x[1]}</p></div></article>)}</div></section><section className="section pale-react"><div className="wrap two-col-react"><div><p className="eyebrow">BEFORE THE FIRST DISCUSSION</p><h2>{prep}</h2><a href={legacyHref("/contact.html")}>Prepare an enquiry ↗</a></div><p>These prompts help define the discussion; they are not a complete onboarding or diligence request.</p></div></section>{children}</main>;
+/* Service pages. Each page has its own layout; shared pieces are the hero, steps and next-step band. */
+const contactHref=legacyHref("/contact.html");
+const scopeNote="Scope, inputs, timelines and responsibilities are agreed for each engagement. Work reserved for other professionals is accepted only after eligibility, authorisation and appointment requirements are confirmed.";
+function ServiceHero({kicker,title,lead,problem}){
+ const doodle=/cfo/i.test(kicker)?"pravi-doodle-cashflow.svg":/startup|roc|compliance|tax|gst/i.test(kicker)?"pravi-doodle-compliance.svg":"pravi-doodle-growth.svg";
+ return <section className="sv-hero">
+  <div className="wrap sv-hero-grid">
+   <div>
+    <p className="eyebrow sv-kicker">{kicker}</p>
+    <h1>{title}</h1>
+    <p className="sv-lead">{lead}</p>
+    <p className="sv-actions"><a className="button dark" href={contactHref}>Book a consultation ↗</a></p>
+   </div>
+   <aside className="pr-page-hero-panel sv-problem-panel" aria-label="The problem this service addresses">
+    <div className="sv-problem">
+     <span>THE PROBLEM</span>
+     <p>{problem}</p>
+    </div>
+    <img className="pr-page-hero-doodle" src={import.meta.env.BASE_URL + "assets/img/" + doodle} alt="" aria-hidden="true"/>
+   </aside>
+  </div>
+ </section>;
 }
-export function VirtualCfoPage(){return <ServiceDetail layer="SERVICE LAYER 03 · PLANNING & FINANCE LEADERSHIP" title="Finance oversight shaped around the decisions ahead." lead="Create a reporting rhythm for cash, performance, budgets and open actions—working alongside the existing accounts team or a defined outsourced finance workflow." story="Cash visibility changes the quality of decisions." prep="Information that helps define the work." items={[
-["Periodic performance review","Review selected financial metrics, key movements and unresolved questions with management."],
-["Cash-flow forecasting","Organise opening cash, expected receipts, planned payments, timing assumptions and scenarios."],
-["Budget-versus-actual review","Compare outcomes against an agreed budget and record the reasons requiring follow-up."],
-["MIS and management pack","Define the recurring output, reporting calendar, data sources and review responsibilities."],
-["Working-capital and margin views","Focus analysis on agreed drivers such as receivables, stock, payables and cost categories."],
-["Finance process coordination","Clarify the split among accounts staff, management, external professionals and approvers."]
-]}/>;}
-export function StartupSupportPage({children}){return <ServiceDetail layer="SERVICE LAYER 04 · STARTUP & ENTITY SUPPORT" title="Founder-first setup and compliance for your startup." lead="Turn early decisions into an organised foundation: clarify the entity pathway, set up core finance records, identify applicable registrations and assign ownership for recurring tasks." story="Build the operating foundation before complexity arrives." prep="Start with the business context." items={[
-["Entity setup pathway","Compare the information and decision points needed before selecting an incorporation or registration route; not a substitute for legal advice."],
-["Registration and onboarding map","Map the registrations and documents likely to be relevant for the selected structure and activity."],
-["Recurring entity compliance","Set out a recurring obligation calendar, information owners and documentation workflow."],
-["Corporate records","Support organisation of notices, minutes, resolutions, registers and other records within the agreed scope."],
-["Founder and transaction documents","Coordinate required inputs and specialist review for founder arrangements, MOUs, NDAs or transaction-specific documentation."],
-["Accounting and finance foundation","Set up a basic record flow, month-end responsibility map and management reporting routine."],
-["ROC compliance","Map relevant company/LLP filing requirements, event-based obligations, corporate records and filing dependencies."],
-["FEMA coordination","Identify potential FEMA questions around foreign investment, remittances or cross-border transactions and coordinate specialist review where required."],
-["MSME compliance support","Review relevant MSME registration and payment-related compliance questions based on entity, supplier/customer facts and applicable rules."]
-]}>{children}</ServiceDetail>;}
+function ServiceWhen({items}){
+ return <section className="section wrap sv-when">
+  <div><p className="eyebrow">WHEN THIS HELPS</p><h2>Useful when a decision or deadline depends on records nobody has reviewed.</h2></div>
+  <ul className="sv-list">{items.map(x=><li key={x}>{x}</li>)}</ul>
+ </section>;
+}
+function ServiceDeliverables({items}){
+ return <section className="section wrap sv-deliver">
+  <p className="eyebrow">WHAT PRAVI DELIVERS</p>
+  <h2>The outputs, and what each one is for.</h2>
+  <ol className="sv-deliverables">{items.map((x,i)=><li key={x[0]}><b>{String(i+1).padStart(2,"0")}</b><div><h3>{x[0]}</h3><p>{x[1]}</p></div></li>)}</ol>
+  <p className="sv-note">{scopeNote}</p>
+ </section>;
+}
+function ServiceSteps({steps}){
+ return <section className="section sv-steps-band"><div className="wrap">
+  <p className="eyebrow">HOW THE WORK RUNS</p>
+  <h2>From the first question to a reviewed output.</h2>
+  <ol className="sv-steps">{steps.map(([name,copy],i)=><li key={name}><b>{String(i+1).padStart(2,"0")}</b><h3>{name}</h3><p>{copy}</p></li>)}</ol>
+ </div></section>;
+}
+function ServiceNext({title,copy}){
+ return <section className="sv-next"><div className="wrap sv-next-grid">
+  <div><p className="eyebrow">NEXT STEP</p><h2>{title}</h2><p>{copy}</p></div>
+  <div className="sv-next-actions"><a className="button dark" href={contactHref}>Book a consultation ↗</a><Link to="/services.html">Compare service areas ↗</Link></div>
+ </div></section>;
+}
+const defaultSteps=[
+ ["Understand","Clarify the business question, the entity, its stage and the records that already exist."],
+ ["Review","Check the records against the obligation or decision, and list what is missing or inconsistent."],
+ ["Agree","Confirm scope, deliverables, review dates, responsibilities and exclusions before work starts."],
+ ["Run","Work to the agreed calendar, review each output with you and record open actions with owners."]
+];
 
-export function DirectTaxPage(){return <ServiceDetail layer="SERVICE LAYER 01 · COMPLIANCE & TAX" title="Direct tax support, organised around the facts and the deadline." lead="Bring returns, TDS, information requests and tax questions into a defined workflow: identify the facts, map the outstanding items and agree the work that is appropriate for your situation." story="Start with the facts. Then map the tax position." prep="Information that helps define the work." items={[
-["Return preparation support","Organise income, expense, deduction and supporting schedules needed for preparation and review."],
-["TDS compliance support","Map applicable information, reconcile records and prepare the agreed periodic compliance work."],
-["Tax issue analysis","Identify the specific question, applicable facts, relevant documents and points that require research."],
-["Assessment documentation","Help structure factual responses, reconciliations and supporting evidence, subject to the proceeding and authority to act."],
-["Applications and registrations","Support documentation for relevant tax onboarding or applications, where applicable and accepted."],
-["Deadline and document map","Set out the immediate due dates, missing inputs, responsible people and review steps."]
-]}/>;}
-export function GstCompliancePage(){return <ServiceDetail layer="SERVICE LAYER 01 · COMPLIANCE & TAX" title="GST compliance with the reconciliation behind the return." lead="Use a clear workflow for outward supplies, input tax credit, books-to-portal differences, return preparation and supporting documents—based on the records and scope agreed." story="A return is only as reliable as the reconciliation behind it." prep="Information that helps define the work." items={[
-["Registration and profile support","Document coordination for relevant GST registration, amendment or profile requirements."],
-["Return preparation support","Prepare or coordinate the agreed GSTR-1, GSTR-3B or related return information, subject to review and authorisation."],
-["Books-to-portal reconciliation","Compare accounting records with available GSTR-2A / GSTR-2B and identify differences requiring investigation."],
-["Input tax credit review support","Prepare exception lists and supporting schedules for consideration against the applicable facts and rules."],
-["Refund documentation","Organise transaction details and supporting evidence for a scoped refund application."],
-["Notice / query preparation","Map the issue, information required and response timeline; representation is separately scoped where applicable."]
-]}/>;}
-export function AccountingMisPage(){return <ServiceDetail layer="SERVICE LAYER 02 · ACCOUNTING & REPORTING" title="Accounting that gives the business a clearer monthly picture." lead="Organise the books, close the period, reconcile the balances and prepare a reporting pack that explains the current position and the items needing attention." story="The month-end close is where clarity begins." prep="Information that helps define the work." items={[
-["Bookkeeping and classification","Record and organise transactions using the agreed source documents and accounting policies."],
-["Bank and ledger reconciliation","Compare records, investigate outstanding entries and maintain an exception list for review."],
-["Period-end close","Coordinate schedules, cut-off matters and ledger checks required for the agreed close process."],
-["Financial statement preparation support","Prepare agreed financial statement schedules or drafts based on the records and review responsibilities defined."],
-["Monthly MIS pack","Structure revenue, cost, margin, working-capital, cash and open-action views relevant to the business."],
-["Process and system workflows","Document recurring tasks, access responsibilities, approvals and hand-offs between business and accounts teams."]
-]}/>;}
-export function BusinessAdvisoryPage(){return <ServiceDetail layer="SERVICE LAYER 03 · PLANNING & FINANCE LEADERSHIP" title="Make the assumptions visible before making the plan." lead="Structure business questions around assumptions, options, resource needs, working capital and an implementation path—not only around a spreadsheet." story="A plan is only as strong as its assumptions." prep="Information that helps define the work." items={[
-["Business plan structure","Clarify the model, customer/market assumptions, cost base, resource needs and milestones."],
-["Budgets and forecasts","Build the agreed period view and document assumptions that materially influence results."],
-["Working-capital review","Map receivables, inventory, payables, cash conversion and near-term funding pressure."],
-["Feasibility and scenario analysis","Compare scenarios, key sensitivities, required investment and operational dependencies."],
-["Financial ratios and management review","Prepare a coherent view of selected metrics with definitions and limitations."],
-["Policies, procedures and accounting manuals","Document recurring responsibilities, approvals, workflows and review points."]
-]}/>;}
+export function VirtualCfoPage(){
+ const cadence=[
+  ["Every week","Cash position, collections due and payments waiting for approval."],
+  ["Every month","Books closed, MIS issued, budget compared with actual, and open actions updated."],
+  ["Every quarter","Performance and margin review, working-capital view and a refresh of the cash forecast."]
+ ];
+ return <main className="sv sv-cfo">
+  <ServiceHero kicker="VIRTUAL CFO & FINANCE LEADERSHIP" title="Finance oversight shaped around the decisions ahead." lead="A reporting rhythm for cash, performance, budgets and open actions, working alongside your accounts team or as a defined outsourced finance workflow." problem="Numbers arrive late, the cash question comes up every week, and nobody owns the answer before the next decision is due."/>
+  <ServiceWhen items={["You are deciding on hiring, pricing or new spend and need the cash position for the coming months.","The accounts team records transactions, but no one reviews the picture before the month closes.","An investor, lender or board asks for numbers you cannot produce quickly from the books."]}/>
+  <section className="sv-band-dark"><div className="wrap">
+   <p className="eyebrow">THE REPORTING RHYTHM</p>
+   <h2>What is reviewed, and how often.</h2>
+   <div className="sv-cadence">{cadence.map(([when,what])=><div key={when}><span>{when}</span><p>{what}</p></div>)}</div>
+  </div></section>
+  <ServiceDeliverables items={[
+   ["Periodic performance review","Review selected financial metrics, key movements and unresolved questions with management."],
+   ["Cash-flow forecasting","Organise opening cash, expected receipts, planned payments, timing assumptions and scenarios."],
+   ["Budget-versus-actual review","Compare outcomes against an agreed budget and record the reasons requiring follow-up."],
+   ["MIS and management pack","Define the recurring output, reporting calendar, data sources and review responsibilities."],
+   ["Working-capital and margin views","Focus analysis on agreed drivers such as receivables, stock, payables and cost categories."],
+   ["Finance process coordination","Clarify the split among accounts staff, management, external professionals and approvers."]
+  ]}/>
+  <ServiceSteps steps={defaultSteps}/>
+  <ServiceNext title="Agree the reporting rhythm before the first forecast." copy="Tell us which decisions are coming up and what the books look like today. We will say whether a Virtual CFO engagement fits."/>
+ </main>;
+}
+
+export function StartupSupportPage({children}){
+ const stages=[
+  ["Before incorporation","Choose the structure",[["Entity setup pathway","Compare the information and decision points before choosing an incorporation or registration route. This is not a substitute for legal advice."],["Founder and transaction documents","Coordinate inputs and specialist review for founder arrangements, MOUs, NDAs or transaction-specific documents."]]],
+  ["First months","Set up the foundation",[["Registration and onboarding map","Map the registrations and documents likely to apply to the chosen structure and activity."],["Accounting and finance foundation","Set up a basic record flow, a month-end responsibility map and a management reporting routine."]]],
+  ["Every year","Run the entity",[["Recurring entity compliance","Set out the obligation calendar, information owners and documentation workflow."],["ROC compliance","Map company or LLP filing requirements, event-based obligations and the dependencies between filings."],["Corporate records","Organise notices, minutes, resolutions and registers within the agreed scope."]]],
+  ["When triggered","Watch the edges",[["FEMA coordination","Identify foreign investment, remittance or cross-border questions and coordinate specialist review where required."],["MSME compliance support","Review registration and payment-related questions based on the entity, supplier and customer facts."]]]
+ ];
+ return <main className="sv sv-startup">
+  <ServiceHero kicker="STARTUP & ENTITY SUPPORT" title="Founder-first setup and compliance for your startup." lead="Turn early decisions into an organised foundation: clarify the entity pathway, set up core finance records, identify applicable registrations and assign ownership for recurring tasks." problem="Entity, records and ownership decisions are made quickly at the start, and the obligations they create are discovered later, usually when a notice arrives."/>
+  <section className="section wrap sv-timeline">
+   <div className="sv-timeline-head"><p className="eyebrow">THE ENTITY LIFECYCLE</p><h2>Set up in the right order, then keep it running.</h2></div>
+   <div className="sv-stages">{stages.map(([when,name,items])=><div className="sv-stage" key={name}>
+    <div className="sv-stage-label"><span>{when}</span><h3>{name}</h3></div>
+    <ul>{items.map(([t,c])=><li key={t}><strong>{t}</strong><p>{c}</p></li>)}</ul>
+   </div>)}</div>
+  </section>
+  <div className="sv-children">{children}</div>
+  <ServiceSteps steps={defaultSteps}/>
+  <ServiceNext title="Start with the entity and the first set of records." copy="Share the stage of the business, the structure you have or are considering, and the next decision. We will map what is needed."/>
+ </main>;
+}
+
+export function RocCompliancePage(){
+ return <main className="sv sv-roc">
+  <ServiceHero kicker="ROC & CORPORATE COMPLIANCE" title="Filings, registers and board records kept current before a notice arrives." lead="A compliance calendar and filing coordination for companies and LLPs: annual returns, event-based filings, board and general meeting papers and statutory registers." problem="Annual filings are remembered only when a notice arrives, and board and shareholder records are rebuilt in a hurry at the time of an audit, a funding round or a sale."/>
+  <ServiceWhen items={["Your company or LLP has no one who owns the compliance calendar.","A director, shareholder, address or capital change has happened and the filing trail is unclear.","An investor, bank or buyer has asked for corporate records you cannot locate quickly."]}/>
+  <ServiceDeliverables items={[
+   ["Compliance calendar","Annual and event-based due dates, the owner of each one, and the information each filing needs."],
+   ["Annual filing coordination","Preparation of the financial and governance inputs for annual return and financial statement filings, for review and certification by the authorised person."],
+   ["Board and general meeting papers","Notices, agendas, draft minutes and resolutions for the meetings the entity is required to hold."],
+   ["Statutory registers","Maintenance of the registers the company or LLP must keep, with supporting documents indexed to each entry."],
+   ["Event-based filing map","Mapping of changes in directors, registered details, share capital or constitution to the filings they trigger."],
+   ["Records review","A one-time review of past filings and registers to identify gaps and agree a clean-up plan."]
+  ]}/>
+  <section className="sv-band-dark"><div className="wrap sv-split-dark">
+   <div><p className="eyebrow">WHO SIGNS</p><h2>Filings are made and certified by the authorised director or partner, after review.</h2></div>
+   <p>Corporate secretarial drafting and other work that calls for a company secretary or legal opinion is referred or scoped separately. The Startup &amp; entity support page covers the setup stage that comes before this one.</p>
+  </div></section>
+  <ServiceSteps steps={[
+   ["Review the records","Collect the incorporation papers, past filings, registers and meeting records that exist."],
+   ["Map the obligations","List the annual and event-based filings that apply to the entity, with due dates and owners."],
+   ["Agree the calendar","Confirm who provides which information, who reviews it and who certifies the filing."],
+   ["Maintain","Keep the calendar, registers and meeting papers current, and report open items each month."]
+  ]}/>
+  <ServiceNext title="Get a compliance calendar for the entity." copy="Tell us the entity type, the filings made so far and any recent changes in directors, address or share capital."/>
+ </main>;
+}
+
+export function DirectTaxPage(){
+ return <main className="sv sv-tax">
+  <ServiceHero kicker="COMPLIANCE & TAX · DIRECT TAX" title="Direct tax support, organised around the facts and the deadline." lead="Bring returns, TDS, information requests and tax questions into a defined workflow: identify the facts, map the outstanding items and agree the work that is appropriate for your situation." problem="The tax position is worked out close to the deadline, when the facts are scattered across bank statements, salary sheets, vendor invoices and notices, and little can still be changed."/>
+  <section className="section wrap sv-tax-split">
+   <div className="sv-tax-need">
+    <p className="eyebrow">WHAT WE NEED FROM YOU</p>
+    <h2>The facts come before the position.</h2>
+    <ul>
+     <li>Income details for the year, from salary, business, property and other sources.</li>
+     <li>Deduction and investment proofs, and TDS certificates for tax deducted at source.</li>
+     <li>Records of advance tax and self-assessment payments made.</li>
+     <li>Any notices, orders or correspondence with the tax department.</li>
+    </ul>
+   </div>
+   <div className="sv-tax-items">
+    <p className="eyebrow">WHAT PRAVI DELIVERS</p>
+    <ol className="sv-deliverables">{[
+     ["Return preparation support","Organise income, expense, deduction and supporting schedules needed for preparation and review."],
+     ["TDS compliance support","Map applicable information, reconcile records and prepare the agreed periodic compliance work."],
+     ["Tax issue analysis","Identify the specific question, the applicable facts, the relevant documents and the points that need research."],
+     ["Assessment documentation","Help structure factual responses, reconciliations and supporting evidence, subject to the proceeding and authority to act."],
+     ["Applications and registrations","Support documentation for relevant tax onboarding or applications, where applicable and accepted."],
+     ["Deadline and document map","Set out the immediate due dates, missing inputs, responsible people and review steps."]
+    ].map((x,i)=><li key={x[0]}><b>{String(i+1).padStart(2,"0")}</b><div><h3>{x[0]}</h3><p>{x[1]}</p></div></li>)}</ol>
+    <p className="sv-note">{scopeNote}</p>
+   </div>
+  </section>
+  <ServiceSteps steps={defaultSteps}/>
+  <ServiceNext title="Send the deadline and the facts you have." copy="We will map the outstanding items, the missing inputs and the work that fits your position. No outcome is promised before the facts are reviewed."/>
+ </main>;
+}
+
+export function GstCompliancePage(){
+ const flow=[
+  ["Books","Sales, purchase and tax ledgers from your accounting records."],
+  ["Portal","Outward supply and GSTR-2B data as made available on the GST portal."],
+  ["Exceptions","Differences grouped by cause, with the evidence needed to resolve each one."],
+  ["Return","Return information prepared or coordinated for review and authorisation."]
+ ];
+ return <main className="sv sv-gst">
+  <ServiceHero kicker="COMPLIANCE & TAX · GST" title="GST compliance with the reconciliation behind the return." lead="A clear workflow for outward supplies, input tax credit, books-to-portal differences, return preparation and supporting documents, based on the records and scope agreed." problem="Input credit and the portal data do not agree, the reasons are unknown, and the return is filed before anyone has explained the difference."/>
+  <section className="section wrap sv-flow-wrap">
+   <p className="eyebrow">THE RECONCILIATION PATH</p>
+   <h2>A return is only as reliable as the reconciliation behind it.</h2>
+   <ol className="sv-flow">{flow.map(([name,copy],i)=><li key={name}><span>{String(i+1).padStart(2,"0")}</span><h3>{name}</h3><p>{copy}</p></li>)}</ol>
+  </section>
+  <ServiceWhen items={["Purchase credit in your return does not match the supplier data on the portal.","Several returns are filed each month and nobody checks the differences before filing.","A notice or query has arrived and the supporting trail is incomplete."]}/>
+  <ServiceDeliverables items={[
+   ["Registration and profile support","Document coordination for relevant GST registration, amendment or profile requirements."],
+   ["Return preparation support","Prepare or coordinate the agreed GSTR-1, GSTR-3B or related return information, subject to review and authorisation."],
+   ["Books-to-portal reconciliation","Compare accounting records with available GSTR-2A and GSTR-2B data and identify differences requiring investigation."],
+   ["Input tax credit review support","Prepare exception lists and supporting schedules for consideration against the applicable facts and rules."],
+   ["Refund documentation","Organise transaction details and supporting evidence for a scoped refund application."],
+   ["Notice and query preparation","Map the issue, the information required and the response timeline. Representation is scoped separately where applicable."]
+  ]}/>
+  <ServiceSteps steps={defaultSteps}/>
+  <ServiceNext title="Bring one month of books and the portal data." copy="We will show the differences by cause, which ones need evidence, and what the return needs before it is filed."/>
+ </main>;
+}
+
+export function AccountingMisPage(){
+ const ledger=[
+  ["Bookkeeping and classification","Record and organise transactions using the agreed source documents and accounting policies."],
+  ["Bank and ledger reconciliation","Compare records, investigate outstanding entries and maintain an exception list for review."],
+  ["Period-end close","Coordinate schedules, cut-off matters and ledger checks required for the agreed close process."],
+  ["Financial statement support","Prepare agreed financial statement schedules or drafts based on the records and review responsibilities defined."],
+  ["Monthly MIS pack","Structure revenue, cost, margin, working-capital, cash and open-action views relevant to the business."],
+  ["Process and system workflows","Document recurring tasks, access responsibilities, approvals and hand-offs between business and accounts teams."]
+ ];
+ return <main className="sv sv-acc">
+  <ServiceHero kicker="ACCOUNTING & REPORTING" title="Accounting that gives the business a clearer monthly picture." lead="Organise the books, close the period, reconcile the balances and prepare a reporting pack that explains the current position and the items needing attention." problem="The books are complete only at year end, so the monthly numbers used to run the business are estimates that nobody has checked."/>
+  <section className="section wrap sv-ledger-wrap">
+   <div className="sv-ledger-head"><p className="eyebrow">WHAT IS COVERED</p><h2>From transaction to reviewed statement.</h2></div>
+   <div className="sv-ledger" role="list">{ledger.map(([t,c])=><div className="sv-ledger-row" role="listitem" key={t}><h3>{t}</h3><span aria-hidden="true"/><p>{c}</p></div>)}</div>
+   <p className="sv-note">{scopeNote}</p>
+  </section>
+  <ServiceWhen items={["Bank balances do not agree with the books at month end.","Management reports arrive after the month has been closed and the questions are stale.","The accounts team needs a documented close routine with clear responsibilities."]}/>
+  <ServiceSteps steps={[
+   ["Understand","Clarify the books in use, the reporting questions management asks and the close deadline."],
+   ["Review","Check the trial balance, bank reconciliations and open items against the source records."],
+   ["Agree","Confirm the close calendar, the accounting policies and who approves each schedule."],
+   ["Close and report","Run the close, issue the pack, and record the variances and actions for the next review."]
+  ]}/>
+  <ServiceNext title="Start with one closed month." copy="Share the accounting software in use, the last closed month and the questions management needs answered each month."/>
+ </main>;
+}
+
+export function BusinessAdvisoryPage(){
+ const items=[
+  ["Business plan structure","Clarify the model, customer and market assumptions, cost base, resource needs and milestones."],
+  ["Budgets and forecasts","Build the agreed period view and document the assumptions that materially influence results."],
+  ["Working-capital review","Map receivables, inventory, payables, cash conversion and near-term funding pressure."],
+  ["Feasibility and scenario analysis","Compare scenarios, key sensitivities, required investment and operational dependencies."],
+  ["Financial ratios and management review","Prepare a coherent view of selected metrics, with definitions and limitations stated."],
+  ["Policies, procedures and manuals","Document recurring responsibilities, approvals, workflows and review points."]
+ ];
+ return <main className="sv sv-adv">
+  <ServiceHero kicker="PLANNING & FINANCE LEADERSHIP · BUSINESS ADVISORY" title="Make the assumptions visible before making the plan." lead="Structure business questions around assumptions, options, resource needs, working capital and an implementation path, not only around a spreadsheet." problem="A plan is only as strong as its assumptions, and the assumptions are often hidden inside a spreadsheet that only one person understands."/>
+  <section className="section wrap sv-adv-split">
+   <div className="sv-adv-sticky">
+    <p className="eyebrow">THE DECISION FIRST</p>
+    <h2>Name the decision, then the numbers that test it.</h2>
+    <p>Business advisory work starts with the choice in front of the business: a new market, a capital requirement, a pricing change or a new entity. The output is a structured view of the options and the assumptions behind each one.</p>
+   </div>
+   <ol className="sv-adv-items">{items.map(([t,c],i)=><li key={t}><span>{String(i+1).padStart(2,"0")}</span><div><h3>{t}</h3><p>{c}</p></div></li>)}</ol>
+  </section>
+  <ServiceWhen items={["A large spending or funding decision is coming and the numbers behind it have not been tested.","The business needs a budget, but the assumptions have never been written down.","Working capital is tight and the timing of receipts and payments is unclear."]}/>
+  <p className="sv-note sv-note-wide">{scopeNote}</p>
+  <ServiceSteps steps={defaultSteps}/>
+  <ServiceNext title="Bring the decision and the numbers you have." copy="We will set out the assumptions, the scenarios to test and the information still needed before a plan is relied on."/>
+ </main>;
+}
 
 const resources = [
  ["STARTUP FOUNDATIONS","Startup compliance: what to map first","Map the entity, activity, registrations, records and ownership of recurring obligations.","/guide-startup-compliance.html","Read the checklist"],

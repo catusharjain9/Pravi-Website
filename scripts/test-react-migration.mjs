@@ -13,7 +13,7 @@ const sitemap = read("../sitemap.xml");
 const robots = read("../robots.txt");
 const routePaths = [
   "/", "/about.html", "/services.html", "/virtual-cfo.html",
-  "/startup-support.html", "/direct-tax.html", "/gst-compliance.html",
+  "/startup-support.html", "/roc-compliance.html", "/direct-tax.html", "/gst-compliance.html",
   "/accounting-mis.html", "/business-advisory.html", "/who-we-help.html", "/resources.html", "/insights.html", "/contact.html", "/privacy.html",
   "/guide-startup-compliance.html", "/guide-virtual-cfo.html", "/guide-gst-reconciliation.html", "/guide-monthly-mis.html",
   "/article-13-week-cashflow.html", "/article-first-90-days-accounting.html", "/article-gst-purchase-reconciliation.html", "/article-monthly-mis-review.html"

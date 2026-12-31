@@ -9,6 +9,7 @@ const ServicesPage=loadPage("ServicesPage");
 const WhoWeHelpPage=loadPage("WhoWeHelpPage");
 const VirtualCfoPage=loadPage("VirtualCfoPage");
 const StartupSupportPage=loadPage("StartupSupportPage");
+const RocCompliancePage=loadPage("RocCompliancePage");
 const DirectTaxPage=loadPage("DirectTaxPage");
 const GstCompliancePage=loadPage("GstCompliancePage");
 const AccountingMisPage=loadPage("AccountingMisPage");
@@ -32,6 +33,7 @@ const routeMeta={
  "/who-we-help.html":{title:"Who We Help | Finance Pathways by Business Context | PRAVI",description:"Explore finance, accounting, working-capital and compliance control themes for startups, manufacturing, trading and professional services."},
  "/virtual-cfo.html":{title:"Virtual CFO & Finance Leadership | PRAVI",description:"Virtual CFO support for cash-flow forecasting, budgets, MIS, performance reviews and finance-function coordination."},
  "/startup-support.html":{title:"Startup Legal & Compliance Support | PRAVI",description:"Founder-focused startup support for entity setup pathways, ROC compliance mapping, registrations, records and finance foundations."},
+ "/roc-compliance.html":{title:"ROC & Corporate Compliance Support | PRAVI",description:"Company and LLP compliance calendar, annual filing coordination, board and general meeting papers, statutory registers and event-based filing maps."},
  "/direct-tax.html":{title:"Direct Tax Support | PRAVI Business Advisors",description:"Structured direct-tax support for return preparation, TDS workflows, tax issue analysis and assessment documentation."},
  "/gst-compliance.html":{title:"GST Compliance & Reconciliation | PRAVI",description:"GST compliance support, books-to-portal reconciliation, input tax credit review and return preparation workflows."},
  "/accounting-mis.html":{title:"Accounting & Monthly MIS | PRAVI",description:"Accounting, reconciliations, month-end close, management reporting and financial information for growing businesses."},
@@ -148,6 +150,7 @@ export default function App(){
      <Route path="/who-we-help.html" element={<WhoWeHelpPage/>}/>
      <Route path="/virtual-cfo.html" element={<VirtualCfoPage/>}/>
      <Route path="/startup-support.html" element={<StartupSupportPage><FounderJourney/></StartupSupportPage>}/>
+     <Route path="/roc-compliance.html" element={<RocCompliancePage/>}/>
      <Route path="/direct-tax.html" element={<DirectTaxPage/>}/>
      <Route path="/gst-compliance.html" element={<GstCompliancePage/>}/>
      <Route path="/accounting-mis.html" element={<AccountingMisPage/>}/>
